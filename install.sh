@@ -56,10 +56,10 @@ echo "[3/7] Instalacja wymaganych pakietów systemowych..."
 export DEBIAN_FRONTEND=noninteractive
 PKGS=(
   git curl dbus
-  python3 python3-flask python3-evdev
+  python3 python3-flask python3-evdev python3-pil
   avahi-daemon
   xserver-xorg x11-xserver-utils x11-utils xinit openbox
-  surf scrot
+  feh scrot
   fonts-dejavu fonts-liberation
 )
 if curl -fsI --max-time 6 https://deb.debian.org >/dev/null 2>&1 || curl -fsI --max-time 6 https://raspbian.raspberrypi.com >/dev/null 2>&1; then
@@ -76,8 +76,8 @@ else
   echo "Brak dostępu do repozytoriów apt — sprawdzam lokalnie zainstalowane pakiety..."
 fi
 
-# Twarda weryfikacja kluczowych binarek (nigdy nie ukrywaj brakującego X11/surf!)
-for bin in python3 xinit openbox surf; do
+# Twarda weryfikacja kluczowych binarek
+for bin in python3 xinit feh; do
   if ! command -v "$bin" >/dev/null 2>&1; then
     echo "BŁĄD KRYTYCZNY: brak wymaganego programu '$bin'!" >&2
     exit 1

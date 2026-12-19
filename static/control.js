@@ -276,9 +276,24 @@
   });
 
   document.getElementById("btn-copy-logs").addEventListener("click", function () {
-    if (navigator.clipboard && lastDebugText) {
+    if (!lastDebugText) return;
+    if (navigator.clipboard && window.isSecureContext) {
       navigator.clipboard.writeText(lastDebugText).then(function () { showToast("Skopiowano raport ✓"); });
+      return;
     }
+    const ta = document.createElement("textarea");
+    ta.value = lastDebugText;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      document.execCommand("copy");
+      showToast("Skopiowano raport ✓");
+    } catch (_) {
+      showToast("Zaznacz tekst ręcznie i skopiuj");
+    }
+    document.body.removeChild(ta);
   });
 
   $advancedDetails.addEventListener("toggle", function () {

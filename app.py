@@ -249,6 +249,13 @@ def api_screenshot():
     import subprocess
     from flask import send_file
 
+    # Prefer the exact live frame rendered by eink_renderer.py if present
+    live_png = Path("/run/eink-kiosk/eink_display.png")
+    if live_png.exists() and live_png.stat().st_size > 0:
+        resp = send_file(str(live_png), mimetype="image/png")
+        resp.headers["Cache-Control"] = "no-store"
+        return resp
+
     ctl = BASE_DIR / "scripts" / "sys_ctl.sh"
     res = subprocess.run(["sudo", "-n", str(ctl), "screenshot"], capture_output=True, text=True, timeout=8)
     if res.returncode != 0:
