@@ -61,13 +61,15 @@ apt-get install -y --no-install-recommends \
   xinit \
   openbox \
   unclutter \
+  surf \
   fonts-dejavu \
   fonts-liberation
 
+# Chromium only works on ARMv7+ (Pi Zero 2 W / Pi 3 / 4 / 5); on Pi Zero W (ARMv6) kiosk.sh uses surf
 if apt-cache show chromium >/dev/null 2>&1; then
-  apt-get install -y --no-install-recommends chromium
-else
-  apt-get install -y --no-install-recommends chromium-browser
+  apt-get install -y --no-install-recommends chromium || true
+elif apt-cache show chromium-browser >/dev/null 2>&1; then
+  apt-get install -y --no-install-recommends chromium-browser || true
 fi
 
 echo "[4/7] Pobieranie / kopiowanie aplikacji do $APP_DIR..."

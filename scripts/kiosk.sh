@@ -6,6 +6,21 @@ xset s off || true
 xset -dpms || true
 xset s noblank || true
 
+# Ensure borderless fullscreen Openbox rule for any browser (especially surf on Pi Zero W)
+mkdir -p "$HOME/.config/openbox"
+cat > "$HOME/.config/openbox/rc.xml" <<'EOF'
+<?xml version="1.0" encoding="UTF-8"?>
+<openbox_config xmlns="http://openbox.org/3.4/rc">
+  <applications>
+    <application class="*">
+      <decor>no</decor>
+      <maximized>true</maximized>
+      <fullscreen>yes</fullscreen>
+    </application>
+  </applications>
+</openbox_config>
+EOF
+
 # Lightweight window manager + hide mouse cursor
 openbox-session &
 unclutter -idle 0.5 -root &
@@ -18,32 +33,47 @@ for _ in $(seq 1 60); do
   sleep 1
 done
 
-# Pick whichever Chromium binary is installed (Bookworm/Trixie vs Bullseye)
-if command -v chromium >/dev/null 2>&1; then
-  BROWSER="chromium"
-elif command -v chromium-browser >/dev/null 2>&1; then
-  BROWSER="chromium-browser"
+URL="http://127.0.0.1:8080"
+
+# Pick a browser that ACTUALLY runs on this CPU!
+# Note: Raspberry Pi Zero W (1st gen, ARMv6) cannot run ARMv7 Chromium (SIGILL),
+# so we test --version first and automatically fall back to lightweight WebKit `surf`.
+USE_BROWSER=""
+if command -v chromium >/dev/null 2>&1 && chromium --version >/dev/null 2>&1; then
+  USE_BROWSER="chromium"
+elif command -v chromium-browser >/dev/null 2>&1 && chromium-browser --version >/dev/null 2>&1; then
+  USE_BROWSER="chromium-browser"
+elif command -v surf >/dev/null 2>&1; then
+  USE_BROWSER="surf"
+elif command -v epiphany-browser >/dev/null 2>&1; then
+  USE_BROWSER="epiphany"
 else
-  echo "Nie znaleziono przeglądarki Chromium!" >&2
+  echo "Nie znaleziono dzialajacej przegladarki!" >&2
   exit 1
 fi
 
 # Self-healing kiosk loop
 while true; do
-  "$BROWSER" \
-    --kiosk \
-    --incognito \
-    --disable-pinch \
-    --overscroll-history-navigation=0 \
-    --noerrdialogs \
-    --disable-infobars \
-    --disable-session-crashed-bubble \
-    --disable-dev-shm-usage \
-    --no-first-run \
-    --disable-translate \
-    --disable-features=TranslateUI \
-    --check-for-update-interval=31536000 \
-    --window-position=0,0 \
-    http://127.0.0.1:8080 || true
+  if [ "$USE_BROWSER" = "surf" ]; then
+    surf -F -B -N "$URL" || true
+  elif [ "$USE_BROWSER" = "epiphany" ]; then
+    epiphany-browser --application-mode "$URL" || true
+  else
+    "$USE_BROWSER" \
+      --kiosk \
+      --incognito \
+      --disable-pinch \
+      --overscroll-history-navigation=0 \
+      --noerrdialogs \
+      --disable-infobars \
+      --disable-session-crashed-bubble \
+      --disable-dev-shm-usage \
+      --no-first-run \
+      --disable-translate \
+      --disable-features=TranslateUI \
+      --check-for-update-interval=31536000 \
+      --window-position=0,0 \
+      "$URL" || true
+  fi
   sleep 2
 done
