@@ -1,26 +1,21 @@
-# ==============================================================================
-# Automatyczny skrypt Windows: przygotowuje kartę SD (bootfs) po Raspberry Pi
-# Imager tak, aby Raspberry Pi samo wszystko zainstalowało bez użycia SSH
-# i bez kreatora Bluetooth (działa także na już raz uruchomionej karcie!).
-# ==============================================================================
+# E-Ink Dashboard - Windows SD card (bootfs) auto-installer helper
+# Pure ASCII so Windows PowerShell 5.1 never fails on UTF-8 BOM/encoding.
 $ErrorActionPreference = "Stop"
-[Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 
 Write-Host ""
 Write-Host "============================================================" -ForegroundColor Cyan
-Write-Host "  E-INK DASHBOARD — PRZYGOTOWANIE KARTY SD (ZERO SSH)" -ForegroundColor Cyan
+Write-Host "  E-INK DASHBOARD - PRZYGOTOWANIE KARTY SD (ZERO SSH)" -ForegroundColor Cyan
 Write-Host "============================================================" -ForegroundColor Cyan
 Write-Host ""
 
 $ScriptDir = Split-Path -Parent $MyInvocation.MyCommand.Path
 $BundleDir = Split-Path -Parent $ScriptDir
 if (-not (Test-Path (Join-Path $BundleDir "app.py"))) {
-    Write-Host "BŁĄD: Nie znaleziono plików aplikacji (app.py). Upewnij się, że rozpakowałeś cały plik ZIP!" -ForegroundColor Red
-    Read-Host "Naciśnij Enter, aby zamknąć"
+    Write-Host "BLAD: Nie znaleziono pliku app.py. Rozpakuj caly plik ZIP przed uruchomieniem!" -ForegroundColor Red
     exit 1
 }
 
-# Find Raspberry Pi bootfs partition automatically (contains config.txt and cmdline.txt)
+# Auto-detect Raspberry Pi bootfs partition (contains config.txt and cmdline.txt)
 $Candidates = @()
 foreach ($drive in [System.IO.DriveInfo]::GetDrives()) {
     if ($drive.IsReady -and ($drive.DriveType -eq "Removable" -or $drive.DriveType -eq "Fixed")) {
@@ -34,21 +29,20 @@ foreach ($drive in [System.IO.DriveInfo]::GetDrives()) {
 }
 
 if ($Candidates.Count -eq 0) {
-    Write-Host "Nie wykryłem automatycznie karty SD z wgranym Raspberry Pi OS!" -ForegroundColor Yellow
-    $manual = Read-Host "Wpisz ręcznie literę dysku bootfs (np. D) i naciśnij Enter (puste = wyjście)"
+    Write-Host "Nie wykryto automatycznie karty SD (bootfs)!" -ForegroundColor Yellow
+    $manual = Read-Host "Wpisz litere dysku bootfs (np. D) i nacisnij Enter"
     if ([string]::IsNullOrWhiteSpace($manual)) { exit 1 }
     $letter = $manual.Trim().TrimEnd(':','\') + ":\"
     if (-not (Test-Path (Join-Path $letter "config.txt"))) {
-        Write-Host "BŁĄD: Na dysku $letter nie ma pliku config.txt (to nie jest partycja bootfs)." -ForegroundColor Red
-        Read-Host "Naciśnij Enter, aby zamknąć"
+        Write-Host "BLAD: Na dysku $letter nie ma pliku config.txt." -ForegroundColor Red
         exit 1
     }
     $BootRoot = $letter
 } else {
     $Selected = $Candidates[0]
     $BootRoot = $Selected.RootDirectory.FullName
-    Write-Host "Znaleziono kartę SD Raspberry Pi: $BootRoot ($($Selected.VolumeLabel))" -ForegroundColor Green
-    $confirm = Read-Host "Czy wgrać autoinstalator E-Ink Dashboard na dysk $BootRoot? [T/n]"
+    Write-Host "Znaleziono karte SD Raspberry Pi: $BootRoot ($($Selected.VolumeLabel))" -ForegroundColor Green
+    $confirm = Read-Host "Wgrac autoinstalator E-Ink Dashboard na dysk $BootRoot? [T/n]"
     if ($confirm -match '^[nN]') {
         Write-Host "Anulowano."
         exit 0
@@ -56,7 +50,7 @@ if ($Candidates.Count -eq 0) {
 }
 
 Write-Host ""
-Write-Host "[1/4] Kopiuję aplikację i 39 fiszek na kartę SD ($BootRoot\eink-dashboard)..."
+Write-Host "[1/4] Kopiuje aplikacje i 39 fiszek na karte SD ($BootRoot\eink-dashboard)..."
 $TargetApp = Join-Path $BootRoot "eink-dashboard"
 if (Test-Path $TargetApp) { Remove-Item -Recurse -Force $TargetApp }
 New-Item -ItemType Directory -Path $TargetApp | Out-Null
@@ -69,11 +63,11 @@ foreach ($item in $ItemsToCopy) {
     }
 }
 
-Write-Host "[2/4] Usuwam ekran parowania Bluetooth (btautopair) i kopiuję skrypt startowy..."
+Write-Host "[2/4] Usuwam ekran parowania Bluetooth (btautopair) i kopiuje skrypt startowy..."
 $BtFile = Join-Path $BootRoot "btautopair"
 if (Test-Path $BtFile) {
     Remove-Item -Force $BtFile
-    Write-Host "  -> Usunięto btautopair (koniec z komunikatem o myszce Bluetooth!)." -ForegroundColor Green
+    Write-Host "  -> Usunieto btautopair (koniec z komunikatem o myszce Bluetooth!)." -ForegroundColor Green
 }
 
 $HookSrc = Join-Path $BundleDir "scripts\eink-firstboot-hook.sh"
@@ -82,7 +76,7 @@ Copy-Item -Force $HookSrc $HookDst
 
 $Utf8NoBom = New-Object System.Text.UTF8Encoding($false)
 
-Write-Host "[3/4] Wymuszam sygnał HDMI dla monitora E-Ink w config.txt..."
+Write-Host "[3/4] Wymuszam sygnal HDMI dla monitora E-Ink w config.txt..."
 $ConfigPath = Join-Path $BootRoot "config.txt"
 $cfg = [System.IO.File]::ReadAllText($ConfigPath, $Utf8NoBom)
 if ($cfg -notmatch "(?m)^hdmi_force_hotplug=1") {
@@ -91,7 +85,7 @@ if ($cfg -notmatch "(?m)^hdmi_force_hotplug=1") {
     [System.IO.File]::WriteAllText($ConfigPath, $cfg, $Utf8NoBom)
 }
 
-Write-Host "[4/4] Podpinam jednorazową autoinstalację w cmdline.txt..."
+Write-Host "[4/4] Podpinam jednorazowa autoinstalacje w cmdline.txt..."
 $CmdlinePath = Join-Path $BootRoot "cmdline.txt"
 $cmd = ([System.IO.File]::ReadAllText($CmdlinePath, $Utf8NoBom)).Trim()
 if ($cmd -notmatch "eink-firstboot-hook\.sh") {
@@ -101,12 +95,11 @@ if ($cmd -notmatch "eink-firstboot-hook\.sh") {
 
 Write-Host ""
 Write-Host "============================================================" -ForegroundColor Green
-Write-Host "  GOTOWE! MOŻESZ BEZPIECZNIE WYSUNĄĆ KARTĘ SD!" -ForegroundColor Green
+Write-Host "  GOTOWE! MOZESZ BEZPIECZNIE WYSUNAC KARTE SD!" -ForegroundColor Green
 Write-Host "============================================================" -ForegroundColor Green
-Write-Host "  1. Najpierw WŁĄCZ monitor E-Ink."
-Write-Host "  2. Włóż kartę SD do Raspberry Pi Zero W i podłącz zasilacz (PWR)."
-Write-Host "  3. Poczekaj ok. 10-15 minut (Pi samo zainstaluje wszystko i samo się zrestartuje)."
-Write-Host "  4. Ekran E-Ink sam pokaże fiszki, a pilot na telefonie zadziała pod:"
+Write-Host "  1. Najpierw WLACZ monitor E-Ink."
+Write-Host "  2. Wloz karte SD do Raspberry Pi Zero W i podlacz zasilacz (PWR)."
+Write-Host "  3. Poczekaj ok. 10-15 minut (Pi samo zainstaluje wszystko i sie zrestartuje)."
+Write-Host "  4. Pilot na telefonie zadziala pod adresem:"
 Write-Host "        http://fiszki.local:8080/control" -ForegroundColor Yellow
 Write-Host ""
-Read-Host "Naciśnij Enter, aby zamknąć"
