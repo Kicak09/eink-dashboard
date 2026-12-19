@@ -119,7 +119,7 @@ usermod -aG input,video,tty,render "$TARGET_USER" 2>/dev/null || usermod -aG inp
 
 # Bezpieczna bramka sudoers dla 1-klik aktualizacji OTA, restartu ekranu, rebootu i podglądu HDMI
 cat > /etc/sudoers.d/eink-ota <<EOF
-$TARGET_USER ALL=(root) NOPASSWD: $APP_DIR/scripts/ota_update.sh, $APP_DIR/scripts/sys_ctl.sh
+$TARGET_USER ALL=(root) NOPASSWD: $APP_DIR/scripts/ota_update.sh, $APP_DIR/scripts/ota_update.sh *, $APP_DIR/scripts/sys_ctl.sh *
 EOF
 chmod 0440 /etc/sudoers.d/eink-ota
 visudo -cf /etc/sudoers.d/eink-ota >/dev/null
