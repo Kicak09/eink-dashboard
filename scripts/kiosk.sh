@@ -6,6 +6,12 @@ xset s off || true
 xset -dpms || true
 xset s noblank || true
 
+# Fix blank white screen in WebKitGTK (surf / epiphany) on Raspberry Pi Zero W / Trixie KMS
+export WEBKIT_DISABLE_COMPOSITING_MODE=1
+export WEBKIT_DISABLE_DMABUF_RENDERER=1
+export LIBGL_ALWAYS_SOFTWARE=1
+export GDK_BACKEND=x11
+
 # Ensure borderless fullscreen Openbox rule for any browser (especially surf on Pi Zero W)
 mkdir -p "$HOME/.config/openbox"
 cat > "$HOME/.config/openbox/rc.xml" <<'EOF'
@@ -52,12 +58,14 @@ else
   exit 1
 fi
 
+echo "$(date): Launching kiosk browser: $USE_BROWSER -> $URL" > /tmp/eink-kiosk.log
+
 # Self-healing kiosk loop
 while true; do
   if [ "$USE_BROWSER" = "surf" ]; then
-    surf -F -B -N "$URL" || true
+    surf -F -B -N "$URL" >> /tmp/eink-kiosk.log 2>&1 || true
   elif [ "$USE_BROWSER" = "epiphany" ]; then
-    epiphany-browser --application-mode "$URL" || true
+    epiphany-browser --application-mode "$URL" >> /tmp/eink-kiosk.log 2>&1 || true
   else
     "$USE_BROWSER" \
       --kiosk \
@@ -67,13 +75,14 @@ while true; do
       --noerrdialogs \
       --disable-infobars \
       --disable-session-crashed-bubble \
+      --disable-gpu \
       --disable-dev-shm-usage \
       --no-first-run \
       --disable-translate \
       --disable-features=TranslateUI \
       --check-for-update-interval=31536000 \
       --window-position=0,0 \
-      "$URL" || true
+      "$URL" >> /tmp/eink-kiosk.log 2>&1 || true
   fi
   sleep 2
 done
