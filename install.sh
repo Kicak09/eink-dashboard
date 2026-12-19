@@ -65,11 +65,13 @@ apt-get install -y --no-install-recommends \
   fonts-dejavu \
   fonts-liberation
 
-# Chromium only works on ARMv7+ (Pi Zero 2 W / Pi 3 / 4 / 5); on Pi Zero W (ARMv6) kiosk.sh uses surf
-if apt-cache show chromium >/dev/null 2>&1; then
-  apt-get install -y --no-install-recommends chromium || true
-elif apt-cache show chromium-browser >/dev/null 2>&1; then
-  apt-get install -y --no-install-recommends chromium-browser || true
+# Chromium only works reliably on ARMv7+ (Pi Zero 2 W / Pi 3 / 4 / 5); on Pi Zero W (armv6l) we use surf
+if [ "$(uname -m)" != "armv6l" ]; then
+  if apt-cache show chromium >/dev/null 2>&1; then
+    apt-get install -y --no-install-recommends chromium || true
+  elif apt-cache show chromium-browser >/dev/null 2>&1; then
+    apt-get install -y --no-install-recommends chromium-browser || true
+  fi
 fi
 
 echo "[4/7] Pobieranie / kopiowanie aplikacji do $APP_DIR..."
@@ -119,7 +121,8 @@ WantedBy=multi-user.target
 EOF
 
 systemctl daemon-reload
-systemctl enable --now eink-dashboard.service
+systemctl enable eink-dashboard.service
+systemctl restart eink-dashboard.service
 
 echo "[6/7] Konfiguracja automatycznego logowania i trybu Kiosk na ekranie HDMI..."
 # Jeśli wgrano zwykły Raspberry Pi OS z pulpitem (Desktop), przełącz na lekki tryb
@@ -135,21 +138,15 @@ ExecStart=-/sbin/agetty --autologin $TARGET_USER --noclear %I \$TERM
 EOF
 
 BASH_PROFILE="$TARGET_HOME/.bash_profile"
-if [ ! -f "$BASH_PROFILE" ]; then
-  cat > "$BASH_PROFILE" <<'EOF'
+cat > "$BASH_PROFILE" <<'EOF'
 # Load standard profile if present
 [ -f ~/.profile ] && . ~/.profile
-EOF
-fi
-if ! grep -q "eink-dashboard/scripts/kiosk.sh" "$BASH_PROFILE"; then
-  cat >> "$BASH_PROFILE" <<'EOF'
 
-# Auto-start E-Ink Kiosk on tty1
+# Auto-start E-Ink Kiosk on tty1 (with diagnostics log)
 if [ -z "${DISPLAY:-}" ] && [ "$(tty)" = "/dev/tty1" ]; then
-  exec startx /opt/eink-dashboard/scripts/kiosk.sh -- -nocursor
+  exec startx /opt/eink-dashboard/scripts/kiosk.sh -- -nocursor > /tmp/eink-startx.log 2>&1
 fi
 EOF
-fi
 chown "$TARGET_USER:$TARGET_USER" "$BASH_PROFILE"
 
 echo "[7/7] Weryfikacja działania serwera..."

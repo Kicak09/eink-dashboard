@@ -160,6 +160,38 @@ def api_refresh():
     return jsonify({"ok": True, "refresh_epoch": epoch})
 
 
+@app.route("/api/debug", methods=["GET"])
+def api_debug():
+    import subprocess
+
+    def run_cmd(cmd: str) -> str:
+        try:
+            out = subprocess.check_output(cmd, shell=True, stderr=subprocess.STDOUT, timeout=3)
+            return out.decode("utf-8", errors="replace").strip()
+        except Exception as exc:
+            return f"err: {exc}"
+
+    def tail_file(path: str, lines: int = 35) -> str:
+        p = Path(path)
+        if not p.exists():
+            return "(brak pliku)"
+        try:
+            content = p.read_text(encoding="utf-8", errors="replace").splitlines()
+            return "\n".join(content[-lines:])
+        except OSError as exc:
+            return f"err: {exc}"
+
+    return jsonify({
+        "arch": run_cmd("uname -m"),
+        "hostname": run_cmd("hostname"),
+        "processes": run_cmd("ps aux | grep -E 'Xorg|openbox|surf|chromium|epiphany|kiosk' | grep -v grep"),
+        "xrandr": run_cmd("DISPLAY=:0 xrandr --current"),
+        "kiosk_log": tail_file("/tmp/eink-kiosk.log"),
+        "startx_log": tail_file("/tmp/eink-startx.log"),
+        "xorg_log": tail_file(str(Path.home() / ".local/share/xorg/Xorg.0.log"), 25),
+    })
+
+
 if __name__ == "__main__":
     if os.environ.get("EINK_DISABLE_USB_BUTTON", "0") != "1":
         usb_listener.start()

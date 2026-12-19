@@ -1,6 +1,9 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+LOG="/tmp/eink-kiosk.log"
+echo "=== $(date): kiosk.sh start (arch=$(uname -m)) ===" > "$LOG"
+
 # Disable screensaver, DPMS power-saving, and blanking (critical for E-Ink)
 xset s off || true
 xset -dpms || true
@@ -28,7 +31,7 @@ cat > "$HOME/.config/openbox/rc.xml" <<'EOF'
 EOF
 
 # Lightweight window manager + hide mouse cursor
-openbox-session &
+openbox-session >> "$LOG" 2>&1 &
 unclutter -idle 0.5 -root &
 
 # Wait for local Flask backend to become ready
@@ -40,32 +43,35 @@ for _ in $(seq 1 60); do
 done
 
 URL="http://127.0.0.1:8080"
+ARCH="$(uname -m)"
 
-# Pick a browser that ACTUALLY runs on this CPU!
-# Note: Raspberry Pi Zero W (1st gen, ARMv6) cannot run ARMv7 Chromium (SIGILL),
-# so we test --version first and automatically fall back to lightweight WebKit `surf`.
+# Pick a browser that ACTUALLY works on this Raspberry Pi!
+# CRITICAL: Raspberry Pi Zero W (1st gen) is armv6l (512 MB RAM).
+# Modern Chromium on Trixie/Bookworm fails/blank-screens on armv6l even if --version exits 0,
+# so on armv6l we ALWAYS skip Chromium and use lightweight WebKit `surf`.
 USE_BROWSER=""
-if command -v chromium >/dev/null 2>&1 && chromium --version >/dev/null 2>&1; then
+if [ "$ARCH" != "armv6l" ] && command -v chromium >/dev/null 2>&1; then
   USE_BROWSER="chromium"
-elif command -v chromium-browser >/dev/null 2>&1 && chromium-browser --version >/dev/null 2>&1; then
+elif [ "$ARCH" != "armv6l" ] && command -v chromium-browser >/dev/null 2>&1; then
   USE_BROWSER="chromium-browser"
 elif command -v surf >/dev/null 2>&1; then
   USE_BROWSER="surf"
 elif command -v epiphany-browser >/dev/null 2>&1; then
   USE_BROWSER="epiphany"
 else
-  echo "Nie znaleziono dzialajacej przegladarki!" >&2
+  echo "Nie znaleziono dzialajacej przegladarki!" >> "$LOG"
   exit 1
 fi
 
-echo "$(date): Launching kiosk browser: $USE_BROWSER -> $URL" > /tmp/eink-kiosk.log
+echo "$(date): Launching kiosk browser: $USE_BROWSER -> $URL" >> "$LOG"
 
 # Self-healing kiosk loop
 while true; do
   if [ "$USE_BROWSER" = "surf" ]; then
-    surf -F -B -N "$URL" >> /tmp/eink-kiosk.log 2>&1 || true
+    # Note: do NOT pass -F (in surf -F disables fullscreen); Openbox handles fullscreen
+    surf -B -N "$URL" >> "$LOG" 2>&1 || true
   elif [ "$USE_BROWSER" = "epiphany" ]; then
-    epiphany-browser --application-mode "$URL" >> /tmp/eink-kiosk.log 2>&1 || true
+    epiphany-browser --application-mode "$URL" >> "$LOG" 2>&1 || true
   else
     "$USE_BROWSER" \
       --kiosk \
@@ -82,7 +88,8 @@ while true; do
       --disable-features=TranslateUI \
       --check-for-update-interval=31536000 \
       --window-position=0,0 \
-      "$URL" >> /tmp/eink-kiosk.log 2>&1 || true
+      "$URL" >> "$LOG" 2>&1 || true
   fi
+  echo "$(date): Browser exited, restarting in 2s..." >> "$LOG"
   sleep 2
 done
