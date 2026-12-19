@@ -185,6 +185,20 @@
     apiPost("/api/refresh", {}, "Odświeżono ekran ✓");
   });
 
+  document.getElementById("btn-restart-kiosk").addEventListener("click", function () {
+    apiPost("/api/restart-kiosk", {}, "Restartuję ekran E-Ink...");
+  });
+
+  document.getElementById("btn-ota-update").addEventListener("click", function () {
+    showToast("Pobieram aktualizację z GitHuba...");
+    fetch("/api/update", { method: "POST" })
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        showToast((d && d.message) || "Aktualizacja uruchomiona ✓");
+      })
+      .catch(function () { showToast("Błąd aktualizacji"); });
+  });
+
   document.getElementById("btn-prev").addEventListener("click", function () {
     apiPost("/api/card/prev", {}, "Poprzednia fiszka");
   });

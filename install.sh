@@ -57,6 +57,7 @@ apt-get install -y --no-install-recommends \
   python3-evdev \
   avahi-daemon \
   xserver-xorg \
+  xserver-xorg-legacy \
   x11-xserver-utils \
   xinit \
   openbox \
@@ -75,6 +76,7 @@ if [ "$(uname -m)" != "armv6l" ]; then
 fi
 
 echo "[4/7] Pobieranie / kopiowanie aplikacji do $APP_DIR..."
+git config --global --add safe.directory "$APP_DIR" || true
 SCRIPT_DIR=""
 if [ -n "${BASH_SOURCE[0]:-}" ] && [ -f "${BASH_SOURCE[0]}" ]; then
   SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -84,7 +86,8 @@ if [ -n "$SCRIPT_DIR" ] && [ -f "$SCRIPT_DIR/app.py" ] && [ "$SCRIPT_DIR" != "$A
   mkdir -p "$APP_DIR"
   cp -r "$SCRIPT_DIR"/* "$APP_DIR/"
 elif [ -d "$APP_DIR/.git" ]; then
-  git -C "$APP_DIR" pull --ff-only || true
+  git -C "$APP_DIR" fetch origin main || true
+  git -C "$APP_DIR" reset --hard origin/main || true
 else
   rm -rf "$APP_DIR"
   git clone --depth 1 "$REPO_URL" "$APP_DIR"
@@ -92,11 +95,17 @@ fi
 
 mkdir -p "$APP_DIR/cache" "$APP_DIR/data"
 [ -f "$APP_DIR/data/trudne_karty.json" ] || echo "[]" > "$APP_DIR/data/trudne_karty.json"
-chmod +x "$APP_DIR/scripts/kiosk.sh" "$APP_DIR/install.sh"
+chmod +x "$APP_DIR/scripts/"*.sh "$APP_DIR/install.sh"
 chown -R "$TARGET_USER:$TARGET_USER" "$APP_DIR"
 
-# Allow reading USB OTG buttons without root
-usermod -aG input,video,tty "$TARGET_USER" || true
+# Allow reading USB OTG buttons and DRM/HDMI without root
+usermod -aG input,video,tty,render "$TARGET_USER" 2>/dev/null || usermod -aG input,video,tty "$TARGET_USER" || true
+
+# Allow 1-click OTA update & kiosk restart from /control without SSH or password
+cat > /etc/sudoers.d/eink-ota <<EOF
+$TARGET_USER ALL=(root) NOPASSWD: $APP_DIR/scripts/ota_update.sh, /usr/bin/systemctl restart eink-kiosk.service, /bin/systemctl restart eink-kiosk.service
+EOF
+chmod 0440 /etc/sudoers.d/eink-ota
 
 echo "[5/7] Tworzenie usługi systemd (autostart serwera przy włączeniu prądu)..."
 cat > /etc/systemd/system/eink-dashboard.service <<EOF
@@ -124,30 +133,46 @@ systemctl daemon-reload
 systemctl enable eink-dashboard.service
 systemctl restart eink-dashboard.service
 
-echo "[6/7] Konfiguracja automatycznego logowania i trybu Kiosk na ekranie HDMI..."
-# Jeśli wgrano zwykły Raspberry Pi OS z pulpitem (Desktop), przełącz na lekki tryb
-# bez ciężkiego pulpitu (oszczędza ~200 MB RAM na Pi Zero W i oddaje ekran naszemu Kioskowi)
+echo "[6/7] Konfiguracja niezawodnej usługi ekranu HDMI (eink-kiosk.service)..."
+# Wyłącz ciężki pulpit (oszczędza ~200 MB RAM na Pi Zero W) i zwolnij tty1
 systemctl set-default multi-user.target || true
 systemctl disable lightdm 2>/dev/null || true
+systemctl disable getty@tty1.service 2>/dev/null || true
 
-mkdir -p /etc/systemd/system/getty@tty1.service.d
-cat > /etc/systemd/system/getty@tty1.service.d/autologin.conf <<EOF
+# Pozwól Xorg startować z usługi systemd na vt1
+mkdir -p /etc/X11
+cat > /etc/X11/Xwrapper.config <<'EOF'
+allowed_users=anybody
+needs_root_rights=yes
+EOF
+
+cat > /etc/systemd/system/eink-kiosk.service <<EOF
+[Unit]
+Description=E-Ink Dashboard X11 Kiosk
+After=eink-dashboard.service systemd-user-sessions.service
+Wants=eink-dashboard.service
+Conflicts=getty@tty1.service
+
 [Service]
-ExecStart=
-ExecStart=-/sbin/agetty --autologin $TARGET_USER --noclear %I \$TERM
+Type=simple
+User=$TARGET_USER
+PAMName=login
+TTYPath=/dev/tty1
+StandardInput=tty
+StandardOutput=append:/tmp/eink-startx.log
+StandardError=append:/tmp/eink-startx.log
+Environment=HOME=$TARGET_HOME
+Environment=USER=$TARGET_USER
+ExecStart=/usr/bin/xinit $APP_DIR/scripts/kiosk.sh -- :0 vt1 -keeptty -nocursor
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
 EOF
 
-BASH_PROFILE="$TARGET_HOME/.bash_profile"
-cat > "$BASH_PROFILE" <<'EOF'
-# Load standard profile if present
-[ -f ~/.profile ] && . ~/.profile
-
-# Auto-start E-Ink Kiosk on tty1 (with diagnostics log)
-if [ -z "${DISPLAY:-}" ] && [ "$(tty)" = "/dev/tty1" ]; then
-  exec startx /opt/eink-dashboard/scripts/kiosk.sh -- -nocursor > /tmp/eink-startx.log 2>&1
-fi
-EOF
-chown "$TARGET_USER:$TARGET_USER" "$BASH_PROFILE"
+systemctl daemon-reload
+systemctl enable eink-kiosk.service
 
 echo "[7/7] Weryfikacja działania serwera..."
 sleep 2

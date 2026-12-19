@@ -160,6 +160,39 @@ def api_refresh():
     return jsonify({"ok": True, "refresh_epoch": epoch})
 
 
+@app.route("/api/update", methods=["POST"])
+def api_update():
+    import subprocess
+
+    script = BASE_DIR / "scripts" / "ota_update.sh"
+    if not script.exists():
+        return jsonify({"ok": False, "error": "Brak skryptu ota_update.sh"}), 404
+    try:
+        subprocess.Popen(
+            ["sudo", "-n", str(script)],
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+        )
+        return jsonify({"ok": True, "message": "Pobieram aktualizację z GitHuba — ekran odświeży się za ~15 s!"})
+    except Exception as exc:
+        return jsonify({"ok": False, "error": str(exc)}), 500
+
+
+@app.route("/api/restart-kiosk", methods=["POST"])
+def api_restart_kiosk():
+    import subprocess
+
+    try:
+        subprocess.Popen(
+            ["sudo", "-n", "systemctl", "restart", "eink-kiosk.service"],
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+        )
+        return jsonify({"ok": True, "message": "Restartuję ekran E-Ink..."})
+    except Exception as exc:
+        return jsonify({"ok": False, "error": str(exc)}), 500
+
+
 @app.route("/api/debug", methods=["GET"])
 def api_debug():
     import subprocess
@@ -184,10 +217,13 @@ def api_debug():
     return jsonify({
         "arch": run_cmd("uname -m"),
         "hostname": run_cmd("hostname"),
+        "version": run_cmd(f"git -C {BASE_DIR} rev-parse --short HEAD"),
+        "kiosk_service": run_cmd("systemctl is-active eink-kiosk.service"),
         "processes": run_cmd("ps aux | grep -E 'Xorg|openbox|surf|chromium|epiphany|kiosk' | grep -v grep"),
         "xrandr": run_cmd("DISPLAY=:0 xrandr --current"),
         "kiosk_log": tail_file("/tmp/eink-kiosk.log"),
         "startx_log": tail_file("/tmp/eink-startx.log"),
+        "ota_log": tail_file("/tmp/eink-ota.log"),
         "xorg_log": tail_file(str(Path.home() / ".local/share/xorg/Xorg.0.log"), 25),
     })
 
