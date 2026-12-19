@@ -1,8 +1,6 @@
 #!/usr/bin/env bash
-# Runs once during Raspberry Pi OS first boot (from firstrun.sh or cloud-init).
-# Copies the offline app bundle from the SD boot partition to /opt/eink-dashboard
-# and registers a one-shot systemd service that runs install.sh once Wi-Fi is up,
-# writes a log back to the SD boot partition, and reboots into the E-Ink Kiosk.
+# Runs once via systemd.run=/boot/firmware/eink-firstboot-hook.sh on next boot.
+# Works on Bullseye, Bookworm, and Trixie — even if the Pi was booted before!
 set -euo pipefail
 
 if [ -d /boot/firmware/eink-dashboard ]; then
@@ -12,6 +10,16 @@ elif [ -d /boot/eink-dashboard ]; then
 else
   exit 0
 fi
+
+mount -o remount,rw "$BOOT_DIR" 2>/dev/null || true
+
+# Clean up cmdline.txt immediately so this hook never loops
+if [ -f "$BOOT_DIR/cmdline.txt" ]; then
+  sed -i 's| systemd\.run=[^ ]*||g; s| systemd\.run_success_action=[^ ]*||g; s| systemd\.unit=kernel-command-line\.target||g' "$BOOT_DIR/cmdline.txt"
+fi
+
+# Remove Bluetooth pairing wizard trigger if present
+rm -f "$BOOT_DIR/btautopair"
 
 APP_DIR="/opt/eink-dashboard"
 mkdir -p "$APP_DIR"
@@ -25,6 +33,9 @@ LOG_FILE="$BOOT_DIR/eink-install.log"
 exec > >(tee -a "\$LOG_FILE") 2>&1
 
 echo "=== E-Ink Dashboard: start automatycznej instalacji (\$(date)) ==="
+
+# Repair any interrupted dpkg state just in case power was cut earlier
+dpkg --configure -a || true
 
 # Wait up to 120 seconds for Wi-Fi / Internet to come online
 for i in \$(seq 1 60); do
@@ -63,16 +74,9 @@ TimeoutStartSec=1800
 WantedBy=multi-user.target
 EOF
 
-# Enable manually via symlink (works even in early firstrun environment)
+# Enable manually via symlink (works in early kernel-command-line.target)
 mkdir -p /etc/systemd/system/multi-user.target.wants
 ln -sf /etc/systemd/system/eink-firstboot.service \
   /etc/systemd/system/multi-user.target.wants/eink-firstboot.service
 
-# If we are running from cloud-init (normal boot, not kernel-command-line.target),
-# trigger the service immediately in background so no extra manual reboot is needed.
-if [ -d /run/systemd/system ]; then
-  systemctl daemon-reload 2>/dev/null || true
-  if ! systemctl is-active --quiet kernel-command-line.target 2>/dev/null; then
-    systemctl start --no-block eink-firstboot.service 2>/dev/null || true
-  fi
-fi
+sync

@@ -1,6 +1,7 @@
 # ==============================================================================
 # Automatyczny skrypt Windows: przygotowuje kartę SD (bootfs) po Raspberry Pi
-# Imager tak, aby Raspberry Pi samo wszystko zainstalowało bez użycia SSH.
+# Imager tak, aby Raspberry Pi samo wszystko zainstalowało bez użycia SSH
+# i bez kreatora Bluetooth (działa także na już raz uruchomionej karcie!).
 # ==============================================================================
 $ErrorActionPreference = "Stop"
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
@@ -34,13 +35,7 @@ foreach ($drive in [System.IO.DriveInfo]::GetDrives()) {
 
 if ($Candidates.Count -eq 0) {
     Write-Host "Nie wykryłem automatycznie karty SD z wgranym Raspberry Pi OS!" -ForegroundColor Yellow
-    Write-Host ""
-    Write-Host "Sprawdź, czy:"
-    Write-Host "  1. Wgrałeś już Raspberry Pi OS w Raspberry Pi Imager."
-    Write-Host "  2. Jeśli po wgraniu karta zniknęła z Windowsa — wyjmij ją na 2 sekundy i włóż z powrotem."
-    Write-Host "     (Jeśli Windows zapyta o formatowanie — kliknij ANULUJ!)"
-    Write-Host ""
-    $manual = Read-Host "Albo wpisz ręcznie literę dysku bootfs (np. D) i naciśnij Enter (puste = wyjście)"
+    $manual = Read-Host "Wpisz ręcznie literę dysku bootfs (np. D) i naciśnij Enter (puste = wyjście)"
     if ([string]::IsNullOrWhiteSpace($manual)) { exit 1 }
     $letter = $manual.Trim().TrimEnd(':','\') + ":\"
     if (-not (Test-Path (Join-Path $letter "config.txt"))) {
@@ -61,7 +56,7 @@ if ($Candidates.Count -eq 0) {
 }
 
 Write-Host ""
-Write-Host "[1/3] Kopiuję aplikację i 39 fiszek na kartę SD ($BootRoot\eink-dashboard)..."
+Write-Host "[1/4] Kopiuję aplikację i 39 fiszek na kartę SD ($BootRoot\eink-dashboard)..."
 $TargetApp = Join-Path $BootRoot "eink-dashboard"
 if (Test-Path $TargetApp) { Remove-Item -Recurse -Force $TargetApp }
 New-Item -ItemType Directory -Path $TargetApp | Out-Null
@@ -74,66 +69,43 @@ foreach ($item in $ItemsToCopy) {
     }
 }
 
-Write-Host "[2/3] Kopiuję skrypt pierwszego uruchomienia..."
+Write-Host "[2/4] Usuwam ekran parowania Bluetooth (btautopair) i kopiuję skrypt startowy..."
+$BtFile = Join-Path $BootRoot "btautopair"
+if (Test-Path $BtFile) {
+    Remove-Item -Force $BtFile
+    Write-Host "  -> Usunięto btautopair (koniec z komunikatem o myszce Bluetooth!)." -ForegroundColor Green
+}
+
 $HookSrc = Join-Path $BundleDir "scripts\eink-firstboot-hook.sh"
 $HookDst = Join-Path $BootRoot "eink-firstboot-hook.sh"
 Copy-Item -Force $HookSrc $HookDst
 
-Write-Host "[3/3] Podpinam autoinstalację do pierwszego startu Raspberry Pi..."
 $Utf8NoBom = New-Object System.Text.UTF8Encoding($false)
-$FirstrunPath = Join-Path $BootRoot "firstrun.sh"
-$UserDataPath = Join-Path $BootRoot "user-data"
-$CmdlinePath  = Join-Path $BootRoot "cmdline.txt"
 
-$HookCall = 'bash /boot/firmware/eink-firstboot-hook.sh 2>/dev/null || bash /boot/eink-firstboot-hook.sh 2>/dev/null || true'
+Write-Host "[3/4] Wymuszam sygnał HDMI dla monitora E-Ink w config.txt..."
+$ConfigPath = Join-Path $BootRoot "config.txt"
+$cfg = [System.IO.File]::ReadAllText($ConfigPath, $Utf8NoBom)
+if ($cfg -notmatch "(?m)^hdmi_force_hotplug=1") {
+    $cfg = $cfg.TrimEnd() + "`n`n# E-Ink monitor HDMI hotplug`nhdmi_force_hotplug=1`n"
+    $cfg = $cfg -replace "`r`n", "`n"
+    [System.IO.File]::WriteAllText($ConfigPath, $cfg, $Utf8NoBom)
+}
 
-if (Test-Path $UserDataPath) {
-    # Raspberry Pi OS Trixie / cloud-init
-    $content = [System.IO.File]::ReadAllText($UserDataPath, $Utf8NoBom)
-    if ($content -notmatch "eink-firstboot-hook\.sh") {
-        if ($content -match "(?m)^runcmd:\s*$") {
-            $content = $content -replace "(?m)^runcmd:\s*$", "runcmd:`n  - $HookCall"
-        } else {
-            $content = $content.TrimEnd() + "`n`nruncmd:`n  - $HookCall`n"
-        }
-        $content = $content -replace "`r`n", "`n"
-        [System.IO.File]::WriteAllText($UserDataPath, $content, $Utf8NoBom)
-    }
-    Write-Host "  -> Podpięto pod cloud-init (user-data)." -ForegroundColor Green
-} elseif (Test-Path $FirstrunPath) {
-    # Raspberry Pi OS Bookworm / Bullseye with Imager customization
-    $content = [System.IO.File]::ReadAllText($FirstrunPath, $Utf8NoBom)
-    if ($content -notmatch "eink-firstboot-hook\.sh") {
-        if ($content -match "(?m)^rm -f /boot") {
-            $content = $content -replace "(?m)^(rm -f /boot)", "$HookCall`n`$1"
-        } elseif ($content -match "(?m)^exit 0") {
-            $content = $content -replace "(?m)^(exit 0)", "$HookCall`n`$1"
-        } else {
-            $content = $content.TrimEnd() + "`n$HookCall`n"
-        }
-        $content = $content -replace "`r`n", "`n"
-        [System.IO.File]::WriteAllText($FirstrunPath, $content, $Utf8NoBom)
-    }
-    Write-Host "  -> Podpięto pod firstrun.sh (bez ruszania Twojego Wi-Fi i hasła!)." -ForegroundColor Green
-} else {
-    # Fallback: create firstrun.sh and hook cmdline.txt
-    $newFirstrun = "#!/bin/bash`nset +e`n$HookCall`nrm -f /boot/firstrun.sh /boot/firmware/firstrun.sh`nexit 0`n"
-    [System.IO.File]::WriteAllText($FirstrunPath, $newFirstrun, $Utf8NoBom)
-    $cmd = ([System.IO.File]::ReadAllText($CmdlinePath, $Utf8NoBom)).Trim()
-    if ($cmd -notmatch "firstrun\.sh") {
-        $cmd = "$cmd systemd.run=/boot/firstrun.sh systemd.run_success_action=reboot systemd.unit=kernel-command-line.target"
-        [System.IO.File]::WriteAllText($CmdlinePath, "$cmd`n", $Utf8NoBom)
-    }
-    Write-Host "  -> Utworzono firstrun.sh i podpięto do cmdline.txt." -ForegroundColor Green
+Write-Host "[4/4] Podpinam jednorazową autoinstalację w cmdline.txt..."
+$CmdlinePath = Join-Path $BootRoot "cmdline.txt"
+$cmd = ([System.IO.File]::ReadAllText($CmdlinePath, $Utf8NoBom)).Trim()
+if ($cmd -notmatch "eink-firstboot-hook\.sh") {
+    $cmd = "$cmd systemd.run=/boot/firmware/eink-firstboot-hook.sh systemd.run_success_action=reboot systemd.unit=kernel-command-line.target"
+    [System.IO.File]::WriteAllText($CmdlinePath, "$cmd`n", $Utf8NoBom)
 }
 
 Write-Host ""
 Write-Host "============================================================" -ForegroundColor Green
-Write-Host "  GOTOWE! MOŻESZ WYJĄĆ KARTĘ SD!" -ForegroundColor Green
+Write-Host "  GOTOWE! MOŻESZ BEZPIECZNIE WYSUNĄĆ KARTĘ SD!" -ForegroundColor Green
 Write-Host "============================================================" -ForegroundColor Green
-Write-Host "  1. Bezpiecznie wysuń kartę SD i włóż ją do Raspberry Pi Zero W."
-Write-Host "  2. Podłącz monitor E-Ink (mini-HDMI) oraz zasilacz (PWR)."
-Write-Host "  3. Poczekaj ok. 10-15 minut (Pi samo zainstaluje wszystko i 2x się zrestartuje)."
+Write-Host "  1. Najpierw WŁĄCZ monitor E-Ink."
+Write-Host "  2. Włóż kartę SD do Raspberry Pi Zero W i podłącz zasilacz (PWR)."
+Write-Host "  3. Poczekaj ok. 10-15 minut (Pi samo zainstaluje wszystko i samo się zrestartuje)."
 Write-Host "  4. Ekran E-Ink sam pokaże fiszki, a pilot na telefonie zadziała pod:"
 Write-Host "        http://fiszki.local:8080/control" -ForegroundColor Yellow
 Write-Host ""
