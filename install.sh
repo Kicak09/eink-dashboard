@@ -180,12 +180,14 @@ for CMDLINE in /boot/firmware/cmdline.txt /boot/cmdline.txt; do
   fi
 done
 
-# Wyłączenie Glamor (oszczędza RAM/CMA na Pi Zero W) i wygaszacza na poziomie Xorg
+# Konfiguracja Xorg pod Raspberry Pi Zero W (vc4 to platform DRM, nie PCI — wymaga OutputClass + PrimaryGPU)
 mkdir -p /etc/X11/xorg.conf.d
 cat > /etc/X11/xorg.conf.d/10-eink-kms.conf <<'EOF'
-Section "Device"
-  Identifier "VC4"
+Section "OutputClass"
+  Identifier "vc4"
+  MatchDriver "vc4"
   Driver "modesetting"
+  Option "PrimaryGPU" "true"
   Option "AccelMethod" "none"
 EndSection
 
