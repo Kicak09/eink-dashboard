@@ -189,14 +189,100 @@
     apiPost("/api/restart-kiosk", {}, "Restartuję ekran E-Ink...");
   });
 
-  document.getElementById("btn-ota-update").addEventListener("click", function () {
-    showToast("Pobieram aktualizację z GitHuba...");
-    fetch("/api/update", { method: "POST" })
+  const $otaBox = document.getElementById("ota-status-box");
+  const $chkAutoUpdate = document.getElementById("chk-auto-update");
+  let otaPollTimer = null;
+
+  function loadOtaStatus() {
+    fetch("/api/ota-status", { cache: "no-store" })
       .then(function (r) { return r.json(); })
       .then(function (d) {
-        showToast((d && d.message) || "Aktualizacja uruchomiona ✓");
+        if (!d) return;
+        $chkAutoUpdate.checked = Boolean(d.auto_update_on_boot);
+        const st = d.status || {};
+        $otaBox.textContent = "Wersja: " + (d.version || "?") + (st.step ? " · " + st.step : "") + (st.error ? " · BŁĄD: " + st.error : "");
+        if (st.state === "ok" || st.state === "error") {
+          clearInterval(otaPollTimer);
+          otaPollTimer = null;
+        }
       })
-      .catch(function () { showToast("Błąd aktualizacji"); });
+      .catch(function () {
+        $otaBox.textContent = "Trwa restart serwera po aktualizacji...";
+      });
+  }
+
+  function startOta(full) {
+    if (full && !confirm("Uruchomić pełną aktualizację wraz z usługami systemowymi? Potrwa ok. 1–2 min.")) return;
+    showToast("Uruchamiam aktualizację z GitHuba...");
+    $otaBox.textContent = "Pobieram aktualizację z GitHuba...";
+    fetch("/api/update", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ full: Boolean(full) }),
+    })
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        if (!d || !d.ok) {
+          const err = (d && d.error) || "Błąd aktualizacji";
+          $otaBox.textContent = "BŁĄD: " + err;
+          showToast(err);
+          return;
+        }
+        showToast(d.message || "Aktualizacja uruchomiona ✓");
+        clearInterval(otaPollTimer);
+        otaPollTimer = setInterval(loadOtaStatus, 2500);
+      })
+      .catch(function () { showToast("Błąd połączenia"); });
+  }
+
+  document.getElementById("btn-ota-update").addEventListener("click", function () { startOta(false); });
+  document.getElementById("btn-ota-full").addEventListener("click", function () { startOta(true); });
+
+  $chkAutoUpdate.addEventListener("change", function () {
+    apiPost("/api/auto-update", { enabled: $chkAutoUpdate.checked }, $chkAutoUpdate.checked ? "Auto-aktualizacja włączona ✓" : "Auto-aktualizacja wyłączona");
+  });
+
+  document.getElementById("btn-reboot-pi").addEventListener("click", function () {
+    if (!confirm("Zrestartować całe Raspberry Pi? Wróci za ok. 1–2 minuty.")) return;
+    apiPost("/api/reboot", {}, "Restartuję Raspberry Pi...");
+  });
+
+  document.getElementById("btn-hdmi-shot").addEventListener("click", function () {
+    const img = document.getElementById("hdmi-shot-img");
+    img.src = "/api/screenshot?t=" + Date.now();
+    img.classList.remove("hidden");
+    showToast("Pobieram realny podgląd HDMI...");
+  });
+
+  let lastDebugText = "";
+  document.getElementById("btn-load-logs").addEventListener("click", function () {
+    const box = document.getElementById("debug-logs-box");
+    const copyBtn = document.getElementById("btn-copy-logs");
+    box.textContent = "Pobieram logi...";
+    box.classList.remove("hidden");
+    fetch("/api/debug", { cache: "no-store" })
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        lastDebugText = JSON.stringify(d, null, 2);
+        box.textContent =
+          "Wersja: " + d.version + " (" + d.commit + ") | Arch: " + d.arch + "\n" +
+          "Usługi: dashboard=" + d.dashboard_service + " | kiosk=" + d.kiosk_service + "\n\n" +
+          "--- XRANDR ---\n" + d.xrandr + "\n\n" +
+          "--- KIOSK LOG ---\n" + d.kiosk_log + "\n\n" +
+          "--- SYSTEM LOGS ---\n" + d.system_logs;
+        copyBtn.classList.remove("hidden");
+      })
+      .catch(function () { box.textContent = "Błąd pobierania logów."; });
+  });
+
+  document.getElementById("btn-copy-logs").addEventListener("click", function () {
+    if (navigator.clipboard && lastDebugText) {
+      navigator.clipboard.writeText(lastDebugText).then(function () { showToast("Skopiowano raport ✓"); });
+    }
+  });
+
+  $advancedDetails.addEventListener("toggle", function () {
+    if ($advancedDetails.open) loadOtaStatus();
   });
 
   document.getElementById("btn-prev").addEventListener("click", function () {

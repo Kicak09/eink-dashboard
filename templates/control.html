@@ -129,18 +129,35 @@
           </div>
 
           <div class="field-group">
-            <label>Ekran i aktualizacje przez internet</label>
+            <label>Ekran, aktualizacje przez internet i diagnostyka</label>
             <div class="btn-row">
-              <button id="btn-refresh-eink" class="btn">Wyczyść smugi na ekranie</button>
-              <button id="btn-restart-kiosk" class="btn">🔁 Zrestartuj ekran</button>
+              <button id="btn-refresh-eink" class="btn">Wyczyść smugi</button>
+              <button id="btn-restart-kiosk" class="btn">🔁 Restart ekranu</button>
               <button id="btn-ota-update" class="btn">🔄 Aktualizuj z GitHuba</button>
+              <button id="btn-ota-full" class="btn">📦 Pełna aktualizacja</button>
+              <button id="btn-reboot-pi" class="btn">⚡ Restart całego Pi</button>
             </div>
+            <div style="margin-top:8px; display:flex; align-items:center; gap:8px; font-size:14px;">
+              <input id="chk-auto-update" type="checkbox" style="width:18px; height:18px; min-height:auto;">
+              <label for="chk-auto-update" style="margin:0; font-weight:500;">Automatycznie aktualizuj z GitHuba przy starcie Pi</label>
+            </div>
+            <div id="ota-status-box" style="margin-top:8px; font-size:13px; color:#374151;"></div>
+          </div>
+
+          <div class="field-group">
+            <div class="btn-row">
+              <button id="btn-hdmi-shot" class="btn">📸 Podgląd realnego HDMI</button>
+              <button id="btn-load-logs" class="btn">📋 Pokaż logi systemu</button>
+              <button id="btn-copy-logs" class="btn hidden">📋 Kopiuj raport</button>
+            </div>
+            <img id="hdmi-shot-img" class="hidden" alt="Realny zrzut HDMI" style="margin-top:10px; width:100%; border:1px solid #111827; border-radius:6px;">
+            <pre id="debug-logs-box" class="hidden" style="margin-top:10px; max-height:260px; overflow:auto; background:#111827; color:#f3f4f6; padding:10px; border-radius:8px; font-size:12px; white-space:pre-wrap;"></pre>
           </div>
 
           <hr class="sep">
 
           <div class="sim-head">
-            <strong>Podgląd ekranu 10,1"</strong>
+            <strong>Symulator 10,1" (podgląd układu)</strong>
             <div class="sim-controls">
               <span id="badge-sys-diff" class="pill pill-info hidden">Różnice DSM-5 / ICD</span>
               <span id="badge-overflow" class="pill pill-warn hidden">Treść nie mieści się na ekranie</span>

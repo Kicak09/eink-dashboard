@@ -164,42 +164,112 @@ def api_refresh():
 def api_update():
     import subprocess
 
+    data = request.get_json(silent=True) or {}
+    full = bool(data.get("full", False))
     script = BASE_DIR / "scripts" / "ota_update.sh"
     if not script.exists():
         return jsonify({"ok": False, "error": "Brak skryptu ota_update.sh"}), 404
+    cmd = ["sudo", "-n", str(script)]
+    if full:
+        cmd.append("--full")
     try:
-        subprocess.Popen(
-            ["sudo", "-n", str(script)],
-            stdout=subprocess.DEVNULL,
-            stderr=subprocess.DEVNULL,
-        )
-        return jsonify({"ok": True, "message": "Pobieram aktualizację z GitHuba — ekran odświeży się za ~15 s!"})
+        # Quick preflight check that sudoers rule is active
+        chk = subprocess.run(["sudo", "-n", "-l", str(script)], capture_output=True, text=True, timeout=3)
+        if chk.returncode != 0:
+            return jsonify({"ok": False, "error": "Brak uprawnień sudo dla OTA (zainstaluj najpierw v2.0 z karty SD)."}), 403
+        subprocess.Popen(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        return jsonify({"ok": True, "message": "Aktualizacja uruchomiona — śledzę postęp..."})
     except Exception as exc:
         return jsonify({"ok": False, "error": str(exc)}), 500
+
+
+@app.route("/api/ota-status", methods=["GET"])
+def api_ota_status():
+    import json as _json
+
+    status_path = Path("/run/eink-ota.status.json")
+    log_path = Path("/tmp/eink-ota.log")
+    ver_path = BASE_DIR / "VERSION"
+    status = {"state": "idle", "step": "Gotowy"}
+    if status_path.exists():
+        try:
+            status = _json.loads(status_path.read_text(encoding="utf-8", errors="replace"))
+        except Exception:
+            pass
+    log_tail = ""
+    if log_path.exists():
+        try:
+            log_tail = "\n".join(log_path.read_text(encoding="utf-8", errors="replace").splitlines()[-30:])
+        except OSError:
+            pass
+    return jsonify({
+        "status": status,
+        "version": ver_path.read_text(encoding="utf-8").strip() if ver_path.exists() else "unknown",
+        "auto_update_on_boot": (BASE_DIR / "data" / "auto_update_on_boot").exists(),
+        "log": log_tail,
+    })
+
+
+@app.route("/api/auto-update", methods=["POST"])
+def api_auto_update():
+    data = request.get_json(silent=True) or {}
+    enabled = bool(data.get("enabled", False))
+    flag = BASE_DIR / "data" / "auto_update_on_boot"
+    if enabled:
+        flag.write_text("1\n", encoding="utf-8")
+    else:
+        flag.unlink(missing_ok=True)
+    return jsonify({"ok": True, "auto_update_on_boot": flag.exists()})
 
 
 @app.route("/api/restart-kiosk", methods=["POST"])
 def api_restart_kiosk():
     import subprocess
 
-    try:
-        subprocess.Popen(
-            ["sudo", "-n", "systemctl", "restart", "eink-kiosk.service"],
-            stdout=subprocess.DEVNULL,
-            stderr=subprocess.DEVNULL,
-        )
-        return jsonify({"ok": True, "message": "Restartuję ekran E-Ink..."})
-    except Exception as exc:
-        return jsonify({"ok": False, "error": str(exc)}), 500
+    ctl = BASE_DIR / "scripts" / "sys_ctl.sh"
+    res = subprocess.run(["sudo", "-n", str(ctl), "restart-kiosk"], capture_output=True, text=True, timeout=5)
+    if res.returncode != 0:
+        return jsonify({"ok": False, "error": (res.stderr or res.stdout).strip() or "Brak uprawnień sudo"}), 500
+    return jsonify({"ok": True, "message": "Restartuję ekran E-Ink..."})
+
+
+@app.route("/api/reboot", methods=["POST"])
+def api_reboot():
+    import subprocess
+
+    ctl = BASE_DIR / "scripts" / "sys_ctl.sh"
+    res = subprocess.run(["sudo", "-n", str(ctl), "reboot"], capture_output=True, text=True, timeout=5)
+    if res.returncode != 0:
+        return jsonify({"ok": False, "error": (res.stderr or res.stdout).strip() or "Brak uprawnień sudo"}), 500
+    return jsonify({"ok": True, "message": "Raspberry Pi uruchamia się ponownie (~1–2 min)..."})
+
+
+@app.route("/api/screenshot", methods=["GET"])
+def api_screenshot():
+    import subprocess
+    from flask import send_file
+
+    ctl = BASE_DIR / "scripts" / "sys_ctl.sh"
+    res = subprocess.run(["sudo", "-n", str(ctl), "screenshot"], capture_output=True, text=True, timeout=8)
+    if res.returncode != 0:
+        return jsonify({"ok": False, "error": (res.stderr or res.stdout).strip() or "Nie udało się zrobić zrzutu HDMI"}), 500
+    img_path = Path("/run/eink-kiosk/screen.png")
+    if not img_path.exists():
+        return jsonify({"ok": False, "error": "Brak pliku zrzutu ekranu"}), 404
+    resp = send_file(str(img_path), mimetype="image/png")
+    resp.headers["Cache-Control"] = "no-store"
+    return resp
 
 
 @app.route("/api/debug", methods=["GET"])
 def api_debug():
     import subprocess
 
+    ctl = BASE_DIR / "scripts" / "sys_ctl.sh"
+
     def run_cmd(cmd: str) -> str:
         try:
-            out = subprocess.check_output(cmd, shell=True, stderr=subprocess.STDOUT, timeout=3)
+            out = subprocess.check_output(cmd, shell=True, stderr=subprocess.STDOUT, timeout=4)
             return out.decode("utf-8", errors="replace").strip()
         except Exception as exc:
             return f"err: {exc}"
@@ -214,17 +284,20 @@ def api_debug():
         except OSError as exc:
             return f"err: {exc}"
 
+    ver_path = BASE_DIR / "VERSION"
     return jsonify({
+        "version": ver_path.read_text(encoding="utf-8").strip() if ver_path.exists() else "unknown",
+        "commit": run_cmd(f"git -c safe.directory={BASE_DIR} -C {BASE_DIR} rev-parse --short HEAD"),
         "arch": run_cmd("uname -m"),
         "hostname": run_cmd("hostname"),
-        "version": run_cmd(f"git -C {BASE_DIR} rev-parse --short HEAD"),
+        "auto_update_on_boot": (BASE_DIR / "data" / "auto_update_on_boot").exists(),
+        "dashboard_service": run_cmd("systemctl is-active eink-dashboard.service"),
         "kiosk_service": run_cmd("systemctl is-active eink-kiosk.service"),
-        "processes": run_cmd("ps aux | grep -E 'Xorg|openbox|surf|chromium|epiphany|kiosk' | grep -v grep"),
-        "xrandr": run_cmd("DISPLAY=:0 xrandr --current"),
-        "kiosk_log": tail_file("/tmp/eink-kiosk.log"),
-        "startx_log": tail_file("/tmp/eink-startx.log"),
+        "processes": run_cmd("ps aux | grep -E 'Xorg|openbox|surf|chromium|kiosk' | grep -v grep"),
+        "xrandr": run_cmd(f"sudo -n {ctl} xrandr"),
+        "kiosk_log": tail_file("/run/eink-kiosk/kiosk.log"),
         "ota_log": tail_file("/tmp/eink-ota.log"),
-        "xorg_log": tail_file(str(Path.home() / ".local/share/xorg/Xorg.0.log"), 25),
+        "system_logs": run_cmd(f"sudo -n {ctl} logs"),
     })
 
 

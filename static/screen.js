@@ -82,7 +82,7 @@
           slidePill +
         "</div>" +
         '<div class="fc-head-sub">' +
-          '<div class="fc-duration">⏱ ' + esc(card.czas_skrot || "—") + "</div>" +
+          '<div class="fc-duration">Czas: ' + esc(card.czas_skrot || "—") + "</div>" +
           '<div class="fc-dzial">' + esc(card.dzial || "") + "</div>" +
         "</div>" +
       "</div>";
@@ -231,7 +231,7 @@
     const isBreak = p.phase === "break";
     const statusMap = {
       running: isBreak ? "○ PRZERWA" : "● PRACA",
-      paused: "❚❚ PAUZA",
+      paused: "|| PAUZA",
       finished: "✓ UKOŃCZONO",
       idle: "GOTOWY",
     };
