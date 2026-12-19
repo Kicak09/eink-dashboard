@@ -48,7 +48,7 @@ fi
 
 echo "[3/7] Instalacja wymaganych pakietów systemowych (może potrwać kilka minut)..."
 export DEBIAN_FRONTEND=noninteractive
-apt-get update -qq
+apt-get update -qq || true
 apt-get install -y --no-install-recommends \
   git \
   curl \
@@ -57,14 +57,13 @@ apt-get install -y --no-install-recommends \
   python3-evdev \
   avahi-daemon \
   xserver-xorg \
-  xserver-xorg-legacy \
   x11-xserver-utils \
   xinit \
   openbox \
   unclutter \
   surf \
   fonts-dejavu \
-  fonts-liberation
+  fonts-liberation || true
 
 # Chromium only works reliably on ARMv7+ (Pi Zero 2 W / Pi 3 / 4 / 5); on Pi Zero W (armv6l) we use surf
 if [ "$(uname -m)" != "armv6l" ]; then
@@ -90,7 +89,7 @@ elif [ -d "$APP_DIR/.git" ]; then
   git -C "$APP_DIR" reset --hard origin/main || true
 else
   rm -rf "$APP_DIR"
-  git clone --depth 1 "$REPO_URL" "$APP_DIR"
+  git clone --depth 1 "$REPO_URL" "$APP_DIR" || true
 fi
 
 mkdir -p "$APP_DIR/cache" "$APP_DIR/data"
@@ -139,13 +138,6 @@ systemctl set-default multi-user.target || true
 systemctl disable lightdm 2>/dev/null || true
 systemctl disable getty@tty1.service 2>/dev/null || true
 
-# Pozwól Xorg startować z usługi systemd na vt1
-mkdir -p /etc/X11
-cat > /etc/X11/Xwrapper.config <<'EOF'
-allowed_users=anybody
-needs_root_rights=yes
-EOF
-
 cat > /etc/systemd/system/eink-kiosk.service <<EOF
 [Unit]
 Description=E-Ink Dashboard X11 Kiosk
@@ -155,14 +147,12 @@ Conflicts=getty@tty1.service
 
 [Service]
 Type=simple
-User=$TARGET_USER
-PAMName=login
+User=root
 TTYPath=/dev/tty1
 StandardInput=tty
 StandardOutput=append:/tmp/eink-startx.log
 StandardError=append:/tmp/eink-startx.log
-Environment=HOME=$TARGET_HOME
-Environment=USER=$TARGET_USER
+Environment=HOME=/root
 ExecStart=/usr/bin/xinit $APP_DIR/scripts/kiosk.sh -- :0 vt1 -keeptty -nocursor
 Restart=always
 RestartSec=5
