@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pilot do ekranu E-Ink</title>
+  <link rel="stylesheet" href="/static/control.css">
+</head>
+<body>
+  <div class="ctrl-container">
+    <header class="ctrl-header">
+      <h1>Pilot do ekranu</h1>
+      <div id="status-main" class="status-main">Łączenie z ekranem...</div>
+      <div id="status-sub" class="status-sub"></div>
+      <button id="btn-auto-return" class="btn btn-return hidden">↩ Wróć do trybu automatycznego</button>
+    </header>
+
+    <!-- 1. Daily Flashcard Remote -->
+    <section class="card">
+      <h2>Fiszki</h2>
+      <div class="tile-grid">
+        <button id="btn-prev" class="tile-btn">← Poprzednia</button>
+        <button id="btn-next" class="tile-btn">Następna →</button>
+        <button id="btn-toggle-hard" class="tile-btn">☆ Trudna</button>
+        <button id="btn-toggle-master" class="tile-btn">✓ Umiem</button>
+      </div>
+    </section>
+
+    <!-- 2. Daily Pomodoro Remote -->
+    <section class="card">
+      <h2>Pomodoro</h2>
+      <div class="pomo-actions">
+        <button id="btn-pomo-toggle" class="tile-btn tile-primary">▶ Włącz Pomodoro (25 min)</button>
+        <button id="btn-pomo-stop" class="tile-btn hidden">■ Zakończ</button>
+      </div>
+
+      <details class="sub-details">
+        <summary>Dostosuj czas, nazwę zadania lub cofnij blok</summary>
+        <div class="details-body">
+          <div class="field-group">
+            <label for="pomo-task">Nazwa zadania</label>
+            <input id="pomo-task" type="text" placeholder="np. Powtórka zaburzeń nastroju">
+          </div>
+          <div class="field-row-3">
+            <div class="field-group">
+              <label for="pomo-blocks">Bloki</label>
+              <input id="pomo-blocks" type="number" min="1" max="8" value="4">
+            </div>
+            <div class="field-group">
+              <label for="pomo-work">Praca (min)</label>
+              <input id="pomo-work" type="number" min="5" max="90" value="25">
+            </div>
+            <div class="field-group">
+              <label for="pomo-break">Przerwa (min)</label>
+              <input id="pomo-break" type="number" min="1" max="30" value="5">
+            </div>
+          </div>
+          <div class="btn-row">
+            <button id="btn-pomo-reset" class="btn">Od nowa ten blok</button>
+            <button id="btn-pomo-back" class="btn">Poprzedni etap</button>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <!-- 3. Quick Note / Chords -->
+    <section class="card">
+      <details id="note-details" class="top-details">
+        <summary>📝 Wyślij szybką notatkę lub akordy na ekran</summary>
+        <div class="details-body">
+          <div class="field-group">
+            <label for="note-title">Tytuł</label>
+            <input id="note-title" type="text" placeholder="np. Akordy / Lista na dziś">
+          </div>
+          <div class="field-group">
+            <label for="note-body">Treść (równy układ tekstu, np. na akordy lub listę)</label>
+            <textarea id="note-body" rows="5" placeholder="Wpisz notatkę..."></textarea>
+          </div>
+          <div class="btn-row">
+            <button id="btn-note-show" class="tile-btn tile-primary">Pokaż na ekranie</button>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <!-- 4. Advanced Settings & 10.1" Simulator (Collapsed by default) -->
+    <section class="card">
+      <details id="advanced-details" class="top-details">
+        <summary>⚙ Więcej ustawień i podgląd ekranu 10,1"</summary>
+        <div class="details-body">
+          <div class="field-group">
+            <label>Układ fiszek na ekranie</label>
+            <div class="btn-row">
+              <button id="btn-layout-slides" class="btn">2 slajdy (duże litery)</button>
+              <button id="btn-layout-single" class="btn">1 ekran (kompaktowy)</button>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label>Co ile zmieniać fiszkę</label>
+            <div class="btn-row">
+              <button id="btn-rot-180" class="btn">Co 3 min</button>
+              <button id="btn-rot-300" class="btn">Co 5 min</button>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label>Zestaw fiszek</label>
+            <div class="btn-row">
+              <button class="btn" data-mode="auto">Automatyczny</button>
+              <button class="btn" data-mode="daily_pool">Dzisiejsze fiszki</button>
+              <button class="btn" data-mode="hard_only">Tylko trudne</button>
+              <button class="btn" data-mode="mixed">Mieszany</button>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label>Podejrzyj inne pory dnia</label>
+            <div class="btn-row">
+              <button class="btn" data-mode="gospel">Ewangelia (08–09)</button>
+              <button class="btn" data-mode="psalm">Psalm (23–00)</button>
+              <button class="btn" data-mode="night">Tryb nocny (00–08)</button>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="plan-day-select">Dzień 30-dniowego planu</label>
+            <select id="plan-day-select"></select>
+          </div>
+
+          <div class="field-group">
+            <button id="btn-refresh-eink" class="btn">Wyczyść smugi na ekranie</button>
+          </div>
+
+          <hr class="sep">
+
+          <div class="sim-head">
+            <strong>Podgląd ekranu 10,1"</strong>
+            <div class="sim-controls">
+              <span id="badge-sys-diff" class="pill pill-info hidden">Różnice DSM-5 / ICD</span>
+              <span id="badge-overflow" class="pill pill-warn hidden">Treść nie mieści się na ekranie</span>
+              <span id="badge-fit-ok" class="pill pill-ok hidden">✓ Mieści się idealnie</span>
+              <select id="sim-res" aria-label="Rozdzielczość podglądu">
+                <option value="1280x800" selected>1280 × 800</option>
+                <option value="1024x600">1024 × 600</option>
+              </select>
+            </div>
+          </div>
+          <div id="sim-viewport" class="sim-viewport">
+            <iframe id="sim-frame" title="Podgląd ekranu E-Ink"></iframe>
+          </div>
+        </div>
+      </details>
+    </section>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="/static/control.js"></script>
+</body>
+</html>

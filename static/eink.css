@@ -1,0 +1,602 @@
+/* Swiss Editorial E-Ink stylesheet (10.1" wall-mounted display, 1–1.5 m distance)
+   #FFFFFF background, #000000 ink, zero shadows, zero gradients, zero animations. */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  box-shadow: none !important;
+  text-shadow: none !important;
+  transition: none !important;
+  animation: none !important;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  background: #FFFFFF;
+  color: #000000;
+  font-family: "DejaVu Sans", "Liberation Sans", Arial, Helvetica, sans-serif;
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+#eink-flash {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: none;
+  background: #000000;
+}
+
+.eink-shell {
+  display: flex;
+  flex-direction: column;
+  width: 100vw;
+  height: 100vh;
+  background: #FFFFFF;
+  color: #000000;
+}
+
+/* ---------------- TOP HEADER ---------------- */
+.eink-header {
+  flex: 0 0 46px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 30px;
+  border-bottom: 1px solid #000000;
+  background: #FFFFFF;
+}
+
+.view-night .eink-header {
+  border-bottom: none;
+}
+
+.header-left {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+}
+
+.clock-time {
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  font-variant-numeric: tabular-nums;
+}
+
+.clock-date {
+  font-size: 15px;
+  font-weight: 400;
+}
+
+.header-mode {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.view-night .header-mode {
+  display: none;
+}
+
+/* ---------------- MAIN STAGE ---------------- */
+.eink-stage {
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: 18px 30px 16px 30px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.loading-msg {
+  margin: auto;
+  font-size: 22px;
+  font-weight: 400;
+}
+
+/* ---------------- FLASHCARD EDITORIAL LAYOUT ---------------- */
+.fc-wrap {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  gap: 14px;
+}
+
+.fc-head {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid #000000;
+}
+
+.fc-head-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+}
+
+.fc-title {
+  font-family: "DejaVu Serif", "Liberation Serif", Georgia, serif;
+  font-size: 31px;
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.2px;
+}
+
+.fc-slide-pill {
+  flex-shrink: 0;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 3px 10px;
+  border: 1.5px solid #000000;
+  white-space: nowrap;
+}
+
+.fc-head-sub {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.fc-duration {
+  font-size: 18.5px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.fc-dzial {
+  font-size: 14.5px;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* Section eyebrow heading (no black boxes!) */
+.sec-label {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  border-bottom: 1.5px solid #000000;
+  padding-bottom: 4px;
+  margin-bottom: 10px;
+}
+
+/* SLIDE 1/2: Large glanceable differential list */
+.fc-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.diff-list {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  justify-content: flex-start;
+}
+
+.diff-row {
+  display: grid;
+  grid-template-columns: 24% 1fr;
+  gap: 20px;
+  padding: 11px 0;
+  border-bottom: 1px dotted #000000;
+  align-items: baseline;
+}
+
+.diff-row:last-child {
+  border-bottom: none;
+}
+
+.diff-unit {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.diff-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.diff-key {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.diff-sim {
+  font-size: 15.5px;
+  font-weight: 400;
+  line-height: 1.3;
+}
+
+/* SLIDE 2/2: Red flags + Organic + System note */
+.slide2-grid {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 32px;
+}
+
+.redflag-col {
+  border-left: 4px solid #000000;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+}
+
+.rf-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.rf-list li {
+  font-size: 19px;
+  font-weight: 400;
+  line-height: 1.36;
+  padding-left: 18px;
+  position: relative;
+}
+
+.rf-list li::before {
+  content: "▸";
+  position: absolute;
+  left: 0;
+  font-weight: 700;
+}
+
+.organic-col {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.organic-text {
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.42;
+}
+
+.sysnote-text {
+  font-size: 16.5px;
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+/* SINGLE-SCREEN COMPACT MODE */
+.single-grid {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 28px;
+}
+
+.single-diff-row {
+  display: grid;
+  grid-template-columns: 28% 1fr;
+  gap: 12px;
+  padding: 9px 0;
+  border-bottom: 1px dotted #000000;
+  align-items: baseline;
+}
+
+.single-diff-row:last-child {
+  border-bottom: none;
+}
+
+.single-unit {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.single-key {
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.3;
+}
+
+.single-side {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.single-rf-box {
+  border-left: 3px solid #000000;
+  padding-left: 14px;
+}
+
+.single-rf-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.single-rf-list li {
+  font-size: 16.5px;
+  line-height: 1.32;
+  padding-left: 15px;
+  position: relative;
+}
+
+.single-rf-list li::before {
+  content: "▸";
+  position: absolute;
+  left: 0;
+  font-weight: 700;
+}
+
+.single-organic {
+  font-size: 15.5px;
+  line-height: 1.36;
+}
+
+/* Discreet 1-line bottom footer (codes demoted here!) */
+.fc-footer {
+  flex: 0 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  border-top: 1px solid #000000;
+  padding-top: 7px;
+  font-size: 13.5px;
+  font-weight: 400;
+}
+
+.fc-codes {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.fc-meta-right {
+  flex-shrink: 0;
+  white-space: nowrap;
+  font-weight: 700;
+}
+
+/* ---------------- GOSPEL VIEW ---------------- */
+.liturgy-wrap {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  gap: 14px;
+}
+
+.liturgy-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  border-bottom: 1px solid #000000;
+  padding-bottom: 8px;
+}
+
+.liturgy-title {
+  font-family: "DejaVu Serif", "Liberation Serif", Georgia, serif;
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.liturgy-sigla {
+  font-family: "DejaVu Serif", "Liberation Serif", Georgia, serif;
+  font-size: 18px;
+  font-style: italic;
+  font-weight: 400;
+}
+
+.gospel-columns {
+  flex: 1 1 auto;
+  min-height: 0;
+  font-family: "DejaVu Serif", "Liberation Serif", Georgia, serif;
+  font-size: 19px;
+  line-height: 1.55;
+  column-count: 2;
+  column-gap: 44px;
+  hyphens: auto;
+  text-align: left;
+}
+
+.gospel-columns p {
+  margin-bottom: 14px;
+}
+
+/* ---------------- PSALM VIEW ---------------- */
+.psalm-refren {
+  border-top: 1px solid #000000;
+  border-bottom: 1px solid #000000;
+  padding: 10px 0;
+  font-family: "DejaVu Serif", "Liberation Serif", Georgia, serif;
+  font-size: 21px;
+  font-style: italic;
+  font-weight: 400;
+  text-align: center;
+}
+
+.psalm-stanzas {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px 44px;
+  align-content: start;
+  padding-top: 6px;
+}
+
+.psalm-stanza {
+  font-family: "DejaVu Serif", "Liberation Serif", Georgia, serif;
+  font-size: 18px;
+  line-height: 1.52;
+  white-space: pre-line;
+}
+
+/* ---------------- NIGHT VIEW ---------------- */
+.night-wrap {
+  margin: auto;
+  max-width: 78%;
+  text-align: center;
+  padding: 32px 24px;
+  border-top: 1px solid #000000;
+  border-bottom: 1px solid #000000;
+}
+
+.night-quote {
+  font-family: "DejaVu Serif", "Liberation Serif", Georgia, serif;
+  font-size: 30px;
+  line-height: 1.5;
+  font-weight: 400;
+}
+
+.night-author {
+  margin-top: 20px;
+  font-size: 14px;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+}
+
+/* ---------------- POMODORO VIEW (Braun / Rams minimalism) ---------------- */
+.pomo-wrap {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+  padding: 12px 10px 4px;
+}
+
+.pomo-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  border-bottom: 1px solid #000000;
+  padding-bottom: 10px;
+}
+
+.pomo-task {
+  font-family: "DejaVu Serif", "Liberation Serif", Georgia, serif;
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.pomo-phase {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.pomo-center {
+  text-align: center;
+  margin: auto 0;
+}
+
+.pomo-minutes {
+  font-size: 128px;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.pomo-unit {
+  font-size: 28px;
+  font-weight: 400;
+  margin-left: 10px;
+}
+
+.pomo-sub {
+  margin-top: 12px;
+  font-size: 17px;
+  font-weight: 400;
+}
+
+.pomo-segments {
+  display: grid;
+  gap: 12px;
+  margin: 26px auto 0 auto;
+  max-width: 680px;
+}
+
+.pomo-seg {
+  height: 8px;
+  border: 1px solid #000000;
+}
+
+.pomo-seg-done {
+  background: #000000;
+}
+
+.pomo-seg-active {
+  border-width: 2.5px;
+}
+
+.pomo-footer {
+  padding-top: 8px;
+  font-size: 12.5px;
+  text-align: center;
+  font-weight: 400;
+  letter-spacing: 0.03em;
+}
+
+/* ---------------- NOTE / CHORDS VIEW ---------------- */
+.note-wrap {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  gap: 12px;
+}
+
+.note-title {
+  font-family: "DejaVu Serif", "Liberation Serif", Georgia, serif;
+  font-size: 28px;
+  font-weight: 700;
+  border-bottom: 1px solid #000000;
+  padding-bottom: 8px;
+}
+
+.note-body {
+  flex: 1 1 auto;
+  font-family: "DejaVu Sans Mono", "Liberation Mono", monospace;
+  font-size: 19px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  column-count: 2;
+  column-gap: 36px;
+}
+
+/* Compact adjustments for 1024x600 monitors */
+@media (max-height: 660px) {
+  .eink-header { flex: 0 0 38px; padding: 0 22px; }
+  .eink-stage { padding: 12px 22px 10px 22px; }
+  .fc-title { font-size: 25px; }
+  .fc-duration { font-size: 16px; }
+  .diff-row { padding: 7px 0; }
+  .diff-unit, .diff-key { font-size: 17px; }
+  .diff-sim { font-size: 14px; }
+  .rf-list li { font-size: 16.5px; }
+  .organic-text { font-size: 15.5px; }
+  .single-unit, .single-key { font-size: 15.5px; }
+  .single-rf-list li { font-size: 14.5px; }
+  .pomo-minutes { font-size: 96px; }
+}

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>E-Ink Dashboard</title>
+  <link rel="stylesheet" href="/static/eink.css">
+</head>
+<body>
+  <div id="eink-flash" aria-hidden="true"></div>
+
+  <div id="app" class="eink-shell">
+    <header class="eink-header">
+      <div class="header-left">
+        <span id="clock-time" class="clock-time">--:--</span>
+        <span id="clock-date" class="clock-date">--.--.----</span>
+      </div>
+      <div class="header-right">
+        <span id="header-mode" class="header-mode">ŁADOWANIE...</span>
+      </div>
+    </header>
+
+    <main id="stage" class="eink-stage">
+      <div class="loading-msg">Łączenie z serwerem...</div>
+    </main>
+  </div>
+
+  <script src="/static/screen.js"></script>
+</body>
+</html>

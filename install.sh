@@ -1,0 +1,168 @@
+#!/usr/bin/env bash
+# ==============================================================================
+# E-Ink Dashboard — Automatyczny instalator 1-komendowy dla Raspberry Pi Zero W
+# Przeznaczony dla świeżego Raspberry Pi OS Lite (32-bit).
+#
+# Użycie (jedna komenda na Raspberry Pi):
+#   curl -fsSL https://raw.githubusercontent.com/Kicak09/eink-dashboard/main/install.sh | bash
+# ==============================================================================
+set -euo pipefail
+
+REPO_URL="${EINK_REPO_URL:-https://github.com/Kicak09/eink-dashboard.git}"
+APP_DIR="/opt/eink-dashboard"
+
+# If run via curl | bash as non-root, re-run with sudo using a temp file
+if [ "$(id -u)" -ne 0 ]; then
+  echo "Uruchamiam instalator z uprawnieniami administratora (sudo)..."
+  if [ -f "${BASH_SOURCE[0]:-}" ]; then
+    exec sudo -E bash "${BASH_SOURCE[0]}" "$@"
+  else
+    TMP_SCRIPT="$(mktemp)"
+    curl -fsSL "https://raw.githubusercontent.com/Kicak09/eink-dashboard/main/install.sh" -o "$TMP_SCRIPT"
+    exec sudo -E bash "$TMP_SCRIPT" "$@"
+  fi
+fi
+
+TARGET_USER="${SUDO_USER:-pi}"
+if ! id "$TARGET_USER" >/dev/null 2>&1; then
+  TARGET_USER="$(awk -F: '$3 >= 1000 && $3 < 65534 {print $1; exit}' /etc/passwd)"
+fi
+TARGET_HOME="$(eval echo "~$TARGET_USER")"
+
+echo ""
+echo "============================================================"
+echo "  INSTALACJA E-INK DASHBOARD (Raspberry Pi Zero W)"
+echo "  Użytkownik: $TARGET_USER | Docelowo: $APP_DIR"
+echo "============================================================"
+echo ""
+
+echo "[1/7] Ustawianie polskiej strefy czasowej i synchronizacji zegara (NTP)..."
+timedatectl set-timezone Europe/Warsaw || true
+timedatectl set-ntp true || true
+
+echo "[2/7] Zwiększanie pamięci wymiany (swap 1 GB — ważne dla Pi Zero W 512 MB)..."
+if [ -f /etc/dphys-swapfile ]; then
+  sed -i 's/^CONF_SWAPSIZE=.*/CONF_SWAPSIZE=1024/' /etc/dphys-swapfile || true
+  systemctl restart dphys-swapfile || true
+fi
+
+echo "[3/7] Instalacja wymaganych pakietów systemowych (może potrwać kilka minut)..."
+export DEBIAN_FRONTEND=noninteractive
+apt-get update -qq
+apt-get install -y --no-install-recommends \
+  git \
+  curl \
+  python3 \
+  python3-flask \
+  python3-evdev \
+  avahi-daemon \
+  xserver-xorg \
+  x11-xserver-utils \
+  xinit \
+  openbox \
+  unclutter \
+  fonts-dejavu \
+  fonts-liberation
+
+if apt-cache show chromium >/dev/null 2>&1; then
+  apt-get install -y --no-install-recommends chromium
+else
+  apt-get install -y --no-install-recommends chromium-browser
+fi
+
+echo "[4/7] Pobieranie / kopiowanie aplikacji do $APP_DIR..."
+SCRIPT_DIR=""
+if [ -n "${BASH_SOURCE[0]:-}" ] && [ -f "${BASH_SOURCE[0]}" ]; then
+  SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+fi
+
+if [ -n "$SCRIPT_DIR" ] && [ -f "$SCRIPT_DIR/app.py" ] && [ "$SCRIPT_DIR" != "$APP_DIR" ]; then
+  mkdir -p "$APP_DIR"
+  cp -r "$SCRIPT_DIR"/* "$APP_DIR/"
+elif [ -d "$APP_DIR/.git" ]; then
+  git -C "$APP_DIR" pull --ff-only || true
+else
+  rm -rf "$APP_DIR"
+  git clone --depth 1 "$REPO_URL" "$APP_DIR"
+fi
+
+mkdir -p "$APP_DIR/cache" "$APP_DIR/data"
+[ -f "$APP_DIR/data/trudne_karty.json" ] || echo "[]" > "$APP_DIR/data/trudne_karty.json"
+chmod +x "$APP_DIR/scripts/kiosk.sh" "$APP_DIR/install.sh"
+chown -R "$TARGET_USER:$TARGET_USER" "$APP_DIR"
+
+# Allow reading USB OTG buttons without root
+usermod -aG input,video,tty "$TARGET_USER" || true
+
+echo "[5/7] Tworzenie usługi systemd (autostart serwera przy włączeniu prądu)..."
+cat > /etc/systemd/system/eink-dashboard.service <<EOF
+[Unit]
+Description=E-Ink Dashboard Backend (Flask)
+After=network-online.target time-sync.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=$TARGET_USER
+WorkingDirectory=$APP_DIR
+ExecStart=/usr/bin/python3 $APP_DIR/app.py
+Restart=always
+RestartSec=3
+Environment=PYTHONUNBUFFERED=1
+Environment=EINK_HOST=0.0.0.0
+Environment=EINK_PORT=8080
+
+[Install]
+WantedBy=multi-user.target
+EOF
+
+systemctl daemon-reload
+systemctl enable --now eink-dashboard.service
+
+echo "[6/7] Konfiguracja automatycznego logowania i trybu Kiosk na ekranie HDMI..."
+mkdir -p /etc/systemd/system/getty@tty1.service.d
+cat > /etc/systemd/system/getty@tty1.service.d/autologin.conf <<EOF
+[Service]
+ExecStart=
+ExecStart=-/sbin/agetty --autologin $TARGET_USER --noclear %I \$TERM
+EOF
+
+BASH_PROFILE="$TARGET_HOME/.bash_profile"
+touch "$BASH_PROFILE"
+if ! grep -q "eink-dashboard/scripts/kiosk.sh" "$BASH_PROFILE"; then
+  cat >> "$BASH_PROFILE" <<'EOF'
+
+# Auto-start E-Ink Kiosk on tty1
+if [ -z "${DISPLAY:-}" ] && [ "$(tty)" = "/dev/tty1" ]; then
+  exec startx /opt/eink-dashboard/scripts/kiosk.sh -- -nocursor
+fi
+EOF
+fi
+chown "$TARGET_USER:$TARGET_USER" "$BASH_PROFILE"
+
+echo "[7/7] Weryfikacja działania serwera..."
+sleep 2
+if curl -fsS http://127.0.0.1:8080/api/state >/dev/null 2>&1; then
+  SERVER_OK="TAK (działa poprawnie!)"
+else
+  SERVER_OK="Startuje w tle (sprawdź: sudo systemctl status eink-dashboard)"
+fi
+
+HOST_NAME="$(hostname)"
+IP_ADDR="$(hostname -I | awk '{print $1}')"
+
+echo ""
+echo "============================================================"
+echo "  GOTOWE! INSTALACJA ZAKOŃCZONA POMYŚLNIE"
+echo "============================================================"
+echo "  Status serwera:    $SERVER_OK"
+echo "  Pilot na telefon:  http://${HOST_NAME}.local:8080/control"
+if [ -n "${IP_ADDR:-}" ]; then
+echo "  Lub po adresie IP: http://${IP_ADDR}:8080/control"
+fi
+echo ""
+echo "  Uruchom teraz ponownie Raspberry Pi poleceniem:"
+echo "      sudo reboot"
+echo "  Po restarcie ekran E-Ink uruchomi się sam!"
+echo "============================================================"
+echo ""

@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+cache/
+data/runtime_state.json
+.DS_Store
