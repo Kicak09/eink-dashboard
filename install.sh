@@ -120,6 +120,11 @@ systemctl daemon-reload
 systemctl enable --now eink-dashboard.service
 
 echo "[6/7] Konfiguracja automatycznego logowania i trybu Kiosk na ekranie HDMI..."
+# Jeśli wgrano zwykły Raspberry Pi OS z pulpitem (Desktop), przełącz na lekki tryb
+# bez ciężkiego pulpitu (oszczędza ~200 MB RAM na Pi Zero W i oddaje ekran naszemu Kioskowi)
+systemctl set-default multi-user.target || true
+systemctl disable lightdm 2>/dev/null || true
+
 mkdir -p /etc/systemd/system/getty@tty1.service.d
 cat > /etc/systemd/system/getty@tty1.service.d/autologin.conf <<EOF
 [Service]
@@ -128,7 +133,12 @@ ExecStart=-/sbin/agetty --autologin $TARGET_USER --noclear %I \$TERM
 EOF
 
 BASH_PROFILE="$TARGET_HOME/.bash_profile"
-touch "$BASH_PROFILE"
+if [ ! -f "$BASH_PROFILE" ]; then
+  cat > "$BASH_PROFILE" <<'EOF'
+# Load standard profile if present
+[ -f ~/.profile ] && . ~/.profile
+EOF
+fi
 if ! grep -q "eink-dashboard/scripts/kiosk.sh" "$BASH_PROFILE"; then
   cat >> "$BASH_PROFILE" <<'EOF'
 
