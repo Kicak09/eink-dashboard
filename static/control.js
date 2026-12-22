@@ -197,8 +197,7 @@
 
     document.getElementById("btn-layout-slides").classList.toggle("active", state.card_layout !== "single");
     document.getElementById("btn-layout-single").classList.toggle("active", state.card_layout === "single");
-    document.getElementById("btn-rot-180").classList.toggle("active", state.rotation_seconds === 180);
-    document.getElementById("btn-rot-300").classList.toggle("active", state.rotation_seconds === 300);
+    syncRotation(state);
 
     $planDay.value = state.plan_day_override ? String(state.plan_day_override) : "auto";
 
@@ -584,12 +583,123 @@
     apiPost("/api/settings", { card_layout: "single" }, "Układ: 1 ekran ✓");
   });
 
-  document.getElementById("btn-rot-180").addEventListener("click", function () {
-    apiPost("/api/settings", { rotation_seconds: 180 }, "Zmiana co 3 min ✓");
+  // ------------------------------------------------------------------
+  // Flashcard rotation: any typed number of minutes (limits match scheduler.py)
+  // ------------------------------------------------------------------
+  const ROTATION_MIN_SEC = 30;
+  const ROTATION_MAX_SEC = 1800;
+  const $rotForm = document.getElementById("form-rotation");
+  const $rotInput = document.getElementById("inp-rotation-min");
+  const $rotHint = document.getElementById("rotation-hint");
+  let rotationDirty = false;
+  let rotationSaving = false;
+
+  function formatMinutes(seconds) {
+    return String(Math.round((seconds / 60) * 100) / 100).replace(".", ",");
+  }
+
+  function formatDuration(seconds) {
+    const total = Math.round(seconds);
+    const m = Math.floor(total / 60);
+    const s = total % 60;
+    return [m ? m + " min" : "", s ? s + " s" : ""].filter(Boolean).join(" ");
+  }
+
+  function parseRotationSeconds(text) {
+    // Accepts "7", "2,5", "2.5 min", "7 minut" and "2:30"
+    const clean = String(text).toLowerCase().replace(/\s+/g, "").replace(/(m|min|minut|minuty|minuta)\.?$/, "").replace(/[.,]$/, "");
+    let seconds = null;
+    const clock = clean.match(/^(\d+):([0-5]\d)$/);
+    if (clock) {
+      seconds = Number(clock[1]) * 60 + Number(clock[2]);
+    } else if (/^\d+([.,]\d+)?$/.test(clean)) {
+      seconds = Math.round(Number(clean.replace(",", ".")) * 60);
+    }
+    return seconds !== null && seconds >= ROTATION_MIN_SEC && seconds <= ROTATION_MAX_SEC ? seconds : null;
+  }
+
+  function setRotationHint(text, isError) {
+    $rotHint.classList.toggle("field-error", Boolean(isError));
+    $rotInput.setAttribute("aria-invalid", isError ? "true" : "false");
+    if ($rotHint.textContent !== text) $rotHint.textContent = text;
+  }
+
+  function currentRotationText() {
+    return currentState ? " Nadal: co " + formatDuration(currentState.rotation_seconds) + "." : "";
+  }
+
+  function describeRotation(state) {
+    const rot = state.rotation_seconds;
+    let text = "Teraz: co " + formatDuration(rot) + ".";
+    if (state.card_layout !== "single") {
+      const own = state.slide_durations || [];
+      if (own.length === 3 && own.every(function (x) { return x > 0; })) {
+        const sum = own[0] + own[1] + own[2];
+        text += " Slajdy mają własne czasy (" + own.join(" + ") + " s, zmienisz w Opcjonalnych ustawieniach)";
+        text += sum > rot ? " i nie wszystkie zdążą się pokazać." : ".";
+      } else {
+        text += " Każdy z 3 slajdów: ok. " + formatDuration(rot / 3) + ".";
+      }
+    }
+    return text + " Możesz wpisać od " + formatMinutes(ROTATION_MIN_SEC) + " do " + formatMinutes(ROTATION_MAX_SEC) + " min.";
+  }
+
+  function syncRotation(state) {
+    // Background polling must not wipe a number the user is still typing
+    if (rotationDirty || !state) return;
+    $rotInput.value = formatMinutes(state.rotation_seconds);
+    setRotationHint(describeRotation(state));
+  }
+
+  $rotInput.addEventListener("focus", function () {
+    $rotInput.select();
   });
 
-  document.getElementById("btn-rot-300").addEventListener("click", function () {
-    apiPost("/api/settings", { rotation_seconds: 300 }, "Zmiana co 5 min ✓");
+  $rotInput.addEventListener("input", function () {
+    rotationDirty = true;
+    setRotationHint("Jeszcze nie zapisane, naciśnij „Ustaw”." + currentRotationText());
+  });
+
+  $rotInput.addEventListener("keydown", function (ev) {
+    if (ev.key !== "Escape") return;
+    rotationDirty = false;
+    syncRotation(currentState);
+  });
+
+  $rotForm.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    if (rotationSaving) return;
+    const seconds = parseRotationSeconds($rotInput.value);
+    if (seconds === null) {
+      $toast.classList.remove("show");
+      rotationDirty = true;
+      setRotationHint("Wpisz liczbę minut od " + formatMinutes(ROTATION_MIN_SEC) + " do " + formatMinutes(ROTATION_MAX_SEC) + ", np. 7 albo 2,5." + currentRotationText(), true);
+      $rotInput.focus();
+      return;
+    }
+    if (currentState && seconds === currentState.rotation_seconds) {
+      // Re-sending the same value would needlessly restart the current card on screen
+      rotationDirty = false;
+      syncRotation(currentState);
+      showToast("Już ustawione: co " + formatDuration(seconds));
+      return;
+    }
+    const sentText = $rotInput.value;
+    rotationDirty = true;
+    rotationSaving = true;
+    setRotationHint("Zapisuję...");
+    apiPost("/api/settings", { rotation_seconds: seconds }, "Zmiana co " + formatDuration(seconds) + " ✓").then(function (data) {
+      rotationSaving = false;
+      if ($rotInput.value !== sentText) return;
+      if (!data || !data.ok) {
+        setRotationHint("Nie udało się potwierdzić zapisu. Spróbuj ponownie." + currentRotationText(), true);
+        return;
+      }
+      rotationDirty = false;
+      syncRotation(currentState);
+      // Closes the phone keyboard while keeping keyboard/screen-reader position
+      document.getElementById("btn-rotation-save").focus();
+    });
   });
 
   $planDay.addEventListener("change", function () {

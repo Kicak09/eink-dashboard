@@ -305,3 +305,34 @@ textarea {
   opacity: 0.5;
   cursor: not-allowed;
 }
+
+
+/* Typed flashcard rotation interval */
+.rotation-form {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.rotation-form input[type="text"] {
+  width: 96px;
+}
+
+.rotation-unit {
+  font-size: 15px;
+}
+
+.field-hint {
+  margin-top: 6px;
+  font-size: 15px;
+  color: #374151;
+}
+
+.field-error {
+  color: #b91c1c;
+  font-weight: 600;
+}
+
+#inp-rotation-min[aria-invalid="true"] {
+  border-color: #b91c1c;
+}

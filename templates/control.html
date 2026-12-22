@@ -277,11 +277,13 @@
           </div>
 
           <div class="field-group">
-            <label>Co ile zmieniać fiszkę</label>
-            <div class="btn-row">
-              <button id="btn-rot-180" class="btn">Co 3 min</button>
-              <button id="btn-rot-300" class="btn">Co 5 min</button>
-            </div>
+            <label for="inp-rotation-min">Co ile minut zmieniać fiszkę</label>
+            <form id="form-rotation" class="rotation-form" novalidate>
+              <input id="inp-rotation-min" type="text" inputmode="decimal" autocomplete="off" maxlength="12" aria-describedby="rotation-hint">
+              <span class="rotation-unit">min</span>
+              <button id="btn-rotation-save" type="submit" class="btn">Ustaw</button>
+            </form>
+            <div id="rotation-hint" class="field-hint" aria-live="polite"></div>
           </div>
 
           <div class="field-group">
