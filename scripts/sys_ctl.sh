@@ -4,30 +4,64 @@
 set -euo pipefail
 
 CMD="${1:-}"
+APP_DIR="/opt/eink-dashboard"
+
+run_x11() {
+  env -u XAUTHORITY DISPLAY=:0 "$@"
+}
 
 case "$CMD" in
+  start-ota)
+    UNIT_NAME="eink-ota-manual-$(date +%s)-$$"
+    if ! systemd-run --no-block --collect --unit="$UNIT_NAME" --service-type=oneshot \
+        "$APP_DIR/scripts/ota_update.sh"; then
+      echo "ERROR: systemd-run failed for start-ota" >&2
+      exit 1
+    fi
+    echo "ok"
+    ;;
+  start-ota-full)
+    UNIT_NAME="eink-ota-manual-$(date +%s)-$$"
+    if ! systemd-run --no-block --collect --unit="$UNIT_NAME" --service-type=oneshot \
+        "$APP_DIR/scripts/ota_update.sh" --full; then
+      echo "ERROR: systemd-run failed for start-ota-full" >&2
+      exit 1
+    fi
+    echo "ok"
+    ;;
   restart-kiosk)
-    systemd-run --no-block --on-active=1s /usr/bin/systemctl restart eink-kiosk.service >/dev/null 2>&1 || \
+    if ! systemd-run --no-block --collect --service-type=oneshot \
+        /bin/sh -c 'sleep 1; /usr/bin/systemctl restart --no-block eink-kiosk.service'; then
+      echo "WARN: systemd-run failed, falling back to systemctl" >&2
       systemctl restart --no-block eink-kiosk.service
+    fi
     echo "ok"
     ;;
   restart-all)
-    systemd-run --no-block --on-active=2s /bin/sh -c 'systemctl restart eink-kiosk.service || true; systemctl restart eink-dashboard.service' >/dev/null 2>&1 || true
+    if ! systemd-run --no-block --collect --service-type=oneshot \
+        /bin/sh -c 'sleep 2; /usr/bin/systemctl restart --no-block eink-dashboard.service; sleep 1; /usr/bin/systemctl restart --no-block eink-kiosk.service || true'; then
+      echo "WARN: systemd-run failed, falling back to systemctl" >&2
+      systemctl restart --no-block eink-dashboard.service
+      systemctl restart --no-block eink-kiosk.service || true
+    fi
     echo "ok"
     ;;
   reboot)
-    systemd-run --no-block --on-active=2s /usr/bin/systemctl reboot >/dev/null 2>&1 || \
-      (sleep 2 && /sbin/reboot) >/dev/null 2>&1 &
+    if ! systemd-run --no-block --collect --service-type=oneshot \
+        /bin/sh -c 'sleep 2; /usr/bin/systemctl reboot'; then
+      echo "WARN: systemd-run failed, falling back to background reboot" >&2
+      { (sleep 2 && /sbin/reboot) >/dev/null 2>&1 & }
+    fi
     echo "ok"
     ;;
   xrandr)
-    DISPLAY=:0 xrandr --current 2>&1 || true
+    run_x11 xrandr --query 2>&1 || true
     ;;
   screenshot)
     OUT="/run/eink-kiosk/screen.png"
     mkdir -p /run/eink-kiosk
     if command -v scrot >/dev/null 2>&1; then
-      DISPLAY=:0 scrot -o "$OUT" 2>&1
+      run_x11 scrot -o "$OUT" >&2
       chmod 644 "$OUT"
       echo "$OUT"
     else
@@ -36,11 +70,17 @@ case "$CMD" in
     fi
     ;;
   logs)
+    echo "=== /run/eink-kiosk ==="
+    ls -la /run/eink-kiosk 2>&1 || true
+    echo ""
     echo "=== eink-kiosk.service ==="
-    journalctl -u eink-kiosk.service -n 35 --no-pager 2>&1 || true
+    journalctl -u eink-kiosk.service -n 45 --no-pager 2>&1 || true
     echo ""
     echo "=== eink-dashboard.service ==="
-    journalctl -u eink-dashboard.service -n 20 --no-pager 2>&1 || true
+    journalctl -u eink-dashboard.service -n 25 --no-pager 2>&1 || true
+    echo ""
+    echo "=== eink-watchdog.service ==="
+    journalctl -u eink-watchdog.service -n 10 --no-pager 2>&1 || true
     echo ""
     echo "=== /var/log/Xorg.0.log (tail) ==="
     if [ -f /var/log/Xorg.0.log ]; then

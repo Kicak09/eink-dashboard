@@ -23,7 +23,10 @@ html, body {
 
 #eink-flash {
   position: fixed;
-  inset: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
   z-index: 9999;
   display: none;
   background: #000000;
@@ -599,4 +602,65 @@ html, body {
   .single-unit, .single-key { font-size: 15.5px; }
   .single-rf-list li { font-size: 14.5px; }
   .pomo-minutes { font-size: 96px; }
+}
+
+/* v2.5 3-slide ICD-11 & full-display simulator styles */
+.fc-slide-pill-dark {
+  background: #000000;
+  color: #FFFFFF;
+}
+.fc-obraz {
+  font-family: "DejaVu Serif", "Liberation Serif", Georgia, serif;
+  font-size: 24px;
+  line-height: 1.38;
+}
+.fc-obraz-sm {
+  font-family: "DejaVu Serif", "Liberation Serif", Georgia, serif;
+  font-size: 17px;
+  line-height: 1.32;
+  margin-bottom: 10px;
+}
+.ax-grid {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 28px;
+}
+.ax-grid li {
+  font-size: 20px;
+  font-weight: 700;
+  padding-left: 18px;
+  position: relative;
+}
+.ax-grid li::before {
+  content: "▸";
+  position: absolute;
+  left: 0;
+}
+.fc-legend {
+  flex: 0 0 auto;
+  border: 1.5px solid #000000;
+  padding: 8px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.legend-row {
+  display: grid;
+  grid-template-columns: 92px 1fr;
+  gap: 10px;
+  font-size: 15.5px;
+  line-height: 1.3;
+}
+.legend-lbl {
+  font-weight: 700;
+  font-size: 13.5px;
+  letter-spacing: 0.08em;
+}
+.night-eyebrow {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  margin-bottom: 18px;
+  opacity: 0.65;
 }

@@ -20,11 +20,13 @@ Routes:
 
 from __future__ import annotations
 
+import json
 import logging
 import os
+import subprocess
 from pathlib import Path
 
-from flask import Flask, jsonify, render_template, request
+from flask import Flask, jsonify, render_template, request, send_file
 
 from scheduler import DashboardEngine, VALID_MODES
 from usb_button import USBButtonListener
@@ -41,19 +43,31 @@ engine = DashboardEngine(BASE_DIR)
 usb_listener = USBButtonListener(on_action=engine.handle_button)
 
 
+def _read_version() -> str:
+    ver_path = BASE_DIR / "VERSION"
+    try:
+        if ver_path.exists():
+            return ver_path.read_text(encoding="utf-8", errors="replace").strip() or "unknown"
+    except OSError:
+        pass
+    return "unknown"
+
+
 @app.route("/")
 def screen_view():
-    return render_template("screen.html")
+    return render_template("screen.html", version=_read_version())
 
 
 @app.route("/control")
 def control_view():
-    return render_template("control.html")
+    return render_template("control.html", version=_read_version())
 
 
 @app.route("/api/state", methods=["GET"])
 def api_state():
-    return jsonify(engine.get_state())
+    state = engine.get_state()
+    state["version"] = _read_version()
+    return jsonify(state)
 
 
 @app.route("/api/mode", methods=["POST"])
@@ -61,9 +75,11 @@ def api_mode():
     data = request.get_json(silent=True) or {}
     mode = str(data.get("mode", "")).strip()
     if mode not in VALID_MODES:
-        return jsonify({"error": f"Nieznany tryb: {mode}", "valid": sorted(VALID_MODES)}), 400
+        return jsonify({"ok": False, "error": f"Nieznany tryb: {mode}", "valid": sorted(VALID_MODES)}), 400
     engine.set_mode(mode)
-    return jsonify({"ok": True, "mode": mode, "state": engine.get_state()})
+    state = engine.get_state()
+    state["version"] = _read_version()
+    return jsonify({"ok": True, "mode": mode, "state": state})
 
 
 @app.route("/api/hard-cards", methods=["POST"])
@@ -74,7 +90,7 @@ def api_hard_cards():
     elif isinstance(raw, dict) and isinstance(raw.get("cards"), list):
         cards = raw["cards"]
     else:
-        return jsonify({"error": "Oczekiwano tablicy JSON lub obiektu {\"cards\": [...]}"}), 400
+        return jsonify({"ok": False, "error": "Oczekiwano tablicy JSON lub obiektu {\"cards\": [...]}"}), 400
     count = engine.set_hard_cards(cards)
     return jsonify({"ok": True, "saved_count": count})
 
@@ -82,13 +98,17 @@ def api_hard_cards():
 @app.route("/api/card/next", methods=["POST"])
 def api_card_next():
     engine.step_card(1)
-    return jsonify({"ok": True, "state": engine.get_state()})
+    state = engine.get_state()
+    state["version"] = _read_version()
+    return jsonify({"ok": True, "state": state})
 
 
 @app.route("/api/card/prev", methods=["POST"])
 def api_card_prev():
     engine.step_card(-1)
-    return jsonify({"ok": True, "state": engine.get_state()})
+    state = engine.get_state()
+    state["version"] = _read_version()
+    return jsonify({"ok": True, "state": state})
 
 
 @app.route("/api/card/hard", methods=["POST"])
@@ -96,9 +116,11 @@ def api_card_hard():
     data = request.get_json(silent=True) or {}
     card_id = str(data.get("id", "")).strip()
     if not card_id:
-        return jsonify({"error": "Brak id fiszki"}), 400
+        return jsonify({"ok": False, "error": "Brak id fiszki"}), 400
     is_hard = engine.toggle_hard_card_id(card_id)
-    return jsonify({"ok": True, "id": card_id, "is_hard": is_hard, "state": engine.get_state()})
+    state = engine.get_state()
+    state["version"] = _read_version()
+    return jsonify({"ok": True, "id": card_id, "is_hard": is_hard, "state": state})
 
 
 @app.route("/api/card/master", methods=["POST"])
@@ -106,9 +128,11 @@ def api_card_master():
     data = request.get_json(silent=True) or {}
     card_id = str(data.get("id", "")).strip()
     if not card_id:
-        return jsonify({"error": "Brak id fiszki"}), 400
+        return jsonify({"ok": False, "error": "Brak id fiszki"}), 400
     is_mastered = engine.toggle_mastered(card_id)
-    return jsonify({"ok": True, "id": card_id, "is_mastered": is_mastered, "state": engine.get_state()})
+    state = engine.get_state()
+    state["version"] = _read_version()
+    return jsonify({"ok": True, "id": card_id, "is_mastered": is_mastered, "state": state})
 
 
 @app.route("/api/cards", methods=["GET"])
@@ -121,16 +145,24 @@ def api_pomodoro():
     data = request.get_json(silent=True) or {}
     action = str(data.get("action", "config")).strip()
     config = {k: data[k] for k in ("total_blocks", "work_minutes", "break_minutes", "task_name") if k in data}
-    p = engine.pomodoro_action(action, config if config else None)
-    return jsonify({"ok": True, "pomodoro": p, "state": engine.get_state()})
+    try:
+        p = engine.pomodoro_action(action, config if config else None)
+    except (ValueError, TypeError) as exc:
+        return jsonify({"ok": False, "error": f"Nieprawidłowe parametry Pomodoro: {exc}"}), 400
+    state = engine.get_state()
+    state["version"] = _read_version()
+    return jsonify({"ok": True, "pomodoro": p, "state": state})
 
 
 @app.route("/api/button", methods=["POST"])
 def api_button():
     data = request.get_json(silent=True) or {}
     gesture = str(data.get("gesture", "")).strip()
-    res = engine.handle_button(gesture)
-    return jsonify({"ok": True, "result": res, "state": engine.get_state()})
+    source = str(data.get("source", "browser")).strip() or "browser"
+    res = engine.handle_button(gesture, source=source)
+    state = engine.get_state()
+    state["version"] = _read_version()
+    return jsonify({"ok": True, "result": res, "state": state})
 
 
 @app.route("/api/settings", methods=["POST"])
@@ -139,8 +171,10 @@ def api_settings():
     try:
         updated = engine.update_settings(data)
     except (ValueError, TypeError) as exc:
-        return jsonify({"error": str(exc)}), 400
-    return jsonify({"ok": True, "settings": updated, "state": engine.get_state()})
+        return jsonify({"ok": False, "error": str(exc)}), 400
+    state = engine.get_state()
+    state["version"] = _read_version()
+    return jsonify({"ok": True, "settings": updated, "state": state})
 
 
 @app.route("/api/note", methods=["POST"])
@@ -151,7 +185,114 @@ def api_note():
         body=str(data.get("body", "")),
         show_now=bool(data.get("show_now", True)),
     )
-    return jsonify({"ok": True, "state": engine.get_state()})
+    state = engine.get_state()
+    state["version"] = _read_version()
+    return jsonify({"ok": True, "state": state})
+
+
+@app.route("/api/slide", methods=["POST"])
+def api_slide():
+    data = request.get_json(silent=True) or {}
+    delta = int(data.get("delta", 1))
+    slide = engine.step_slide(delta)
+    state = engine.get_state()
+    state["version"] = _read_version()
+    return jsonify({"ok": True, "slide": slide, "state": state})
+
+
+@app.route("/manifest.json")
+def pwa_manifest():
+    return jsonify({
+        "name": "Pilot E-Ink",
+        "short_name": "E-Ink",
+        "start_url": "/control",
+        "display": "standalone",
+        "background_color": "#f3f4f6",
+        "theme_color": "#111827",
+        "icons": [],
+    })
+
+
+@app.route("/api/pause", methods=["POST"])
+def api_pause():
+    data = request.get_json(silent=True) or {}
+    minutes = int(data.get("minutes", 15))
+    paused = engine.set_pause(minutes)
+    state = engine.get_state()
+    state["version"] = _read_version()
+    return jsonify({"ok": True, "paused": paused, "state": state})
+
+
+@app.route("/api/guest", methods=["POST"])
+def api_guest():
+    data = request.get_json(silent=True) or {}
+    enabled = bool(data.get("enabled", True))
+    minutes = int(data.get("minutes", 60))
+    res = engine.set_guest_mode(minutes=minutes, enabled=enabled)
+    state = engine.get_state()
+    state["version"] = _read_version()
+    return jsonify({"ok": True, "guest": res, "state": state})
+
+
+@app.route("/api/quote/next", methods=["POST"])
+def api_quote_next():
+    data = request.get_json(silent=True) or {}
+    delta = int(data.get("delta", 1))
+    engine.next_quote(delta)
+    state = engine.get_state()
+    state["version"] = _read_version()
+    return jsonify({"ok": True, "state": state})
+
+
+@app.route("/api/custom-cards", methods=["GET", "POST"])
+def api_custom_cards():
+    if request.method == "GET":
+        return jsonify({"ok": True, "cards": list(engine.custom_fiszki)})
+    data = request.get_json(silent=True) or {}
+    try:
+        card = engine.add_custom_card(data)
+    except ValueError as exc:
+        return jsonify({"ok": False, "error": str(exc)}), 400
+    state = engine.get_state()
+    state["version"] = _read_version()
+    return jsonify({"ok": True, "card": card, "state": state})
+
+
+@app.route("/api/custom-cards/<card_id>", methods=["DELETE"])
+def api_delete_custom_card(card_id: str):
+    deleted = engine.delete_custom_card(card_id)
+    state = engine.get_state()
+    state["version"] = _read_version()
+    return jsonify({"ok": deleted, "state": state})
+
+
+@app.route("/api/notes-lib", methods=["GET", "POST"])
+def api_notes_lib():
+    if request.method == "GET":
+        return jsonify({"ok": True, "notes": list(engine.notes_lib)})
+    data = request.get_json(silent=True) or {}
+    title = str(data.get("title") or "")
+    body = str(data.get("body") or "")
+    notes = engine.save_note_template(title, body)
+    return jsonify({"ok": True, "notes": notes})
+
+
+@app.route("/api/notes-lib/<note_id>", methods=["DELETE"])
+def api_delete_note_lib(note_id: str):
+    notes = engine.delete_note_template(note_id)
+    return jsonify({"ok": True, "notes": notes})
+
+
+@app.route("/api/priorities", methods=["POST"])
+def api_priorities():
+    data = request.get_json(silent=True) or {}
+    items = data.get("items") if isinstance(data.get("items"), list) else []
+    pr = engine.set_priorities(items)
+    if data.get("show_now"):
+        engine.set_mode("priorities")
+    state = engine.get_state()
+    state["version"] = _read_version()
+    return jsonify({"ok": True, "priorities": pr, "state": state})
 
 
 @app.route("/api/refresh", methods=["POST"])
@@ -162,38 +303,49 @@ def api_refresh():
 
 @app.route("/api/update", methods=["POST"])
 def api_update():
-    import subprocess
-
     data = request.get_json(silent=True) or {}
     full = bool(data.get("full", False))
     script = BASE_DIR / "scripts" / "ota_update.sh"
+    ctl = BASE_DIR / "scripts" / "sys_ctl.sh"
     if not script.exists():
         return jsonify({"ok": False, "error": "Brak skryptu ota_update.sh"}), 404
-    cmd = ["sudo", "-n", str(script)]
-    if full:
-        cmd.append("--full")
+
     try:
-        # Quick preflight check that sudoers rule is active
+        # Prefer launching OTA outside Flask's cgroup via sys_ctl.sh (systemd-run)
+        if ctl.exists():
+            chk_ctl = subprocess.run(["sudo", "-n", "-l", str(ctl)], capture_output=True, text=True, timeout=3)
+            if chk_ctl.returncode == 0:
+                subcmd = "start-ota-full" if full else "start-ota"
+                res = subprocess.run(["sudo", "-n", str(ctl), subcmd], capture_output=True, text=True, timeout=8)
+                if res.returncode == 0:
+                    return jsonify({"ok": True, "message": "Aktualizacja uruchomiona w osobnym procesie — śledzę postęp..."})
+                err_msg = (res.stderr or res.stdout).strip() or "Nie udało się uruchomić OTA przez sys_ctl.sh"
+                return jsonify({"ok": False, "error": err_msg}), 500
+
         chk = subprocess.run(["sudo", "-n", "-l", str(script)], capture_output=True, text=True, timeout=3)
         if chk.returncode != 0:
-            return jsonify({"ok": False, "error": "Brak uprawnień sudo dla OTA (zainstaluj najpierw v2.0 z karty SD)."}), 403
-        subprocess.Popen(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            return jsonify({"ok": False, "error": "Brak uprawnień sudo dla OTA (uruchom najpierw install.sh)."}), 403
+        cmd = ["sudo", "-n", str(script)]
+        if full:
+            cmd.append("--full")
+        subprocess.Popen(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True)
         return jsonify({"ok": True, "message": "Aktualizacja uruchomiona — śledzę postęp..."})
+    except subprocess.TimeoutExpired:
+        return jsonify({"ok": False, "error": "Przekroczono czas uruchamiania aktualizacji OTA."}), 504
     except Exception as exc:
         return jsonify({"ok": False, "error": str(exc)}), 500
 
 
 @app.route("/api/ota-status", methods=["GET"])
 def api_ota_status():
-    import json as _json
-
     status_path = Path("/run/eink-ota.status.json")
     log_path = Path("/tmp/eink-ota.log")
-    ver_path = BASE_DIR / "VERSION"
     status = {"state": "idle", "step": "Gotowy"}
     if status_path.exists():
         try:
-            status = _json.loads(status_path.read_text(encoding="utf-8", errors="replace"))
+            loaded = json.loads(status_path.read_text(encoding="utf-8", errors="replace"))
+            if isinstance(loaded, dict):
+                status = loaded
         except Exception:
             pass
     log_tail = ""
@@ -204,7 +356,7 @@ def api_ota_status():
             pass
     return jsonify({
         "status": status,
-        "version": ver_path.read_text(encoding="utf-8").strip() if ver_path.exists() else "unknown",
+        "version": _read_version(),
         "auto_update_on_boot": (BASE_DIR / "data" / "auto_update_on_boot").exists(),
         "log": log_tail,
     })
@@ -215,19 +367,31 @@ def api_auto_update():
     data = request.get_json(silent=True) or {}
     enabled = bool(data.get("enabled", False))
     flag = BASE_DIR / "data" / "auto_update_on_boot"
-    if enabled:
-        flag.write_text("1\n", encoding="utf-8")
-    else:
-        flag.unlink(missing_ok=True)
+    try:
+        flag.parent.mkdir(parents=True, exist_ok=True)
+        if enabled:
+            tmp = flag.parent / f".{flag.name}.{os.getpid()}.tmp"
+            with tmp.open("w", encoding="utf-8") as fh:
+                fh.write("1\n")
+                fh.flush()
+                os.fsync(fh.fileno())
+            os.replace(tmp, flag)
+        else:
+            flag.unlink(missing_ok=True)
+    except OSError as exc:
+        return jsonify({"ok": False, "error": str(exc)}), 500
     return jsonify({"ok": True, "auto_update_on_boot": flag.exists()})
 
 
 @app.route("/api/restart-kiosk", methods=["POST"])
 def api_restart_kiosk():
-    import subprocess
-
     ctl = BASE_DIR / "scripts" / "sys_ctl.sh"
-    res = subprocess.run(["sudo", "-n", str(ctl), "restart-kiosk"], capture_output=True, text=True, timeout=5)
+    try:
+        res = subprocess.run(["sudo", "-n", str(ctl), "restart-kiosk"], capture_output=True, text=True, timeout=6)
+    except subprocess.TimeoutExpired:
+        return jsonify({"ok": False, "error": "Przekroczono czas odpowiedzi podczas restartu ekranu."}), 504
+    except OSError as exc:
+        return jsonify({"ok": False, "error": str(exc)}), 500
     if res.returncode != 0:
         return jsonify({"ok": False, "error": (res.stderr or res.stdout).strip() or "Brak uprawnień sudo"}), 500
     return jsonify({"ok": True, "message": "Restartuję ekran E-Ink..."})
@@ -235,10 +399,13 @@ def api_restart_kiosk():
 
 @app.route("/api/reboot", methods=["POST"])
 def api_reboot():
-    import subprocess
-
     ctl = BASE_DIR / "scripts" / "sys_ctl.sh"
-    res = subprocess.run(["sudo", "-n", str(ctl), "reboot"], capture_output=True, text=True, timeout=5)
+    try:
+        res = subprocess.run(["sudo", "-n", str(ctl), "reboot"], capture_output=True, text=True, timeout=6)
+    except subprocess.TimeoutExpired:
+        return jsonify({"ok": False, "error": "Przekroczono czas odpowiedzi podczas zlecenia restartu Pi."}), 504
+    except OSError as exc:
+        return jsonify({"ok": False, "error": str(exc)}), 500
     if res.returncode != 0:
         return jsonify({"ok": False, "error": (res.stderr or res.stdout).strip() or "Brak uprawnień sudo"}), 500
     return jsonify({"ok": True, "message": "Raspberry Pi uruchamia się ponownie (~1–2 min)..."})
@@ -246,23 +413,18 @@ def api_reboot():
 
 @app.route("/api/screenshot", methods=["GET"])
 def api_screenshot():
-    import subprocess
-    from flask import send_file
-
-    # Prefer the exact live frame rendered by eink_renderer.py if present
-    live_png = Path("/run/eink-kiosk/eink_display.png")
-    if live_png.exists() and live_png.stat().st_size > 0:
-        resp = send_file(str(live_png), mimetype="image/png")
-        resp.headers["Cache-Control"] = "no-store"
-        return resp
-
     ctl = BASE_DIR / "scripts" / "sys_ctl.sh"
-    res = subprocess.run(["sudo", "-n", str(ctl), "screenshot"], capture_output=True, text=True, timeout=8)
+    try:
+        res = subprocess.run(["sudo", "-n", str(ctl), "screenshot"], capture_output=True, text=True, timeout=10)
+    except subprocess.TimeoutExpired:
+        return jsonify({"ok": False, "error": "Przekroczono czas oczekiwania na zrzut HDMI (X11/scrot)."}), 504
+    except OSError as exc:
+        return jsonify({"ok": False, "error": str(exc)}), 500
     if res.returncode != 0:
         return jsonify({"ok": False, "error": (res.stderr or res.stdout).strip() or "Nie udało się zrobić zrzutu HDMI"}), 500
     img_path = Path("/run/eink-kiosk/screen.png")
     if not img_path.exists():
-        return jsonify({"ok": False, "error": "Brak pliku zrzutu ekranu"}), 404
+        return jsonify({"ok": False, "error": "Brak pliku zrzutu ekranu (/run/eink-kiosk/screen.png)"}), 404
     resp = send_file(str(img_path), mimetype="image/png")
     resp.headers["Cache-Control"] = "no-store"
     return resp
@@ -270,41 +432,40 @@ def api_screenshot():
 
 @app.route("/api/debug", methods=["GET"])
 def api_debug():
-    import subprocess
-
     ctl = BASE_DIR / "scripts" / "sys_ctl.sh"
 
-    def run_cmd(cmd: str) -> str:
+    def run_cmd(cmd: list[str] | str, shell: bool = False) -> str:
         try:
-            out = subprocess.check_output(cmd, shell=True, stderr=subprocess.STDOUT, timeout=4)
+            out = subprocess.check_output(cmd, shell=shell, stderr=subprocess.STDOUT, timeout=10)
             return out.decode("utf-8", errors="replace").strip()
+        except subprocess.TimeoutExpired:
+            return "err: timeout"
         except Exception as exc:
             return f"err: {exc}"
 
-    def tail_file(path: str, lines: int = 35) -> str:
+    def tail_file(path: str, lines: int = 35, missing_msg: str = "(brak pliku)") -> str:
         p = Path(path)
         if not p.exists():
-            return "(brak pliku)"
+            return missing_msg
         try:
             content = p.read_text(encoding="utf-8", errors="replace").splitlines()
             return "\n".join(content[-lines:])
         except OSError as exc:
             return f"err: {exc}"
 
-    ver_path = BASE_DIR / "VERSION"
     return jsonify({
-        "version": ver_path.read_text(encoding="utf-8").strip() if ver_path.exists() else "unknown",
-        "commit": run_cmd(f"git -c safe.directory={BASE_DIR} -C {BASE_DIR} rev-parse --short HEAD"),
-        "arch": run_cmd("uname -m"),
-        "hostname": run_cmd("hostname"),
+        "version": _read_version(),
+        "commit": run_cmd(["git", "-c", f"safe.directory={BASE_DIR}", "-C", str(BASE_DIR), "rev-parse", "--short", "HEAD"]),
+        "arch": run_cmd(["uname", "-m"]),
+        "hostname": run_cmd(["hostname"]),
         "auto_update_on_boot": (BASE_DIR / "data" / "auto_update_on_boot").exists(),
-        "dashboard_service": run_cmd("systemctl is-active eink-dashboard.service"),
-        "kiosk_service": run_cmd("systemctl is-active eink-kiosk.service"),
-        "processes": run_cmd("ps aux | grep -E 'Xorg|openbox|surf|chromium|kiosk' | grep -v grep"),
-        "xrandr": run_cmd(f"sudo -n {ctl} xrandr"),
-        "kiosk_log": tail_file("/run/eink-kiosk/kiosk.log"),
+        "dashboard_service": run_cmd(["systemctl", "is-active", "eink-dashboard.service"]),
+        "kiosk_service": run_cmd(["systemctl", "is-active", "eink-kiosk.service"]),
+        "processes": run_cmd("ps aux | grep -E 'Xorg|openbox|feh|eink_renderer|surf|chromium|kiosk' | grep -v grep", shell=True),
+        "xrandr": run_cmd(["sudo", "-n", str(ctl), "xrandr"]),
+        "kiosk_log": tail_file("/run/eink-kiosk/kiosk.log", missing_msg="(logi kiosku zapisywane w journald — patrz SYSTEM LOGS)"),
         "ota_log": tail_file("/tmp/eink-ota.log"),
-        "system_logs": run_cmd(f"sudo -n {ctl} logs"),
+        "system_logs": run_cmd(["sudo", "-n", str(ctl), "logs"]),
     })
 
 
