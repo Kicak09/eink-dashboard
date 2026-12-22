@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>E-Ink Dashboard</title>
-  <link rel="stylesheet" href="/static/eink.css">
+  <link rel="stylesheet" href="/static/eink.css?v={{ version }}">
 </head>
 <body>
   <div id="eink-flash" aria-hidden="true"></div>
@@ -25,6 +25,6 @@
     </main>
   </div>
 
-  <script src="/static/screen.js"></script>
+  <script src="/static/screen.js?v={{ version }}"></script>
 </body>
 </html>

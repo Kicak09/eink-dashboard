@@ -2,7 +2,8 @@
 
 Uses only Python standard library so it installs with zero compilation on
 Raspberry Pi Zero W (ARMv6). Caches results daily under cache/ and falls back
-to offline Polish readings when no internet connection is available.
+to offline Polish readings when no internet connection is available without
+permanently caching offline fallbacks or blocking HTTP requests.
 """
 
 from __future__ import annotations
@@ -12,18 +13,21 @@ import html
 import json
 import os
 import re
+import threading
+import time
 import urllib.error
 import urllib.request
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
-USER_AGENT = "EInkDashboardPiZero/1.0 (+local-kiosk)"
+USER_AGENT = "Mozilla/5.0 (X11; Linux armv6l) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
 FETCH_TIMEOUT = 8
+FALLBACK_RETRY_COOLDOWN_SEC = 600.0  # Retry real fetch every 10 min after offline fallback
 
 OFFLINE_GOSPELS: List[Dict[str, str]] = [
     {
         "sigla": "J 14, 23–29",
-        "tytul": "Ewangelia dnia (tryb offline)",
+        "tytul": "Ewangelia dnia",
         "tekst": (
             "Jezus powiedział do swoich uczniów: «Jeśli Mnie kto miłuje, będzie zachowywał moją naukę, "
             "a Ojciec mój umiłuje go i przyjdziemy do niego, i mieszkanie u niego uczynimy. "
@@ -39,7 +43,7 @@ OFFLINE_GOSPELS: List[Dict[str, str]] = [
     },
     {
         "sigla": "Mt 11, 28–30",
-        "tytul": "Ewangelia dnia (tryb offline)",
+        "tytul": "Ewangelia dnia",
         "tekst": (
             "W owym czasie Jezus przemówił tymi słowami:\n\n"
             "«Przyjdźcie do Mnie wszyscy, którzy utrudzeni i obciążeni jesteście, a Ja was pokrzepię. "
@@ -50,7 +54,7 @@ OFFLINE_GOSPELS: List[Dict[str, str]] = [
     },
     {
         "sigla": "Łk 10, 38–42",
-        "tytul": "Ewangelia dnia (tryb offline)",
+        "tytul": "Ewangelia dnia",
         "tekst": (
             "W dalszej ich podróży przyszedł do jednej wsi. Tam pewna niewiasta, imieniem Marta, "
             "przyjęła Go w swoim domu. Miała ona siostrę, imieniem Maria, która usiadłszy u nóg Pana, "
@@ -137,7 +141,6 @@ def _parse_niedziela(date_obj: dt.date) -> Tuple[Optional[Dict[str, str]], Optio
     gospel: Optional[Dict[str, str]] = None
     psalm: Optional[Dict[str, Any]] = None
 
-    # Look for Gospel section
     gospel_match = re.search(
         r"(Ewangelia[^<]{0,80}</h\d>.*?)(?=<h[234]|</article|</section|Rozważanie|Komentarz|$)",
         page,
@@ -217,12 +220,26 @@ def _parse_mateusz_rss() -> Optional[Dict[str, str]]:
     }
 
 
-class LiturgyService:
-    """Daily cached Gospel and Psalm provider with offline fallback."""
+def _atomic_write_json(path: Path, data: Any) -> None:
+    tmp = path.parent / f".{path.name}.{os.getpid()}.tmp"
+    with tmp.open("w", encoding="utf-8") as fh:
+        json.dump(data, fh, ensure_ascii=False, indent=2)
+        fh.flush()
+        os.fsync(fh.fileno())
+    os.replace(tmp, path)
 
-    def __init__(self, cache_dir: Path) -> None:
+
+class LiturgyService:
+    """Daily cached Gospel and Psalm provider with non-blocking refresh."""
+
+    def __init__(self, cache_dir: Path, retry_cooldown_sec: float = FALLBACK_RETRY_COOLDOWN_SEC) -> None:
         self.cache_dir = cache_dir
         self.cache_dir.mkdir(parents=True, exist_ok=True)
+        self._retry_cooldown_sec = max(1.0, float(retry_cooldown_sec))
+        self._lock = threading.Lock()
+        self._mem_cache: Dict[str, Dict[str, Any]] = {}
+        self._last_fallback_mono: Dict[str, float] = {}
+        self._fetching_dates: set[str] = set()
 
     def _cache_path(self, date_obj: dt.date) -> Path:
         return self.cache_dir / f"liturgia_{date_obj.isoformat()}.json"
@@ -231,44 +248,123 @@ class LiturgyService:
         idx = date_obj.toordinal()
         return {
             "date": date_obj.isoformat(),
-            "gospel": OFFLINE_GOSPELS[idx % len(OFFLINE_GOSPELS)],
-            "psalm": OFFLINE_PSALMS[idx % len(OFFLINE_PSALMS)],
+            "gospel": dict(OFFLINE_GOSPELS[idx % len(OFFLINE_GOSPELS)]),
+            "psalm": dict(OFFLINE_PSALMS[idx % len(OFFLINE_PSALMS)]),
+            "is_fallback": True,
         }
 
-    def get_for_date(self, date_obj: dt.date, force_refresh: bool = False) -> Dict[str, Any]:
+    @staticmethod
+    def _is_cached_fallback(data: Any) -> bool:
+        if not isinstance(data, dict):
+            return True
+        if data.get("is_fallback"):
+            return True
+        gospel = data.get("gospel")
+        psalm = data.get("psalm")
+        if not isinstance(gospel, dict) or not isinstance(psalm, dict):
+            return True
+        if gospel.get("zrodlo") == "offline-fallback":
+            return True
+        return False
+
+    def _fetch_and_store(self, date_obj: dt.date) -> Dict[str, Any]:
+        date_key = date_obj.isoformat()
         path = self._cache_path(date_obj)
-        if path.exists() and not force_refresh:
+        fallback = self._fallback_for_date(date_obj)
+        try:
+            gospel, psalm = _parse_niedziela(date_obj)
+            if not gospel:
+                gospel = _parse_mateusz_rss()
+
+            gospel_final = gospel or fallback["gospel"]
+            psalm_final = psalm or fallback["psalm"]
+            is_fallback = gospel_final.get("zrodlo") == "offline-fallback"
+
+            result = {
+                "date": date_key,
+                "gospel": gospel_final,
+                "psalm": psalm_final,
+                "is_fallback": is_fallback,
+            }
+
+            if is_fallback:
+                with self._lock:
+                    self._last_fallback_mono[date_key] = time.monotonic()
+                return result
+
+            with self._lock:
+                self._mem_cache[date_key] = result
+                self._last_fallback_mono.pop(date_key, None)
+
             try:
-                with path.open("r", encoding="utf-8") as fh:
-                    return json.load(fh)
-            except (OSError, json.JSONDecodeError):
+                _atomic_write_json(path, result)
+            except OSError:
                 pass
 
-        fallback = self._fallback_for_date(date_obj)
-        gospel, psalm = _parse_niedziela(date_obj)
-        if not gospel:
-            gospel = _parse_mateusz_rss()
+            try:
+                for item in self.cache_dir.glob("liturgia_*.json"):
+                    if item.name != path.name:
+                        age_days = (dt.datetime.now().timestamp() - item.stat().st_mtime) / 86400
+                        if age_days > 7:
+                            item.unlink(missing_ok=True)
+            except OSError:
+                pass
 
-        result = {
-            "date": date_obj.isoformat(),
-            "gospel": gospel or fallback["gospel"],
-            "psalm": psalm or fallback["psalm"],
-        }
+            return result
+        finally:
+            with self._lock:
+                self._fetching_dates.discard(date_key)
 
+    def _load_valid_disk_cache(self, date_obj: dt.date) -> Optional[Dict[str, Any]]:
+        path = self._cache_path(date_obj)
+        if not path.exists():
+            return None
         try:
-            with path.open("w", encoding="utf-8") as fh:
-                json.dump(result, fh, ensure_ascii=False, indent=2)
-        except OSError:
+            with path.open("r", encoding="utf-8") as fh:
+                loaded = json.load(fh)
+            if not self._is_cached_fallback(loaded):
+                return loaded
+        except (OSError, json.JSONDecodeError):
             pass
+        return None
 
-        # Prune cache files older than 7 days to save SD card space
-        try:
-            for item in self.cache_dir.glob("liturgia_*.json"):
-                if item.name != path.name:
-                    age_days = (dt.datetime.now().timestamp() - item.stat().st_mtime) / 86400
-                    if age_days > 7:
-                        item.unlink(missing_ok=True)
-        except OSError:
-            pass
+    def get_for_date(
+        self,
+        date_obj: dt.date,
+        force_refresh: bool = False,
+        non_blocking: bool = False,
+    ) -> Dict[str, Any]:
+        date_key = date_obj.isoformat()
 
-        return result
+        if not force_refresh:
+            with self._lock:
+                cached_mem = self._mem_cache.get(date_key)
+            if cached_mem is not None and not self._is_cached_fallback(cached_mem):
+                return cached_mem
+
+            cached_disk = self._load_valid_disk_cache(date_obj)
+            if cached_disk is not None:
+                with self._lock:
+                    self._mem_cache[date_key] = cached_disk
+                return cached_disk
+
+        with self._lock:
+            now_mono = time.monotonic()
+            last_fail = self._last_fallback_mono.get(date_key)
+            if not force_refresh and last_fail is not None and (now_mono - last_fail) < self._retry_cooldown_sec:
+                return self._fallback_for_date(date_obj)
+
+            if non_blocking:
+                if date_key not in self._fetching_dates:
+                    self._fetching_dates.add(date_key)
+                    threading.Thread(
+                        target=self._fetch_and_store,
+                        args=(date_obj,),
+                        name=f"liturgy-fetch-{date_key}",
+                        daemon=True,
+                    ).start()
+                return self._fallback_for_date(date_obj)
+
+            self._fetching_dates.add(date_key)
+
+        return self._fetch_and_store(date_obj)

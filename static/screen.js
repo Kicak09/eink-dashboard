@@ -2,7 +2,7 @@
  * - Polls ONLY GET /api/state (every 15s, no 1s clock ticks)
  * - Supports 2-slide default layout (huge readable fonts) and 1-screen compact layout
  * - Anti-ghosting full-screen flash when refresh_epoch increments
- * - USB-HID / keyboard 1x/2x/3x/long-press gestures
+ * - USB-HID / keyboard 1x/2x/3x/long-press gestures (deduplicated with backend evdev)
  * - Reports overflow metrics to /control simulator iframe
  */
 
@@ -12,6 +12,9 @@
   const POLL_INTERVAL_MS = 15000;
   let lastRenderHash = "";
   let lastRefreshEpoch = null;
+  let loadedVersion = null;
+  let pollInFlight = false;
+  let hasRenderedOnce = false;
 
   const $app = document.getElementById("app");
   const $time = document.getElementById("clock-time");
@@ -28,6 +31,21 @@
       .replace(/"/g, "&quot;");
   }
 
+  function fetchWithTimeout(url, options, timeoutMs) {
+    const opts = Object.assign({}, options || {});
+    if (typeof AbortController === "undefined") {
+      return fetch(url, opts);
+    }
+    const ctrl = new AbortController();
+    const timer = setTimeout(function () {
+      ctrl.abort();
+    }, timeoutMs || 8000);
+    opts.signal = ctrl.signal;
+    return fetch(url, opts).finally(function () {
+      clearTimeout(timer);
+    });
+  }
+
   function triggerAntiGhostingFlash() {
     $flash.style.background = "#000000";
     $flash.style.display = "block";
@@ -40,11 +58,11 @@
   }
 
   function buildFooter(state, card, c) {
-    const sys = card.systemy || {};
+    const sys = (card && card.systemy) || {};
     const codeParts = [];
-    if (sys.dsm5) codeParts.push("DSM-5: " + sys.dsm5);
     if (sys.icd11) codeParts.push("ICD-11: " + sys.icd11);
     if (sys.icd10) codeParts.push("ICD-10: " + sys.icd10);
+    if (sys.dsm5) codeParts.push("DSM-5: " + sys.dsm5);
 
     const metaParts = [
       "Dzień " + state.plan_day + "/30",
@@ -60,19 +78,44 @@
     );
   }
 
+  function buildLegendHtml(legend) {
+    if (!legend || typeof legend !== "object") return "";
+    const skroty = legend.skroty && typeof legend.skroty === "object" ? Object.keys(legend.skroty) : [];
+    const pojecia = legend.pojecia && typeof legend.pojecia === "object" ? Object.keys(legend.pojecia) : [];
+    if (!skroty.length && !pojecia.length) return "";
+    let rows = "";
+    if (skroty.length) {
+      const txt = skroty.map(function (k) { return "<strong>" + esc(k) + "</strong> = " + esc(legend.skroty[k]); }).join(" · ");
+      rows += '<div class="legend-row"><span class="legend-lbl">SKRÓTY</span><span class="legend-val">' + txt + "</span></div>";
+    }
+    if (pojecia.length) {
+      const txt = pojecia.map(function (k) { return "<strong>" + esc(k) + "</strong> = " + esc(legend.pojecia[k]); }).join(" · ");
+      rows += '<div class="legend-row"><span class="legend-lbl">POJĘCIA</span><span class="legend-val">' + txt + "</span></div>";
+    }
+    return '<div class="fc-legend">' + rows + "</div>";
+  }
+
   function renderFlashcard(state) {
     const c = state.content || {};
     const card = c.card;
-    if (!card) {
+    if (!card || typeof card !== "object") {
       return '<div class="loading-msg">Brak fiszek do wyświetlenia.</div>';
     }
 
     const layout = c.card_layout || state.card_layout || "slides";
     const slide = c.slide || 1;
-    const totalSlides = c.total_slides || 1;
+    const totalSlides = c.total_slides || 3;
+    const odroznic = Array.isArray(card.odroznic) ? card.odroznic : [];
+    const pulapki = Array.isArray(card.pulapki) ? card.pulapki : [];
+    const osiowe = Array.isArray(card.objawy_osiowe) ? card.objawy_osiowe : [];
 
-    const slidePill = totalSlides > 1
-      ? '<span class="fc-slide-pill">' + (slide === 1 ? "1 / 2 · RÓŻNICOWANIE" : "2 / 2 · PUŁAPKI I TŁO") + "</span>"
+    const pillLabels = {
+      1: "1 / 3 · CO TO JEST",
+      2: "2 / 3 · RÓŻNICOWANIE",
+      3: "3 / 3 · GABINET",
+    };
+    const slidePill = layout === "slides" && totalSlides > 1
+      ? '<span class="fc-slide-pill fc-slide-pill-dark">' + esc(pillLabels[slide] || (slide + " / " + totalSlides)) + "</span>"
       : "";
 
     const headerHtml =
@@ -82,99 +125,80 @@
           slidePill +
         "</div>" +
         '<div class="fc-head-sub">' +
-          '<div class="fc-duration">Czas: ' + esc(card.czas_skrot || "—") + "</div>" +
+          '<div class="fc-duration">Czas (ICD-11): ' + esc(card.czas_skrot || "—") + "</div>" +
           '<div class="fc-dzial">' + esc(card.dzial || "") + "</div>" +
         "</div>" +
       "</div>";
 
     let bodyHtml = "";
+    const legendKey = "legenda_s" + slide;
+    const legendHtml = buildLegendHtml(card[legendKey] || card.legenda_s1);
 
     if (layout === "slides" && slide === 1) {
-      const rows = (card.odroznic || [])
+      const axHtml = osiowe.map(function (it) { return "<li>" + esc(it) + "</li>"; }).join("");
+      bodyHtml =
+        '<div class="fc-body">' +
+          '<div class="sec-label">Obraz z gabinetu</div>' +
+          '<div class="fc-obraz">' + esc(card.obraz || card.tlo_organiczne || "—") + "</div>" +
+          (axHtml ? '<div class="sec-label" style="margin-top:16px;">Objawy osiowe</div><ul class="ax-grid">' + axHtml + "</ul>" : "") +
+        "</div>";
+    } else if (layout === "slides" && slide === 2) {
+      const rows = odroznic
+        .filter(function (row) { return row && typeof row === "object"; })
         .map(function (row) {
           return (
             '<div class="diff-row">' +
               '<div class="diff-unit">' + esc(row.jednostka) + "</div>" +
               '<div class="diff-detail">' +
                 '<div class="diff-key">≠ ' + esc(row.rozne) + "</div>" +
-                '<div class="diff-sim">= ' + esc(row.podobne) + "</div>" +
               "</div>" +
             "</div>"
           );
         })
         .join("");
-
       bodyHtml =
         '<div class="fc-body">' +
-          '<div class="sec-label">Klucz różnicowania (≠ co odróżnia · = co podobne)</div>' +
+          '<div class="sec-label">Z czym to pomylić (≠ co przesądza)</div>' +
           '<div class="diff-list">' + rows + "</div>" +
         "</div>";
-    } else if (layout === "slides" && slide === 2) {
-      const redflags = (card.pulapki || [])
-        .map(function (p) { return "<li>" + esc(p) + "</li>"; })
-        .join("");
-
-      const sysNoteHtml = card.uwaga_systemowa
-        ? '<div><div class="sec-label">Różnice DSM-5 / ICD-11 / ICD-10</div><div class="sysnote-text">' + esc(card.uwaga_systemowa) + "</div></div>"
+    } else if (layout === "slides" && slide === 3) {
+      const redflags = pulapki.map(function (p) { return "<li>" + esc(p) + "</li>"; }).join("");
+      const sysNote = card.roznica_systemowa || card.uwaga_systemowa || "";
+      const sysNoteHtml = sysNote
+        ? '<div><div class="sec-label">Różnica DSM-5 / ICD-10</div><div class="sysnote-text">' + esc(sysNote) + "</div></div>"
         : "";
-
       bodyHtml =
         '<div class="fc-body">' +
           '<div class="slide2-grid">' +
             '<div class="redflag-col">' +
-              '<div class="sec-label">▲ Pułapki egzaminacyjne / Red flags</div>' +
+              '<div class="sec-label">▲ Pułapki i czerwone flagi</div>' +
               '<ul class="rf-list">' + redflags + "</ul>" +
             "</div>" +
             '<div class="organic-col">' +
               '<div>' +
-                '<div class="sec-label">Wyklucz tło organiczne i leki</div>' +
-                '<div class="organic-text">' + esc(card.tlo_organiczne || "—") + "</div>" +
+                '<div class="sec-label">Organika i leki do wykluczenia</div>' +
+                '<div class="organic-text">' + esc(card.organika || card.tlo_organiczne || "—") + "</div>" +
               "</div>" +
               sysNoteHtml +
             "</div>" +
           "</div>" +
         "</div>";
     } else {
-      // Single-screen compact glanceable mode: top 3 differentiators + top 2 red flags + organic
-      const rows = (card.odroznic || [])
-        .slice(0, 3)
-        .map(function (row) {
-          return (
-            '<div class="single-diff-row">' +
-              '<div class="single-unit">' + esc(row.jednostka) + "</div>" +
-              '<div class="single-key">≠ ' + esc(row.rozne) + "</div>" +
-            "</div>"
-          );
-        })
-        .join("");
-
-      const redflags = (card.pulapki || [])
-        .slice(0, 2)
-        .map(function (p) { return "<li>" + esc(p) + "</li>"; })
-        .join("");
-
+      const rows = odroznic.slice(0, 3).map(function (row) {
+        return '<div class="single-diff-row"><div class="single-unit">' + esc(row.jednostka) + '</div><div class="single-key">≠ ' + esc(row.rozne) + "</div></div>";
+      }).join("");
+      const redflags = pulapki.slice(0, 2).map(function (p) { return "<li>" + esc(p) + "</li>"; }).join("");
       bodyHtml =
         '<div class="fc-body">' +
+          '<div class="fc-obraz-sm">' + esc(card.obraz || "") + "</div>" +
           '<div class="single-grid">' +
-            '<div>' +
-              '<div class="sec-label">Klucz różnicowania (≠ co odróżnia)</div>' +
-              rows +
-            "</div>" +
-            '<div class="single-side">' +
-              '<div class="single-rf-box">' +
-                '<div class="sec-label">▲ Pułapki / Red flags</div>' +
-                '<ul class="single-rf-list">' + redflags + "</ul>" +
-              "</div>" +
-              '<div>' +
-                '<div class="sec-label">Tło organiczne / leki</div>' +
-                '<div class="single-organic">' + esc(card.tlo_organiczne || "—") + "</div>" +
-              "</div>" +
-            "</div>" +
+            '<div><div class="sec-label">Różnicowanie</div>' + rows + "</div>" +
+            '<div class="single-side"><div class="single-rf-box"><div class="sec-label">▲ Pułapki</div><ul class="single-rf-list">' + redflags + "</ul></div></div>" +
           "</div>" +
         "</div>";
     }
 
-    return '<div class="fc-wrap">' + headerHtml + bodyHtml + buildFooter(state, card, c) + "</div>";
+    return '<div class="fc-wrap">' + headerHtml + bodyHtml + legendHtml + buildFooter(state, card, c) + "</div>";
   }
 
   function renderGospel(state) {
@@ -198,7 +222,8 @@
 
   function renderPsalm(state) {
     const p = state.content || {};
-    const stanzas = (p.zwrotki || [])
+    const zwrotki = Array.isArray(p.zwrotki) ? p.zwrotki : [];
+    const stanzas = zwrotki
       .map(function (z) { return '<div class="psalm-stanza">' + esc(z) + "</div>"; })
       .join("");
 
@@ -218,6 +243,7 @@
     const q = (state.content && state.content.quote) || { tekst: "Dobranoc.", autor: "" };
     return (
       '<div class="night-wrap">' +
+        '<div class="night-eyebrow">SŁOWO NA SPOKOJNĄ NOC</div>' +
         '<div class="night-quote">„' + esc(q.tekst) + '”</div>' +
         (q.autor ? '<div class="night-author">' + esc(q.autor) + "</div>" : "") +
       "</div>"
@@ -226,7 +252,7 @@
 
   function renderPomodoro(state) {
     const p = state.content || {};
-    const total = Math.max(1, p.total_blocks || 4);
+    const total = Math.max(1, Math.min(8, Number(p.total_blocks) || 4));
     const block = p.block || 1;
     const isBreak = p.phase === "break";
     const statusMap = {
@@ -293,6 +319,18 @@
   }
 
   function render(state) {
+    if (!state || typeof state !== "object") return;
+
+    // Reload kiosk page automatically once if backend version changed after OTA
+    if (state.version) {
+      if (loadedVersion && loadedVersion !== state.version && window.parent === window) {
+        window.location.reload();
+        return;
+      }
+      loadedVersion = state.version;
+    }
+
+    hasRenderedOnce = true;
     const clock = state.clock || {};
     $time.textContent = clock.time || "--:--";
     $date.textContent = (clock.weekday ? clock.weekday + ", " : "") + (clock.date || "");
@@ -328,10 +366,22 @@
   }
 
   function poll() {
-    fetch("/api/state", { cache: "no-store" })
-      .then(function (r) { return r.json(); })
+    if (pollInFlight) return;
+    pollInFlight = true;
+    fetchWithTimeout("/api/state", { cache: "no-store" }, 8000)
+      .then(function (r) {
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        return r.json();
+      })
       .then(render)
-      .catch(function () {});
+      .catch(function () {
+        if (!hasRenderedOnce) {
+          $stage.innerHTML = '<div class="loading-msg">Czekam na serwer E-Ink...</div>';
+        }
+      })
+      .finally(function () {
+        pollInFlight = false;
+      });
   }
 
   window.addEventListener("message", function (ev) {
@@ -346,11 +396,11 @@
   let clickTimer = null;
 
   function sendGesture(gesture) {
-    fetch("/api/button", {
+    fetchWithTimeout("/api/button", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ gesture: gesture }),
-    })
+      body: JSON.stringify({ gesture: gesture, source: "browser" }),
+    }, 6000)
       .then(function () { poll(); })
       .catch(function () {});
   }

@@ -4,7 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Pilot do ekranu E-Ink</title>
-  <link rel="stylesheet" href="/static/control.css">
+  <meta name="app-version" content="{{ version }}">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#111827">
+  <link rel="stylesheet" href="/static/control.css?v={{ version }}">
 </head>
 <body>
   <div class="ctrl-container">
@@ -23,6 +26,11 @@
         <button id="btn-next" class="tile-btn">Następna →</button>
         <button id="btn-toggle-hard" class="tile-btn">☆ Trudna</button>
         <button id="btn-toggle-master" class="tile-btn">✓ Umiem</button>
+      </div>
+      <button id="btn-next-slide" class="tile-btn" style="margin-top:10px; width:100%;">↻ Następny slajd (1 → 2 → 3)</button>
+      <div class="btn-row" style="margin-top:10px;">
+        <button id="btn-pause-15" class="btn">⏸ Pauza 15 min</button>
+        <button id="btn-guest-60" class="btn">🌿 Tryb Goście (1 h)</button>
       </div>
     </section>
 
@@ -78,6 +86,178 @@
           </div>
           <div class="btn-row">
             <button id="btn-note-show" class="tile-btn tile-primary">Pokaż na ekranie</button>
+            <button id="btn-note-save-lib" class="btn">💾 Zapisz w bibliotece</button>
+          </div>
+          <div id="notes-lib-list" style="margin-top:10px; display:flex; flex-direction:column; gap:6px;">
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <!-- 3b. 3 Priorytety na dziś (Optional) -->
+    <section class="card">
+      <details id="priorities-details" class="top-details">
+        <summary>✅ 3 priorytety na dziś</summary>
+        <div class="details-body">
+          <div class="field-group">
+            <label style="display:flex; gap:8px; align-items:center;">
+              <input id="prio-done-0" type="checkbox" style="width:20px; height:20px; min-height:auto;">
+              <input id="prio-text-0" type="text" placeholder="Priorytet 1" style="flex:1;">
+            </label>
+          </div>
+          <div class="field-group">
+            <label style="display:flex; gap:8px; align-items:center;">
+              <input id="prio-done-1" type="checkbox" style="width:20px; height:20px; min-height:auto;">
+              <input id="prio-text-1" type="text" placeholder="Priorytet 2" style="flex:1;">
+            </label>
+          </div>
+          <div class="field-group">
+            <label style="display:flex; gap:8px; align-items:center;">
+              <input id="prio-done-2" type="checkbox" style="width:20px; height:20px; min-height:auto;">
+              <input id="prio-text-2" type="text" placeholder="Priorytet 3" style="flex:1;">
+            </label>
+          </div>
+          <div class="field-group">
+            <label for="prio-rotate-min">Wplataj automatycznie co godzinę (min, 0 = wyłączone)</label>
+            <input id="prio-rotate-min" type="number" min="0" max="15" value="0">
+          </div>
+          <div class="btn-row">
+            <button id="btn-prio-save" class="btn">Zapisz</button>
+            <button id="btn-prio-show" class="tile-btn tile-primary">Pokaż na ekranie</button>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <!-- 3c. Własna fiszka (Optional) -->
+    <section class="card">
+      <details class="top-details">
+        <summary>➕ Dodaj własną fiszkę</summary>
+        <div class="details-body">
+          <div class="field-group">
+            <label for="cc-tytul">Tytuł (np. nazwę zaburzenia)</label>
+            <input id="cc-tytul" type="text" placeholder="np. ZABURZENIE ADAPTACYJNE">
+          </div>
+          <div class="field-row-3">
+            <div class="field-group">
+              <label for="cc-dzial">Dział</label>
+              <input id="cc-dzial" type="text" value="Własne">
+            </div>
+            <div class="field-group">
+              <label for="cc-czas">Czas</label>
+              <input id="cc-czas" type="text" placeholder="np. < 6 mies.">
+            </div>
+            <div class="field-group">
+              <label for="cc-icd11">Kod ICD-11</label>
+              <input id="cc-icd11" type="text" placeholder="np. 6B43">
+            </div>
+          </div>
+          <div class="field-group">
+            <label for="cc-obraz">Obraz z gabinetu (2–3 zdania)</label>
+            <textarea id="cc-obraz" rows="3" placeholder="Co przeżywa i jak funkcjonuje pacjent..."></textarea>
+          </div>
+          <div class="field-group">
+            <label for="cc-odroznic">Różnicowanie (po 1 w linii: SKRÓT = czym się różni)</label>
+            <textarea id="cc-odroznic" rows="3" placeholder="MDD = pełniejszy obraz depresyjny"></textarea>
+          </div>
+          <div class="field-group">
+            <label for="cc-pulapki">Pułapki (po 1 w linii)</label>
+            <textarea id="cc-pulapki" rows="2"></textarea>
+          </div>
+          <div class="btn-row">
+            <button id="btn-cc-add" class="tile-btn tile-primary">Dodaj fiszkę</button>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <!-- 3d. Opcjonalne ustawienia v2.6 -->
+    <section class="card">
+      <details id="optional-details" class="top-details">
+        <summary>🎛 Opcjonalne ustawienia (rytm dnia, filtry, wygląd)</summary>
+        <div class="details-body">
+          <div class="field-group">
+            <label>Skala czcionki i orientacja</label>
+            <div class="btn-row">
+              <button class="btn" id="btn-fs-90">-10%</button>
+              <button class="btn" id="btn-fs-100">Standard</button>
+              <button class="btn" id="btn-fs-110">+10%</button>
+              <button class="btn" id="btn-ori-land">Poziom</button>
+              <button class="btn" id="btn-ori-port">Pion</button>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label style="display:flex; align-items:center; gap:8px;">
+              <input id="chk-hide-legend" type="checkbox" style="width:18px; height:18px; min-height:auto;">
+              Ukryj legendę na fiszkach (tryb bez ściągi)
+            </label>
+            <label style="display:flex; align-items:center; gap:8px; margin-top:6px;">
+              <input id="chk-night-invert" type="checkbox" style="width:18px; height:18px; min-height:auto;">
+              Tryb nocny „Czarny papier” (białe litery na czarnym tle)
+            </label>
+          </div>
+
+          <div class="field-group">
+            <label for="inp-auto-flash">Auto-czyszczenie smug co N zmian (0 = wyłączone)</label>
+            <input id="inp-auto-flash" type="number" min="0" max="100" value="0">
+          </div>
+
+          <div class="field-group">
+            <label>Czas dla każdego slajdu (sek., 0 = równo z rotacji)</label>
+            <div class="field-row-3">
+              <input id="inp-sd-0" type="number" min="0" max="600" placeholder="S1" value="0">
+              <input id="inp-sd-1" type="number" min="0" max="600" placeholder="S2" value="0">
+              <input id="inp-sd-2" type="number" min="0" max="600" placeholder="S3" value="0">
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label>Godziny pór dnia (od–do, 0–24)</label>
+            <div class="field-row-3">
+              <div><small>Ewangelia od</small><input id="sch-gs" type="number" min="0" max="24" value="8"></div>
+              <div><small>Ewangelia do</small><input id="sch-ge" type="number" min="0" max="24" value="9"></div>
+              <div><small>Psalm od</small><input id="sch-ps" type="number" min="0" max="24" value="23"></div>
+            </div>
+            <div class="field-row-3" style="margin-top:6px;">
+              <div><small>Psalm do</small><input id="sch-pe" type="number" min="0" max="24" value="24"></div>
+              <div><small>Noc od</small><input id="sch-ns" type="number" min="0" max="24" value="0"></div>
+              <div><small>Noc do</small><input id="sch-ne" type="number" min="0" max="24" value="8"></div>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label>Dzień odpoczynku (bez fiszek — tylko czytania i cytaty)</label>
+            <div class="btn-row" id="rest-days-row" style="flex-wrap:wrap;">
+              <label style="display:flex;gap:4px;align-items:center;"><input type="checkbox" class="chk-rest-day" value="0" style="width:16px;height:16px;min-height:auto;">Pn</label>
+              <label style="display:flex;gap:4px;align-items:center;"><input type="checkbox" class="chk-rest-day" value="1" style="width:16px;height:16px;min-height:auto;">Wt</label>
+              <label style="display:flex;gap:4px;align-items:center;"><input type="checkbox" class="chk-rest-day" value="2" style="width:16px;height:16px;min-height:auto;">Śr</label>
+              <label style="display:flex;gap:4px;align-items:center;"><input type="checkbox" class="chk-rest-day" value="3" style="width:16px;height:16px;min-height:auto;">Cz</label>
+              <label style="display:flex;gap:4px;align-items:center;"><input type="checkbox" class="chk-rest-day" value="4" style="width:16px;height:16px;min-height:auto;">Pt</label>
+              <label style="display:flex;gap:4px;align-items:center;"><input type="checkbox" class="chk-rest-day" value="5" style="width:16px;height:16px;min-height:auto;">Sb</label>
+              <label style="display:flex;gap:4px;align-items:center;"><input type="checkbox" class="chk-rest-day" value="6" style="width:16px;height:16px;min-height:auto;">Nd</label>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label>Filtr działów (puste = wszystkie działy)</label>
+            <div id="cats-filter-box" style="display:flex; flex-direction:column; gap:4px;"></div>
+          </div>
+
+          <div class="field-group">
+            <label style="display:flex; align-items:center; gap:8px;">
+              <input id="chk-cd-enabled" type="checkbox" style="width:18px; height:18px; min-height:auto;">
+              Pokaż odliczanie na górnym pasku
+            </label>
+            <div class="btn-row" style="margin-top:6px;">
+              <input id="inp-cd-label" type="text" placeholder="Nazwa (np. Egzamin)" value="Egzamin">
+              <input id="inp-cd-date" type="date">
+            </div>
+          </div>
+
+          <div class="btn-row">
+            <button id="btn-save-v26" class="tile-btn tile-primary">Zapisz te ustawienia</button>
+            <button id="btn-next-quote" class="btn">↻ Następny werset nocny</button>
           </div>
         </div>
       </details>
@@ -91,17 +271,19 @@
           <div class="field-group">
             <label>Układ fiszek na ekranie</label>
             <div class="btn-row">
-              <button id="btn-layout-slides" class="btn">2 slajdy (duże litery)</button>
+              <button id="btn-layout-slides" class="btn">3 slajdy (duże litery)</button>
               <button id="btn-layout-single" class="btn">1 ekran (kompaktowy)</button>
             </div>
           </div>
 
           <div class="field-group">
-            <label>Co ile zmieniać fiszkę</label>
-            <div class="btn-row">
-              <button id="btn-rot-180" class="btn">Co 3 min</button>
-              <button id="btn-rot-300" class="btn">Co 5 min</button>
-            </div>
+            <label for="inp-rotation-min">Co ile minut zmieniać fiszkę</label>
+            <form id="form-rotation" class="rotation-form" novalidate>
+              <input id="inp-rotation-min" type="text" inputmode="decimal" autocomplete="off" maxlength="12" aria-describedby="rotation-hint">
+              <span class="rotation-unit">min</span>
+              <button id="btn-rotation-save" type="submit" class="btn">Ustaw</button>
+            </form>
+            <div id="rotation-hint" class="field-hint" aria-live="polite"></div>
           </div>
 
           <div class="field-group">
@@ -150,6 +332,7 @@
               <button id="btn-load-logs" class="btn">📋 Pokaż logi systemu</button>
               <button id="btn-copy-logs" class="btn hidden">📋 Kopiuj raport</button>
             </div>
+            <div id="hdmi-shot-status" class="hidden" style="margin-top:8px; font-size:13px; color:#b91c1c;"></div>
             <img id="hdmi-shot-img" class="hidden" alt="Realny zrzut HDMI" style="margin-top:10px; width:100%; border:1px solid #111827; border-radius:6px;">
             <pre id="debug-logs-box" class="hidden" style="margin-top:10px; max-height:260px; overflow:auto; background:#111827; color:#f3f4f6; padding:10px; border-radius:8px; font-size:12px; white-space:pre-wrap;"></pre>
           </div>
@@ -178,6 +361,6 @@
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <script src="/static/control.js"></script>
+  <script src="/static/control.js?v={{ version }}"></script>
 </body>
 </html>
