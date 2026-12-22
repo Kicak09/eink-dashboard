@@ -21,7 +21,7 @@ Pełna instrukcja krok po kroku (dla osoby początkującej): zobacz [INSTRUKCJA_
 
 Folder `docs/` to samodzielna aplikacja PWA z tymi samymi fiszkami i planem 30 dni, z układem pod iPada 13" (pion i poziom). Działa offline, a postęp zapisuje na urządzeniu.
 
-- **Publikacja (raz):** GitHub → Settings → Pages → Deploy from a branch → `main`, folder `/docs`. Adres: `https://kicak09.github.io/eink-dashboard/`.
+- **Adres:** https://kicak09.github.io/eink-dashboard/ (GitHub Pages, gałąź `gh-pages` = zawartość `docs/`).
 - **Instalacja na iPadzie:** Safari → Udostępnij → Do ekranu początkowego → uruchom z ikony.
-- **Po zmianie fiszek w `data/` lub plików w `docs/`:** uruchom `python3 tools/build_pwa.py` i zatwierdź zmiany. Zainstalowane aplikacje zaktualizują się same.
+- **Po zmianie fiszek w `data/` lub plików w `docs/`:** uruchom `python3 tools/build_pwa.py`, zatwierdź zmiany i opublikuj je poleceniem `git subtree push --prefix=docs origin gh-pages`. Zainstalowane aplikacje zaktualizują się same.
 - Ewangelia i psalm pochodzą z wbudowanego zestawu. Przeglądarka nie może pobrać czytań dnia bez serwera.
