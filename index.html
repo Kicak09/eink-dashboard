@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Fiszki: różnicowanie</title>
+  <meta name="description" content="Ekran z fiszkami do diagnostyki różnicowej. Działa na iPadzie bez internetu.">
+  <meta name="theme-color" content="#f6f5f0">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Fiszki">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <header id="top">
+    <div><strong id="time">--:--</strong> <span id="date"></span></div>
+    <div id="mode"></div>
+  </header>
+  <main id="stage" tabindex="0" aria-label="Ekran fiszek. Dotknij, aby otworzyć panel."></main>
+
+  <nav id="bar" aria-label="Panel" hidden>
+    <div class="bar-row" id="bar-cards">
+      <button id="b-prev">← Poprzednia</button>
+      <button id="b-slide">Następny slajd</button>
+      <button id="b-next">Następna →</button>
+      <button id="b-hard" aria-pressed="false">☆ Trudna</button>
+      <button id="b-known" aria-pressed="false">Umiem</button>
+      <button id="b-pause" aria-pressed="false">Pauza</button>
+    </div>
+    <div class="bar-row" id="bar-pomo">
+      <button id="b-pomo-toggle">Pauza</button>
+      <button id="b-pomo-reset">Od nowa ten blok</button>
+      <button id="b-pomo-stop">Zakończ Pomodoro</button>
+    </div>
+    <div class="bar-row">
+      <button id="b-show-cards">Pokaż fiszki</button>
+      <button id="b-pomo">Włącz Pomodoro</button>
+      <button id="b-settings">Ustawienia</button>
+      <button id="b-close">Schowaj panel</button>
+    </div>
+  </nav>
+
+  <dialog id="start" aria-labelledby="start-h">
+    <h1 id="start-h">Fiszki na ekranie</h1>
+    <p>Postaw iPada obok siebie. Fiszki zmieniają się same, a pora dnia przełącza widok.</p>
+    <div id="install">
+      <h2>Najpierw zainstaluj</h2>
+      <ol>
+        <li>Otwórz tę stronę w Safari.</li>
+        <li>Dotknij <b>Udostępnij</b> (kwadrat ze strzałką).</li>
+        <li>Wybierz <b>Do ekranu początkowego</b>.</li>
+        <li>Uruchom <b>Fiszki</b> z nowej ikony. Potem działa też bez internetu.</li>
+      </ol>
+      <p class="hint">Ustawienia i postęp z przeglądarki nie przechodzą do zainstalowanej aplikacji, więc zacznij od instalacji.</p>
+    </div>
+    <label class="line">Egzamin (jeśli chcesz odliczanie) <input id="st-exam" type="date"></label>
+    <button id="st-go" class="primary">Uruchom wyświetlacz</button>
+    <p class="hint">Dotknij ekranu, aby otworzyć panel. Przesuń palcem w bok, aby zmienić slajd.</p>
+  </dialog>
+
+  <dialog id="settings" aria-labelledby="set-h">
+    <div class="set-top"><h1 id="set-h">Ustawienia</h1><button id="set-close" class="primary">Gotowe</button></div>
+    <p class="hint">Zmiany zapisują się od razu na tym iPadzie.</p>
+
+    <section>
+      <h2>Fiszki</h2>
+      <label class="line">Co ile minut zmieniać fiszkę <input id="s-rot" type="text" inputmode="decimal" autocomplete="off" maxlength="12" aria-describedby="s-rot-hint"></label>
+      <p id="s-rot-hint" class="hint" aria-live="polite"></p>
+      <label class="line">Układ
+        <select id="s-layout"><option value="slides">3 slajdy, duże litery</option><option value="single">Cała fiszka naraz</option></select></label>
+      <label class="line">Zestaw
+        <select id="s-set"><option value="daily">Plan 30 dni</option><option value="hard">Tylko trudne</option><option value="mixed">Trudne i plan dnia</option><option value="all">Wszystkie po kolei</option></select></label>
+      <label class="line">Dzień planu <select id="s-day"></select></label>
+      <label class="line"><span>Pokazuj legendę skrótów i pojęć</span><input id="s-legend" type="checkbox"></label>
+      <fieldset><legend>Działy (nic nie zaznaczone = wszystkie)</legend><div id="s-cats"></div></fieldset>
+    </section>
+
+    <section>
+      <h2>Egzamin</h2>
+      <label class="line">Nazwa <input id="s-exam-name" type="text" maxlength="32"></label>
+      <label class="line">Data <input id="s-exam" type="date"></label>
+    </section>
+
+    <section>
+      <h2>Wygląd</h2>
+      <label class="line">Tło
+        <select id="s-theme"><option value="paper">Papier</option><option value="white">Białe jak E-Ink</option><option value="dark">Ciemne</option></select></label>
+      <label class="line"><span>W nocy czarne tło i przygaszony tekst</span><input id="s-nightdark" type="checkbox"></label>
+      <label class="line"><span>Nie wygaszaj ekranu</span><input id="s-wake" type="checkbox"></label>
+      <p id="s-wake-hint" class="hint" aria-live="polite"></p>
+    </section>
+
+    <section>
+      <h2>Rytm dnia</h2>
+      <label class="line"><span>Przełączaj widok według pory dnia</span><input id="s-rhythm" type="checkbox"></label>
+      <div id="s-hours">
+        <div class="line"><span>Ewangelia</span><span class="range"><input id="h-gospel-0" type="number" min="0" max="24" aria-label="Ewangelia od godziny"> do <input id="h-gospel-1" type="number" min="0" max="24" aria-label="Ewangelia do godziny"></span></div>
+        <div class="line"><span>Psalm</span><span class="range"><input id="h-psalm-0" type="number" min="0" max="24" aria-label="Psalm od godziny"> do <input id="h-psalm-1" type="number" min="0" max="24" aria-label="Psalm do godziny"></span></div>
+        <div class="line"><span>Cytat na noc</span><span class="range"><input id="h-night-0" type="number" min="0" max="24" aria-label="Noc od godziny"> do <input id="h-night-1" type="number" min="0" max="24" aria-label="Noc do godziny"></span></div>
+        <p class="hint">Ta sama godzina w obu polach wyłącza dany widok. Czytania pochodzą z wbudowanego zestawu, nie z liturgii danego dnia.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Pomodoro</h2>
+      <label class="line">Nazwa zadania <input id="p-task" type="text" maxlength="80"></label>
+      <label class="line">Praca (min) <input id="p-work" type="number" min="5" max="90"></label>
+      <label class="line">Przerwa (min) <input id="p-rest" type="number" min="1" max="30"></label>
+      <label class="line">Liczba bloków <input id="p-blocks" type="number" min="1" max="8"></label>
+    </section>
+
+    <section>
+      <h2>Notatka na ekran</h2>
+      <label>Tytuł <input id="n-title" type="text" maxlength="80"></label>
+      <label>Treść <textarea id="n-body" rows="5" maxlength="3000"></textarea></label>
+      <button id="n-show">Pokaż na ekranie</button>
+    </section>
+
+    <section>
+      <h2>Własna fiszka</h2>
+      <label>Tytuł <input id="c-title" type="text" maxlength="60"></label>
+      <label>Czas trwania <input id="c-time" type="text" maxlength="60"></label>
+      <label>Obraz z gabinetu <textarea id="c-pic" rows="3"></textarea></label>
+      <label>Objawy osiowe, każdy w nowej linii <textarea id="c-core" rows="3"></textarea></label>
+      <label>Różnicowanie, w każdej linii: nazwa = czym się różni <textarea id="c-diff" rows="3"></textarea></label>
+      <label>Pułapki, każda w nowej linii <textarea id="c-trap" rows="2"></textarea></label>
+      <label>Organika i leki do wykluczenia <textarea id="c-org" rows="2"></textarea></label>
+      <button id="c-add">Dodaj fiszkę</button>
+      <p id="c-hint" class="hint" aria-live="polite"></p>
+      <ul id="c-list"></ul>
+    </section>
+  </dialog>
+
+  <noscript>Ta aplikacja wymaga JavaScriptu.</noscript>
+  <script src="app.js"></script>
+</body>
+</html>
