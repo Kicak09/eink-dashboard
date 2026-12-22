@@ -1,0 +1,56 @@
+{
+ "gospels": [
+  {
+   "sigla": "J 14, 23–29",
+   "tytul": "Ewangelia dnia",
+   "tekst": "Jezus powiedział do swoich uczniów: «Jeśli Mnie kto miłuje, będzie zachowywał moją naukę, a Ojciec mój umiłuje go i przyjdziemy do niego, i mieszkanie u niego uczynimy. Kto nie miłuje Mnie, ten nie zachowuje słów moich. A nauka, którą słyszycie, nie jest moja, ale Tego, który Mnie posłał, Ojca.\n\nTo wam powiedziałem, przebywając wśród was. A Paraklet, Duch Święty, którego Ojciec pośle w moim imieniu, On was wszystkiego nauczy i przypomni wam wszystko, co Ja wam powiedziałem.\n\nPokój zostawiam wam, pokój mój daję wam. Nie tak jak daje świat, Ja wam daję. Niech się nie trwoży serce wasze ani się nie lęka. Słyszeliście, że wam powiedziałem: Odchodzę i przyjdę znów do was».",
+   "zrodlo": "offline-fallback"
+  },
+  {
+   "sigla": "Mt 11, 28–30",
+   "tytul": "Ewangelia dnia",
+   "tekst": "W owym czasie Jezus przemówił tymi słowami:\n\n«Przyjdźcie do Mnie wszyscy, którzy utrudzeni i obciążeni jesteście, a Ja was pokrzepię. Weźcie na siebie moje jarzmo i uczcie się ode Mnie, bo jestem cichy i pokornego serca, a znajdziecie ukojenie dla dusz waszych. Albowiem słodkie jest moje jarzmo, a moje brzemię lekkie».",
+   "zrodlo": "offline-fallback"
+  },
+  {
+   "sigla": "Łk 10, 38–42",
+   "tytul": "Ewangelia dnia",
+   "tekst": "W dalszej ich podróży przyszedł do jednej wsi. Tam pewna niewiasta, imieniem Marta, przyjęła Go w swoim domu. Miała ona siostrę, imieniem Maria, która usiadłszy u nóg Pana, słuchała Jego słowa. Marta zaś uwijała się około rozmaitych posług.\n\nPrzystąpiła więc do Niego i rzekła: «Panie, czy Ci to obojętne, że moja siostra zostawiła mnie samą przy usługiwaniu? Powiedz jej, żeby mi pomogła». A Pan jej odpowiedział: «Marto, Marto, troszczysz się i niepokoisz o wiele, a potrzeba tylko mało albo jednego. Maria obrała najlepszą cząstkę, której nie będzie pozbawiona».",
+   "zrodlo": "offline-fallback"
+  }
+ ],
+ "psalms": [
+  {
+   "sigla": "Ps 23 (22), 1–6",
+   "refren": "Pan jest pasterzem moim, niczego mi nie braknie.",
+   "zwrotki": [
+    "Pan jest moim pasterzem, niczego mi nie braknie,\npozwala mi leżeć na zielonych pastwiskach.\nProwadzi mnie nad wody, gdzie mogę odpocząć,\norzeźwia moją duszę.",
+    "Wiedzie mnie po właściwych ścieżkach\nprzez wzgląd na swoją chwałę.\nChociażbym przechodził przez ciemną dolinę,\nzła się nie ulęknę, bo Ty jesteś ze mną.",
+    "Twój kij i Twoja laska\nsą tym, co mnie pociesza.\nStół dla mnie zastawiasz\nna oczach mych wrogów.",
+    "Namaszczasz mi głowę olejkiem,\nkielich mój pełny po brzegi.\nDobroć i łaska pójdą w ślad za mną\nprzez wszystkie dni życia."
+   ],
+   "zrodlo": "offline-fallback"
+  },
+  {
+   "sigla": "Ps 121 (120), 1–8",
+   "refren": "Pomoc moja przychodzi od Pana, który stworzył niebo i ziemię.",
+   "zwrotki": [
+    "Wznoszę swe oczy ku górom:\nskądże nadejdzie mi pomoc?\nPomoc mi przyjdzie od Pana,\nco stworzył niebo i ziemię.",
+    "On nie pozwoli zachwiać się twej nodze\nani nie zdrzemnie się Ten, który cię strzeże.\nOto nie zdrzemnie się ani nie zaśnie\nTen, który czuwa nad Izraelem.",
+    "Pan cię strzeże, Pan twoim cieniem\nprzy twym boku prawym.\nZa dnia nie porazi cię słońce\nni księżyc wśród nocy.",
+    "Pan cię uchroni od zła wszelkiego:\nczuwa nad twoim życiem.\nPan będzie strzegł twego wyjścia i przyjścia\nteraz i po wszystkie czasy."
+   ],
+   "zrodlo": "offline-fallback"
+  },
+  {
+   "sigla": "Ps 91 (90), 1–4. 11–12",
+   "refren": "Kto się w opiekę odda Najwyższemu, ten w cieniu Wszechmocnego odpocznie.",
+   "zwrotki": [
+    "Kto się w opiekę odda Najwyższemu\ni w cieniu Wszechmocnego zamieszka,\nmówi do Pana: «Tyś ucieczką moją i twierdzą,\nBoże mój, któremu ufam».",
+    "Okryje cię swymi piórami\ni schronisz się pod Jego skrzydła:\nJego wierność to puklerz i tarcza.",
+    "Swoim aniołom dał rozkaz o tobie,\naby cię strzegli na wszystkich twych drogach.\nNa rękach będą cię nosili,\nabyś nie uraził swej stopy o kamień."
+   ],
+   "zrodlo": "offline-fallback"
+  }
+ ]
+}

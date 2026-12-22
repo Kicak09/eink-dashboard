@@ -1,0 +1,2731 @@
+[
+  {
+    "id": "mdd-epizod-depresyjny",
+    "tytul": "EPIZOD DEPRESYJNY (MDD)",
+    "dzial": "Zaburzenia nastroju",
+    "czas_skrot": "≥ 2 tyg. (większość dnia, niemal codziennie)",
+    "systemy": {
+      "icd11": "6A70 / 6A71",
+      "icd10": "F32 / F33",
+      "dsm5": "MDD (296.2/3)"
+    },
+    "obraz": "Wyraźna zmiana wobec zwykłego funkcjonowania pacjenta: głęboko obniżony nastrój lub utrata zdolności odczuwania przyjemności (anhedonia), spadek energii, spowolnienie albo pobudzenie ruchowe, poczucie winy i bezwartościowości. Często współwystępuje bezsenność (wczesne wybudzanie) lub nadmierna senność oraz myśli o śmierci.",
+    "objawy_osiowe": [
+      "obniżony nastrój lub anhedonia",
+      "brak energii i męczliwość",
+      "zaburzenia snu, apetytu i koncentracji",
+      "poczucie winy, beznadziei lub myśli samobójcze"
+    ],
+    "odroznic": [
+      {
+        "jednostka": "ChAD I/II",
+        "rozne": "wywiad manii lub hipomanii w życiu; w depresji jednobiegunowej ich nie ma"
+      },
+      {
+        "jednostka": "Dystymia",
+        "rozne": "przewlekły przebieg ≥ 2 lata, ale objawy są łagodniejsze niż pełny epizod"
+      },
+      {
+        "jednostka": "PGD",
+        "rozne": "tęsknota skupiona na zmarłym > 6 mies., zachowana samoocena"
+      },
+      {
+        "jednostka": "Zab. adaptacyjne",
+        "rozne": "bezpośrednia reakcja na stresor, zwykle bez pełnego zespołu depresyjnego"
+      }
+    ],
+    "organika": "Niedoczynność tarczycy (TSH, FT4), anemia, niedobory B12/D3, bezdech senny, choroby OUN (udar, otępienie), leki (sterydy, β-blokery, izotretynoina), alkohol i BZD.",
+    "pulapki": [
+      "Ukryty ChAD: same leki z grupy SSRI mogą wywołać switch (przełączenie) w manię lub przyspieszyć cykl.",
+      "Poprawa napędu przed nastrojem na starcie farmakoterapii chwilowo zwiększa ryzyko samobójcze.",
+      "Depresja psychotyczna (urojenia winy, kary, nihilistyczne) wymaga pilnej oceny psychiatrycznej."
+    ],
+    "roznica_systemowa": "W DSM-5 usunięto wykluczenie żałoby; w ICD-11 wyraźnie oddzielono PGD (> 6 mies.) od epizodu depresyjnego.",
+    "legenda_s1": {
+      "skroty": {
+        "MDD": "Major Depressive Disorder (epizod depresyjny)"
+      },
+      "pojecia": {
+        "Anhedonia": "utrata zdolności odczuwania przyjemności i zainteresowań."
+      }
+    },
+    "legenda_s2": {
+      "skroty": {
+        "ChAD": "choroba afektywna dwubiegunowa",
+        "PGD": "przedłużająca się żałoba"
+      },
+      "pojecia": {
+        "Hipomania": "łagodniejsze wzmożenie nastroju i napędu (≥ 4 dni), bez psychozy."
+      }
+    },
+    "legenda_s3": {
+      "skroty": {
+        "SSRI": "selektywne inhibitory wychwytu zwrotnego serotoniny",
+        "OUN": "ośrodkowy układ nerwowy",
+        "BZD": "benzodiazepiny"
+      },
+      "pojecia": {
+        "Switch": "nagłe przejście z depresji w manię/hipomanię, często po leku.",
+        "Urojenia nihilistyczne": "fałszywe przekonanie o własnym nieistnieniu lub rozpadzie ciała."
+      }
+    }
+  },
+  {
+    "id": "dystymia",
+    "tytul": "DYSTYMIA",
+    "dzial": "Zaburzenia nastroju",
+    "czas_skrot": "≥ 2 lata (u dorosłych; bez przerw > 2 mies.)",
+    "systemy": {
+      "icd11": "6A72",
+      "icd10": "F34.1",
+      "dsm5": "PDD (300.4)"
+    },
+    "obraz": "Przewlekły, niemal codzienny obniżony nastrój o łagodniejszym nasileniu niż pełny epizod depresyjny. Pacjent przez lata czuje zmęczenie, pesymizm i niską samoocenę — często tak długo, że traktuje ten stan jak własną „naturę” i nie pamięta, kiedy ostatnio czuł się naprawdę dobrze.",
+    "objawy_osiowe": [
+      "przewlekle obniżony nastrój ≥ 2 lata",
+      "pesymizm i niska samoocena",
+      "przewlekłe zmęczenie i trudności z koncentracją",
+      "brak pełnych kryteriów ciężkiej depresji na początku"
+    ],
+    "odroznic": [
+      {
+        "jednostka": "MDD",
+        "rozne": "wyraźny początek i głębsze nasilenie objawów; dystymia jest wieloletnia"
+      },
+      {
+        "jednostka": "Cyklotymia",
+        "rozne": "występują okresy hipomaniakalne; w dystymii nigdy ich nie było"
+      },
+      {
+        "jednostka": "Zab. osobowości",
+        "rozne": "sztywny wzorzec relacji i tożsamości; w dystymii rdzeniem jest nastrój"
+      }
+    ],
+    "organika": "Przewlekła niedoczynność tarczycy, niedobory żelaza/B12/D3, przewlekły ból, zespół przewlekłego zmęczenia, ukryte używanie alkoholu lub leków uspokajających.",
+    "pulapki": [
+      "Pacjent bywa niesłusznie odbierany jako „marudny” lub „roszczeniowy” — łatwo przeoczyć realne cierpienie i myśli samobójcze.",
+      "Podwójna depresja: na wieloletnią dystymię może nałożyć się pełny, ciężki epizod depresyjny."
+    ],
+    "roznica_systemowa": "DSM-5 łączy dawną dystymię i przewlekłą depresję pod jedną nazwą PDD; ICD-11 utrzymuje dystymię (6A72) osobno.",
+    "legenda_s1": {
+      "skroty": {
+        "PDD": "utrwalone zaburzenie depresyjne (nazwa z DSM-5)"
+      },
+      "pojecia": {
+        "Egosyntoniczny": "odczuwany przez pacjenta jako część własnego „ja”, a nie choroba."
+      }
+    },
+    "legenda_s2": {
+      "skroty": {
+        "MDD": "epizod depresyjny (depresja jednobiegunowa)"
+      },
+      "pojecia": {
+        "Cyklotymia": "przewlekłe (≥ 2 lata) wahania między łagodną hipomanią a subdepresją."
+      }
+    },
+    "legenda_s3": {
+      "skroty": {
+        "B12/D3": "witaminy B12 i D3 (ich niedobór imituje depresję)"
+      },
+      "pojecia": {
+        "Podwójna depresja": "nałożenie się pełnego epizodu depresji na wieloletnią dystymię."
+      }
+    }
+  },
+  {
+    "id": "chad-typ-1",
+    "tytul": "ChAD TYP I",
+    "dzial": "Zaburzenia nastroju",
+    "czas_skrot": "Mania ≥ 7 dni (lub krócej przy hospitalizacji)",
+    "systemy": {
+      "icd11": "6A60",
+      "icd10": "F31.x",
+      "dsm5": "Bipolar I"
+    },
+    "obraz": "Zaburzenie nastroju, w którym pojawia się co najmniej jeden pełny epizod manii — zwykle przeplatany okresami depresji, choć do diagnozy typu I wystarczy sama mania. W manii pacjent wpada w silne hiperpobudzenie: śpi po 2–3 h i czuje się pełen energii, mówi bardzo szybko, nie umie wyhamować i podejmuje ryzykowne decyzje.",
+    "objawy_osiowe": [
+      "zmniejszona potrzeba snu (2–3 h bez zmęczenia)",
+      "gonitwa myśli i słowotok",
+      "wielkościowość lub zawyżona samoocena",
+      "impulsywność bez oceny konsekwencji"
+    ],
+    "odroznic": [
+      {
+        "jednostka": "BPD",
+        "rozne": "wahania trwają godziny–2 dni w reakcji na relację; brak wielodniowej manii"
+      },
+      {
+        "jednostka": "MDD",
+        "rozne": "brak manii/hipomanii w życiu; pacjent z ChAD często zgłasza się dopiero w depresji"
+      },
+      {
+        "jednostka": "ADHD",
+        "rozne": "stałe od dzieciństwa, bez cyklicznych faz, bez wielkościowości i spadku snu"
+      },
+      {
+        "jednostka": "ChAD II",
+        "rozne": "nigdy nie było pełnej manii, psychozy ani hospitalizacji z powodu pobudzenia"
+      }
+    ],
+    "organika": "Nadczynność tarczycy, glikokortykosteroidy (sterydy), stymulanty (amfetamina, kokaina, nadmiar kofeiny), uszkodzenia płatów czołowych.",
+    "pulapki": [
+      "Same leki z grupy SSRI bez stabilizatora nastroju mogą wywołać switch w manię — kluczowa jest stabilizacja nastroju u psychiatry.",
+      "W manii pacjent często nie ma wglądu (czuje się „genialny”), ale po zejściu fazy gwałtownie rośnie ryzyko ciężkiej depresji i samobójstwa."
+    ],
+    "roznica_systemowa": "W obu systemach wystarczy 1 pełna mania; ICD-11 precyzyjniej opisuje epizod mieszany (objawy manii i depresji naraz ≥ 2 tyg.).",
+    "legenda_s1": {
+      "skroty": {
+        "ChAD I": "choroba afektywna dwubiegunowa typu I"
+      },
+      "pojecia": {
+        "Mania": "patologiczne wzmożenie nastroju i napędu z utratą krytycyzmu.",
+        "Psychoza": "utrata kontaktu z rzeczywistością (urojenia lub omamy)."
+      }
+    },
+    "legenda_s2": {
+      "skroty": {
+        "BPD": "osobowość z pogranicza (borderline)",
+        "MDD": "depresja jednobiegunowa",
+        "ADHD": "zespół nadpobudliwości psychoruchowej z deficytem uwagi"
+      },
+      "pojecia": {
+        "Wielkościowość": "nierealistyczne przekonanie o własnej wyjątkowej mocy, talencie lub misji."
+      }
+    },
+    "legenda_s3": {
+      "skroty": {
+        "SSRI": "selektywne inhibitory wychwytu zwrotnego serotoniny"
+      },
+      "pojecia": {
+        "Switch": "nagłe przejście z depresji w manię/hipomanię po leku.",
+        "Brak wglądu": "brak poczucia choroby i krytycyzmu wobec własnych objawów."
+      }
+    }
+  },
+  {
+    "id": "chad-typ-2",
+    "tytul": "ChAD TYP II",
+    "dzial": "Zaburzenia nastroju",
+    "czas_skrot": "Hipomania ≥ 4 dni + co najmniej 1 epizod depresyjny",
+    "systemy": {
+      "icd11": "6A61",
+      "icd10": "F31.8",
+      "dsm5": "Bipolar II"
+    },
+    "obraz": "Nawracające, często długie epizody depresji przeplatane łagodniejszymi okresami hipomanii. Pacjent w hipomanii ma więcej energii, mniej śpi, jest bardziej rozmowny i produktywny — otoczenie często odbiera to jako „świetny humor”, dlatego rzadko zgłasza się po pomoc w tej fazie.",
+    "objawy_osiowe": [
+      "nawracające epizody depresyjne (często dominują)",
+      "hipomania ≥ 4 dni (wyraźna zmiana dla otoczenia)",
+      "brak pełnej manii i brak psychozy w hipomanii",
+      "często wczesny początek i obciążenie rodzinne"
+    ],
+    "odroznic": [
+      {
+        "jednostka": "ChAD I",
+        "rozne": "wystąpienie choćby jednej pełnej manii lub psychozy zmienia diagnozę na typ I"
+      },
+      {
+        "jednostka": "Cyklotymia",
+        "rozne": "wahania w cyklotymii są łagodniejsze — nie osiągają progu pełnej depresji"
+      },
+      {
+        "jednostka": "BPD",
+        "rozne": "w BPD huśtawka trwa godziny/dni pod wpływem relacji, nie jako osobna faza"
+      },
+      {
+        "jednostka": "MDD",
+        "rozne": "brak nawet krótkich faz hipomanii (warto pytać rodzinę i o reakcję na SSRI)"
+      }
+    ],
+    "organika": "Choroby tarczycy, wahania hormonalne (połóg, perimenopauza), bezdech senny, alkohol, kanabinoidy i duże dawki kofeiny.",
+    "pulapki": [
+      "ChAD II bywa przez lata błędnie leczony jako depresja jednobiegunowa — pacjent rzadko sam nazywa hipomanię problemem.",
+      "Możliwe jest realne współwystępowanie ChAD II oraz BPD — jedno nie wyklucza drugiego."
+    ],
+    "roznica_systemowa": "",
+    "legenda_s1": {
+      "skroty": {
+        "ChAD II": "choroba afektywna dwubiegunowa typu II"
+      },
+      "pojecia": {
+        "Hipomania": "łagodniejsze wzmożenie nastroju i napędu (≥ 4 dni), bez psychozy i hospitalizacji."
+      }
+    },
+    "legenda_s2": {
+      "skroty": {
+        "BPD": "osobowość z pogranicza (borderline)",
+        "MDD": "depresja jednobiegunowa"
+      },
+      "pojecia": {
+        "Cyklotymia": "przewlekłe (≥ 2 lata) wahania między łagodną hipomanią a subdepresją."
+      }
+    },
+    "legenda_s3": {
+      "skroty": {
+        "SSRI": "leki przeciwdepresyjne (inhibitory wychwytu serotoniny)"
+      },
+      "pojecia": {
+        "Perimenopauza": "okres przejściowy przed menopauzą, z dużymi wahaniami hormonów."
+      }
+    }
+  },
+  {
+    "id": "cyklotymia",
+    "tytul": "CYKLOTYMIA",
+    "dzial": "Zaburzenia nastroju",
+    "czas_skrot": "≥ 2 lata (u dorosłych; bez przerw > 2 mies.)",
+    "systemy": {
+      "icd11": "6A62",
+      "icd10": "F34.0",
+      "dsm5": "Cyclothymia"
+    },
+    "obraz": "Przewlekła, wieloletnia niestabilność nastroju: naprzemienne okresy subdepresji (spadek energii, zniechęcenie) i łagodnej hipomanii (ożywienie, więcej planów, mniej snu). Żadna z faz nie jest tak silna jak pełna mania czy ciężka depresja, ale ciągła huśtawka mocno męczy pacjenta i jego relacje.",
+    "objawy_osiowe": [
+      "wieloletnie wahania nastroju (górki i dołki)",
+      "okresy nie spełniają progów pełnego epizodu",
+      "często poczucie „jestem nieprzewidywalny”",
+      "przewlekłe zmęczenie zmiennością"
+    ],
+    "odroznic": [
+      {
+        "jednostka": "ChAD II",
+        "rozne": "w ChAD II występują pełne, głębokie epizody depresji i wyraźna hipomania"
+      },
+      {
+        "jednostka": "Dystymia",
+        "rozne": "w dystymii nastrój jest stale obniżony — brak faz podwyższonego napędu"
+      },
+      {
+        "jednostka": "BPD",
+        "rozne": "w BPD zmiany nastroju zależą od relacji i lęku przed porzuceniem"
+      }
+    ],
+    "organika": "Dysfunkcje tarczycy, przewlekłe zaburzenia snu, używanie alkoholu, marihuany lub stymulantów (często jako „samoleczenie” dołków).",
+    "pulapki": [
+      "Bywa brana za „trudny charakter” albo „artystyczną naturę”, co opóźnia pomoc na wiele lat.",
+      "U części pacjentów z czasem przechodzi w pełne ChAD I lub ChAD II — warto obserwować przebieg."
+    ],
+    "roznica_systemowa": "",
+    "legenda_s1": {
+      "skroty": {},
+      "pojecia": {
+        "Subdepresja": "łagodne obniżenie nastroju i napędu poniżej progu pełnego epizodu depresyjnego.",
+        "Hipomania": "łagodniejsze pobudzenie nastroju i energii bez psychozy."
+      }
+    },
+    "legenda_s2": {
+      "skroty": {
+        "ChAD II": "choroba afektywna dwubiegunowa typu II",
+        "BPD": "osobowość z pogranicza (borderline)"
+      },
+      "pojecia": {
+        "Dystymia": "przewlekły (≥ 2 lata) obniżony nastrój bez faz wzmożonego napędu."
+      }
+    },
+    "legenda_s3": {
+      "skroty": {
+        "ChAD I/II": "choroba afektywna dwubiegunowa typu I lub II"
+      },
+      "pojecia": {
+        "Samoleczenie": "sięganie po używki w celu chwilowego stłumienia lub podbicia nastroju."
+      }
+    }
+  },
+  {
+    "id": "gad-lek-uogolniony",
+    "tytul": "GAD (LĘK UOGÓLNIONY)",
+    "dzial": "Zaburzenia lękowe",
+    "czas_skrot": "≥ kilka miesięcy (większość dni)",
+    "systemy": {
+      "icd11": "6B00",
+      "icd10": "F41.1",
+      "dsm5": "GAD (300.02)"
+    },
+    "obraz": "Uporczywe, trudne do zatrzymania zamartwianie się wieloma codziennymi sprawami naraz (zdrowie, praca, bliscy, pieniądze). Pacjent ma stałe poczucie, że „zaraz stanie się coś złego”, żyje w przewlekłym napięciu mięśniowym, źle sypia i szybko się męczy.",
+    "objawy_osiowe": [
+      "nadmierne zamartwianie się bez jednej przyczyny",
+      "niepokój i napięcie mięśniowe",
+      "drażliwość i trudności z koncentracją",
+      "zaburzenia snu i przewlekłe zmęczenie"
+    ],
+    "odroznic": [
+      {
+        "jednostka": "OCD",
+        "rozne": "w OCD są natrętne obsesje i rytuały (kompulsje), nie tylko zwykłe zmartwienia"
+      },
+      {
+        "jednostka": "MDD",
+        "rozne": "dominuje anhedonia i poczucie bezsensu; w GAD lęk i napięcie przyszłościowe"
+      },
+      {
+        "jednostka": "Zab. paniczne",
+        "rozne": "nagłe, gwałtowne ataki paniki ze szczytem w minuty, zamiast stałego tła lękowego"
+      }
+    ],
+    "organika": "Nadczynność tarczycy, kofeina i napoje energetyczne, odstawienie alkoholu/BZD, arytmie, astma, hipoglikemia, leki pobudzające.",
+    "pulapki": [
+      "Pacjenci z GAD często trafiają najpierw do lekarzy somatycznych z powodu bólów głowy, kołatania serca i problemów żołądkowych.",
+      "Często współwystępuje z depresją — samo leczenie lęku bez oceny nastroju nie wystarczy."
+    ],
+    "roznica_systemowa": "DSM-5 wymaga sztywno ≥ 6 miesięcy; ICD-11 opisuje bardziej elastycznie „kilka miesięcy”.",
+    "legenda_s1": {
+      "skroty": {
+        "GAD": "Generalized Anxiety Disorder (zespół lęku uogólnionego)"
+      },
+      "pojecia": {
+        "Zamartwianie się": "natrętny, powtarzający się ciąg myśli katastroficznych o przyszłości."
+      }
+    },
+    "legenda_s2": {
+      "skroty": {
+        "OCD": "zaburzenie obsesyjno-kompulsyjne",
+        "MDD": "epizod depresyjny"
+      },
+      "pojecia": {
+        "Anhedonia": "utrata zdolności odczuwania przyjemności."
+      }
+    },
+    "legenda_s3": {
+      "skroty": {
+        "BZD": "benzodiazepiny (leki uspokajające o potencjale uzależniającym)"
+      },
+      "pojecia": {
+        "Hipoglikemia": "gwałtowny spadek poziomu cukru we krwi imitujący lęk."
+      }
+    }
+  },
+  {
+    "id": "zaburzenie-paniczne",
+    "tytul": "ZABURZENIE PANICZNE",
+    "dzial": "Zaburzenia lękowe",
+    "czas_skrot": "Nawracające napady paniki (szczyt w kilka min)",
+    "systemy": {
+      "icd11": "6B01",
+      "icd10": "F41.0",
+      "dsm5": "Panic (300.01)"
+    },
+    "obraz": "Nagłe, niespodziewane ataki obezwładniającego lęku z silnymi objawami z ciała: kołatanie serca, duszność, zawroty głowy, drżenie, poczucie „zaraz umrę” albo „zwariuję”. Pomiędzy napadami pacjent żyje w ciągłym lęku przed kolejnym atakiem i zaczyna unikać miejsc, z których trudno uciec.",
+    "objawy_osiowe": [
+      "nagły napad lęku (szczyt w kilka–kilkanaście min)",
+      "silne objawy somatyczne (serce, oddech, zawroty)",
+      "lęk przed śmiercią lub utratą kontroli",
+      "lęk oczekiwania przed kolejnym napadem"
+    ],
+    "odroznic": [
+      {
+        "jednostka": "GAD",
+        "rozne": "w GAD lęk jest przewlekłym tłem bez nagłych szczytów paniki"
+      },
+      {
+        "jednostka": "Agorafobia",
+        "rozne": "dotyczy lęku i unikania określonych miejsc/sytuacji (często współwystępuje)"
+      },
+      {
+        "jednostka": "PTSD",
+        "rozne": "napady lęku są wyzwalane wyłącznie przypomnieniem konkretnej traumy"
+      }
+    ],
+    "organika": "Zawał serca, arytmie, nadczynność tarczycy, zatorowość płucna, astma, hipoglikemia, guz chromochłonny, kofeina i stymulanty.",
+    "pulapki": [
+      "Pierwszy napad paniki u dorosłego zawsze wymaga podstawowego wykluczenia przyczyn kardiologicznych i tarczycowych.",
+      "Doraźne BZD dają szybką ulgę, ale utrwalają lęk i szybko uzależniają."
+    ],
+    "roznica_systemowa": "",
+    "legenda_s1": {
+      "skroty": {},
+      "pojecia": {
+        "Lęk oczekiwania": "stały niepokój między napadami, że atak znów się powtórzy."
+      }
+    },
+    "legenda_s2": {
+      "skroty": {
+        "GAD": "zespół lęku uogólnionego",
+        "PTSD": "zespół stresu pourazowego"
+      },
+      "pojecia": {
+        "Agorafobia": "lęk przed miejscami, z których trudno uciec lub uzyskać pomoc."
+      }
+    },
+    "legenda_s3": {
+      "skroty": {
+        "BZD": "benzodiazepiny"
+      },
+      "pojecia": {
+        "Guz chromochłonny": "rzadki guz nadnerczy wyrzucający adrenalinę (imituje napady paniki)."
+      }
+    }
+  },
+  {
+    "id": "agorafobia",
+    "tytul": "AGORAFOBIA",
+    "dzial": "Zaburzenia lękowe",
+    "czas_skrot": "≥ kilka miesięcy",
+    "systemy": {
+      "icd11": "6B02",
+      "icd10": "F40.0",
+      "dsm5": "Agoraphobia"
+    },
+    "obraz": "Silny lęk i unikanie sytuacji, z których trudno szybko wyjść lub uzyskać pomoc w razie napadu lęku czy złego samopoczucia — np. komunikacja miejska, tłum, kolejki, galerie handlowe, otwarte przestrzenie albo bycie samemu poza domem.",
+    "objawy_osiowe": [
+      "lęk przed konkretnymi miejscami/sytuacjami",
+      "obawa, że „nie ucieknę” albo „nikt nie pomoże”",
+      "unikanie lub znoszenie wyłącznie z osobą zaufaną",
+      "wyraźne ograniczenie życia codziennego"
+    ],
+    "odroznic": [
+      {
+        "jednostka": "Fobia społeczna",
+        "rozne": "rdzeniem jest lęk przed oceną i ośmieszeniem, a nie brak drogi ucieczki"
+      },
+      {
+        "jednostka": "Zab. paniczne",
+        "rozne": "dotyczy samych napadów paniki; agorafobia może istnieć też bez nich"
+      },
+      {
+        "jednostka": "Fobia specyficzna",
+        "rozne": "dotyczy jednego konkretnego bodźca (np. samolotu), a nie wielu sytuacji"
+      }
+    ],
+    "organika": "Choroby błędnika (zawroty głowy), hipotonia ortostatyczna, arytmie, problemy z równowagą — mogą wzmacniać realny lęk przed wyjściem.",
+    "pulapki": [
+      "Pacjent często funkcjonuje pozornie dobrze, bo organizuje życie „wokół unikania” (praca zdalna, zakupy z partnerem) — trzeba pytać, z czego zrezygnował."
+    ],
+    "roznica_systemowa": "W ICD-11 (jak w DSM-5) agorafobia jest osobną diagnozą niezależną od zaburzenia panicznego.",
+    "legenda_s1": {
+      "skroty": {},
+      "pojecia": {
+        "Unikanie": "celowe omijanie sytuacji lękowych, które krótkotrwale daje ulgę, ale podtrzymuje zaburzenie."
+      }
+    },
+    "legenda_s2": {
+      "skroty": {},
+      "pojecia": {
+        "Fobia społeczna": "silny lęk przed negatywną oceną, zawstydzeniem lub ośmieszeniem."
+      }
+    },
+    "legenda_s3": {
+      "skroty": {},
+      "pojecia": {
+        "Hipotonia ortostatyczna": "spadek ciśnienia przy wstawaniu powodujący zawroty głowy i omdlenia."
+      }
+    }
+  },
+  {
+    "id": "fobia-spoleczna",
+    "tytul": "FOBIA SPOŁECZNA (SAD)",
+    "dzial": "Zaburzenia lękowe",
+    "czas_skrot": "≥ kilka miesięcy",
+    "systemy": {
+      "icd11": "6B04",
+      "icd10": "F40.1",
+      "dsm5": "SAD (300.23)"
+    },
+    "obraz": "Silny, nawracający lęk w sytuacjach, gdzie pacjent może być obserwowany lub oceniany (wystąpienia, rozmowa, jedzenie przy innych). Pacjent boi się, że się zbłaźni, zaczerwieni, zadrży mu głos albo wypadnie „głupio” — i dlatego unika spotkań lub znosi je w ogromnym napięciu.",
+    "objawy_osiowe": [
+      "lęk przed oceną i zawstydzeniem",
+      "objawy z ciała (rumieniec, drżenie, potliwość)",
+      "silne unikanie sytuacji społecznych",
+      "zachowania zabezpieczające (np. patrzenie w telefon)"
+    ],
+    "odroznic": [
+      {
+        "jednostka": "AvPD",
+        "rozne": "w AvPD poczucie własnej niższości i unikanie bliskości są głębsze i obejmują całe życie"
+      },
+      {
+        "jednostka": "Agorafobia",
+        "rozne": "lęk dotyczy braku ucieczki/pomocy, nie oceny ze strony ludzi"
+      },
+      {
+        "jednostka": "MDD",
+        "rozne": "wycofanie wynika z braku energii i anhedonii, a nie z lęku przed kompromitacją"
+      }
+    ],
+    "organika": "Nadczynność tarczycy, drżenie samoistne, kofeina i substancje pobudzające — mogą nasilać widoczne objawy z ciała (np. drżenie rąk).",
+    "pulapki": [
+      "Wysokie ryzyko współwystępującego picia alkoholu „na odwagę” przed spotkaniami.",
+      "Pacjent często umie się dobrze prezentować, ale płaci za to godzinami analizowania „co powiedziałem źle” po fakcie."
+    ],
+    "roznica_systemowa": "",
+    "legenda_s1": {
+      "skroty": {
+        "SAD": "Social Anxiety Disorder (fobia społeczna)"
+      },
+      "pojecia": {
+        "Zachowania zabezpieczające": "drobne triki (np. unikanie wzroku), które mają ukryć lęk, ale go podtrzymują."
+      }
+    },
+    "legenda_s2": {
+      "skroty": {
+        "AvPD": "osobowość unikająca",
+        "MDD": "epizod depresyjny"
+      },
+      "pojecia": {
+        "Anhedonia": "utrata zdolności odczuwania przyjemności."
+      }
+    },
+    "legenda_s3": {
+      "skroty": {},
+      "pojecia": {
+        "Drżenie samoistne": "łagodna, często rodzinna choroba neurologiczna dająca drżenie rąk."
+      }
+    }
+  },
+  {
+    "id": "ocd",
+    "tytul": "OCD (NATRĘCTWA)",
+    "dzial": "Obsesje i pokrewne",
+    "czas_skrot": "> 1 h dziennie lub wyraźne cierpienie/upośledzenie",
+    "systemy": {
+      "icd11": "6B20",
+      "icd10": "F42",
+      "dsm5": "OCD (300.3)"
+    },
+    "obraz": "Błędne koło między obsesjami (natrętnymi, niechcianymi myślami lub obrazami, np. o zakażeniu, skrzywdzeniu bliskiego) a kompulsjami (powtarzalnymi rytuałami mycia, sprawdzania, liczenia, które mają na chwilę rozładować lęk). Pacjent zwykle czuje, że te myśli są obce i przesadne (egodystoniczne).",
+    "objawy_osiowe": [
+      "obsesje (natrętne, niechciane myśli/obrazy)",
+      "kompulsje (rytuały redukujące lęk)",
+      "myśli przeżywane jako własne, ale obce (egodystoniczne)",
+      "znaczna strata czasu (> 1 h/dzień)"
+    ],
+    "odroznic": [
+      {
+        "jednostka": "OCPD",
+        "rozne": "w OCPD sztywność i perfekcjonizm są egosyntoniczne („tak trzeba”); brak rytuałów od lęku"
+      },
+      {
+        "jednostka": "Schizofrenia",
+        "rozne": "urojenia są przyjmowane bezkrytycznie jako prawda; w OCD zwykle jest wgląd"
+      },
+      {
+        "jednostka": "GAD",
+        "rozne": "zmartwienia w GAD dotyczą realnych spraw życia, bez kompulsywnych rytuałów"
+      }
+    ],
+    "organika": "Zespoły po infekcji paciorkowcowej u dzieci (PANDAS/PANS), uszkodzenia jąder podstawy, urazy głowy, działania niepożądane niektórych leków przeciwpsychotycznych.",
+    "pulapki": [
+      "Natrętne myśli agresywne lub seksualne (np. „a jak zrobię krzywdę dziecku?”) to NIE są zamiary — to częsty, przerażający pacjenta objaw OCD.",
+      "Rytuały bywają wyłącznie umysłowe (liczenie, modlitwa, ciągłe upewnianie się), więc łatwo je przeoczyć w wywiadzie."
+    ],
+    "roznica_systemowa": "",
+    "legenda_s1": {
+      "skroty": {
+        "OCD": "zaburzenie obsesyjno-kompulsyjne"
+      },
+      "pojecia": {
+        "Obsesje": "natrętne, niechciane myśli/impulsy.",
+        "Kompulsje": "powtarzalne czynności/rytuały redukujące lęk.",
+        "Egodystoniczny": "przeżywany jako obcy, niechciany, niezgodny z własnym „ja”."
+      }
+    },
+    "legenda_s2": {
+      "skroty": {
+        "OCPD": "osobowość obsesyjno-kompulsyjna",
+        "GAD": "zespół lęku uogólnionego"
+      },
+      "pojecia": {
+        "Egosyntoniczny": "zgodny z własnym obrazem siebie (pacjent nie widzi w nim problemu).",
+        "Urojenia": "fałszywe przekonania oporne na logiczne argumenty."
+      }
+    },
+    "legenda_s3": {
+      "skroty": {
+        "PANDAS/PANS": "zespoły nagłych objawów OCD u dzieci po infekcji"
+      },
+      "pojecia": {
+        "Jądra podstawy": "głębokie struktury mózgu odpowiadające m.in. za nawyki i kontrolę impulsów."
+      }
+    }
+  },
+  {
+    "id": "bdd",
+    "tytul": "BDD (DYSMORFOBIA)",
+    "dzial": "Obsesje i pokrewne",
+    "czas_skrot": "Uporczywe zaabsorbowanie wyglądem (godziny dziennie)",
+    "systemy": {
+      "icd11": "6B21",
+      "icd10": "F45.2",
+      "dsm5": "BDD (300.7)"
+    },
+    "obraz": "Nadmierne, bolesne skupienie na rzekomym lub minimalnym defekcie własnego wyglądu (np. nos, skóra, symetria twarzy), którego inni w ogóle nie zauważają. Pacjent spędza godziny na sprawdzaniu w lustrze, maskowaniu lub porównywaniu się z innymi i unika zdjęć czy spotkań.",
+    "objawy_osiowe": [
+      "obsesyjne skupienie na wyimaginowanym defekcie",
+      "rytuały sprawdzania lub unikania luster",
+      "porównywanie się z innymi i maskowanie",
+      "silne cierpienie lub wycofanie społeczne"
+    ],
+    "odroznic": [
+      {
+        "jednostka": "AN",
+        "rozne": "w anoreksji lęk dotyczy głównie masy ciała, jedzenia i figury (chudnięcia)"
+      },
+      {
+        "jednostka": "OCD",
+        "rozne": "w OCD treść obsesji jest różnorodna, nie ogranicza się wyłącznie do wyglądu"
+      },
+      {
+        "jednostka": "Zab. urojeniowe",
+        "rozne": "w BDD bywa słaby wgląd, ale rdzeniem jest wygląd (nie złożone urojenia prześladowcze)"
+      }
+    ],
+    "organika": "Realne choroby dermatologiczne, hormonalne lub powikłania po zabiegach — warto oddzielić fakt medyczny od nadmiernego zaabsorbowania.",
+    "pulapki": [
+      "Zabiegi medycyny estetycznej i operacje plastyczne niemal nigdy nie leczą BDD — lęk zwykle przenosi się na kolejną część ciała.",
+      "Wysokie ryzyko myśli i prób samobójczych."
+    ],
+    "roznica_systemowa": "",
+    "legenda_s1": {
+      "skroty": {
+        "BDD": "Body Dysmorphic Disorder (dysmorfofobia)"
+      },
+      "pojecia": {
+        "Dysmorfia": "zniekształcony obraz własnego ciała lub jego konkretnej części."
+      }
+    },
+    "legenda_s2": {
+      "skroty": {
+        "AN": "anoreksja (jadłowstręt psychiczny)",
+        "OCD": "zaburzenie obsesyjno-kompulsyjne"
+      },
+      "pojecia": {
+        "Brak wglądu": "brak krytycyzmu wobec nierealistyczności własnych przekonań."
+      }
+    },
+    "legenda_s3": {
+      "skroty": {},
+      "pojecia": {
+        "Pętla zabiegów": "cykliczne poprawki estetyczne, które zamiast ulgi podtrzymują zaabsorbowanie wyglądem."
+      }
+    }
+  },
+  {
+    "id": "hipochondria-lek-o-zdrowie",
+    "tytul": "HIPOCHONDRIA (6B23)",
+    "dzial": "Obsesje i pokrewne",
+    "czas_skrot": "≥ kilka miesięcy",
+    "systemy": {
+      "icd11": "6B23",
+      "icd10": "F45.2",
+      "dsm5": "IAD (300.7)"
+    },
+    "obraz": "Uporczywy lęk przed poważną, postępującą chorobą (np. nowotwór, SM), który utrzymuje się mimo prawidłowych wyników badań i uspokajania przez lekarzy. Pacjent ciągle sprawdza swoje ciało, czyta o objawach w internecie (cyberchondria) albo przeciwnie — panicznie unika lekarzy.",
+    "objawy_osiowe": [
+      "silny lęk przed konkretną ciężką chorobą",
+      "nadmierne sprawdzanie ciała i badań (lub unikanie)",
+      "krótkotrwała ulga po zapewnieniu lekarza",
+      "stałe napięcie i pogorszenie jakości życia"
+    ],
+    "odroznic": [
+      {
+        "jednostka": "Zab. paniczne",
+        "rozne": "lęk dotyczy natychmiastowej śmierci podczas napadu (minuty), nie przewlekłej diagnozy"
+      },
+      {
+        "jednostka": "GAD",
+        "rozne": "w GAD lęk rozlewa się na wiele tematów (praca, rodzina, finanse), nie tylko zdrowie"
+      },
+      {
+        "jednostka": "Zab. urojeniowe",
+        "rozne": "w urojeniach somatycznych pacjent ma pewność, bez cienia wątpliwości"
+      }
+    ],
+    "organika": "Zawsze rzetelnie wyklucz realną chorobę somatyczną, zwłaszcza gdy zmienia się charakter dolegliwości (nie etykietuj pacjenta pochopnie!).",
+    "pulapki": [
+      "Wielokrotne, zbędne badania wzmacniają cykl lęku — zamiast uspokoić, na dłuższą metę uczą mózg, że „trzeba sprawdzać dalej”."
+    ],
+    "roznica_systemowa": "ICD-11 przeniosło hipochondrię do grupy zaburzeń obsesyjno-kompulsyjnych i pokrewnych (blisko OCD).",
+    "legenda_s1": {
+      "skroty": {
+        "6B23": "kod ICD-11 dla hipochondrii (zaburzenie lęku o zdrowie)",
+        "IAD": "Illness Anxiety Disorder (nazwa DSM-5)"
+      },
+      "pojecia": {
+        "Cyberchondria": "kompulsywne wyszukiwanie objawów w sieci, które nasila lęk."
+      }
+    },
+    "legenda_s2": {
+      "skroty": {
+        "GAD": "zespół lęku uogólnionego"
+      },
+      "pojecia": {
+        "Urojenia somatyczne": "fałszywe, niepodważalne przekonanie o ciężkiej chorobie lub zmianie w ciele."
+      }
+    },
+    "legenda_s3": {
+      "skroty": {
+        "OCD": "zaburzenie obsesyjno-kompulsyjne"
+      },
+      "pojecia": {
+        "Poszukiwanie zapewnień": "ciągłe dopytywanie lekarzy i bliskich, które chwilowo obniża lęk, ale go utrwala."
+      }
+    }
+  },
+  {
+    "id": "asd-ostra-reakcja-na-stres",
+    "tytul": "ASD (OSTRY STRES)",
+    "dzial": "Stres i trauma",
+    "czas_skrot": "3 dni – 1 miesiąc od zdarzenia traumatycznego",
+    "systemy": {
+      "icd11": "QE84",
+      "icd10": "F43.0",
+      "dsm5": "ASD (308.3)"
+    },
+    "obraz": "Silna, świeża reakcja po ekstremalnym zdarzeniu zagrażającym życiu lub zdrowiu (wypadek, napaść, katastrofa). Pojawia się oszołomienie, natrętne obrazy (flashbacki), odrealnienie, bezsenność i stałe pobudzenie w pierwszych tygodniach po traumie.",
+    "objawy_osiowe": [
+      "świeży uraz (do 1 mies. temu)",
+      "wtargnięcia (flashbacki, koszmary)",
+      "odrealnienie, otępienie lub amnezja fragmentu",
+      "nadmierna czujność i bezsenność"
+    ],
+    "odroznic": [
+      {
+        "jednostka": "PTSD",
+        "rozne": "w PTSD objawy utrzymują się dłużej niż 1 miesiąc po zdarzeniu"
+      },
+      {
+        "jednostka": "Zab. adaptacyjne",
+        "rozne": "reakcja na codzienny stresor (np. rozwód), bez zagrożenia życia i bez flashbacków"
+      },
+      {
+        "jednostka": "Delirium",
+        "rozne": "zaburzenie świadomości i uwagi o tle somatycznym/organicznym"
+      }
+    ],
+    "organika": "Uraz głowy (wstrząśnienie mózgu), ból ostry, utrata krwi, leki przeciwbólowe/sedujące, alkohol.",
+    "pulapki": [
+      "W pierwszych dniach nie wymuszaj szczegółowego opowiadania traumy („debriefingu”) — priorytetem jest bezpieczeństwo, sen i wsparcie społeczne."
+    ],
+    "roznica_systemowa": "W ICD-11 ostra reakcja na stres (QE84) nie jest chorobą psychiczną, lecz przejściowym czynnikiem wpływającym na zdrowie; w DSM-5 jest osobnym zaburzeniem (ASD).",
+    "legenda_s1": {
+      "skroty": {
+        "ASD": "Acute Stress Disorder (ostre zaburzenie stresowe)"
+      },
+      "pojecia": {
+        "Flashback": "nagłe, żywe przeżywanie traumy tak, jakby działa się właśnie teraz."
+      }
+    },
+    "legenda_s2": {
+      "skroty": {
+        "PTSD": "zespół stresu pourazowego"
+      },
+      "pojecia": {
+        "Delirium": "ostre, zmienne zaburzenie świadomości i uwagi o podłożu somatycznym."
+      }
+    },
+    "legenda_s3": {
+      "skroty": {},
+      "pojecia": {
+        "Debriefing": "przymusowe, jednorazowe omawianie szczegółów traumy zaraz po zdarzeniu (niezalecane)."
+      }
+    }
+  },
+  {
+    "id": "ptsd",
+    "tytul": "PTSD",
+    "dzial": "Stres i trauma",
+    "czas_skrot": "> 1 miesiąc od zdarzenia traumatycznego",
+    "systemy": {
+      "icd11": "6B40",
+      "icd10": "F43.1",
+      "dsm5": "PTSD (309.81)"
+    },
+    "obraz": "Po ciężkiej traumie mózg nie potrafi „zarchiwizować” zdarzenia jako przeszłości. Pacjent przeżywa je wciąż na nowo (flashbacki, koszmary), usilnie unika przypomnień i pozostaje w stanie stałego alarmu — jakby zagrożenie nadal trwało.",
+    "objawy_osiowe": [
+      "ponowne przeżywanie (flashbacki, koszmary)",
+      "unikanie miejsc, ludzi i myśli o traumie",
+      "poczucie ciągłego zagrożenia i czujności",
+      "trwałe pogorszenie funkcjonowania (> 1 mies.)"
+    ],
+    "odroznic": [
+      {
+        "jednostka": "cPTSD",
+        "rozne": "w cPTSD dochodzą głębokie, trwałe zmiany w emocjach, obrazie siebie i relacjach (DSO)"
+      },
+      {
+        "jednostka": "ASD",
+        "rozne": "objawy trwają krócej niż 1 miesiąc od zdarzenia"
+      },
+      {
+        "jednostka": "MDD",
+        "rozne": "w depresji brak specyficznych flashbacków i unikania bodźców urazowych"
+      }
+    ],
+    "organika": "Urazy czaszkowo-mózgowe (TBI), przewlekłe zaburzenia snu, ból, używanie alkoholu i BZD (które często maskują i utrwalają objawy).",
+    "pulapki": [
+      "W wywiadzie nie naciskaj na szczegóły traumy przy pierwszym spotkaniu — najpierw stabilizacja i ocena bezpieczeństwa."
+    ],
+    "roznica_systemowa": "ICD-11 skupia się na 3 wąskich rdzeniach (ponowne przeżywanie, unikanie, poczucie zagrożenia); DSM-5 ma znacznie szerszą listę 20 objawów.",
+    "legenda_s1": {
+      "skroty": {
+        "PTSD": "zespół stresu pourazowego"
+      },
+      "pojecia": {
+        "Flashback": "mimowolne przeżywanie traumy w teraźniejszości."
+      }
+    },
+    "legenda_s2": {
+      "skroty": {
+        "cPTSD": "złożony zespół stresu pourazowego",
+        "ASD": "ostra reakcja na stres",
+        "MDD": "epizod depresyjny",
+        "DSO": "zaburzenia samoorganizacji"
+      },
+      "pojecia": {
+        "DSO": "trwałe trudności w regulacji emocji, negatywny obraz siebie i dystans w relacjach."
+      }
+    },
+    "legenda_s3": {
+      "skroty": {
+        "TBI": "uraz czaszkowo-mózgowy",
+        "BZD": "benzodiazepiny"
+      },
+      "pojecia": {
+        "Hipersenzacja": "nadmierna reakcja lękowa na drobne bodźce (np. hałas, dotyk)."
+      }
+    }
+  },
+  {
+    "id": "cptsd",
+    "tytul": "cPTSD (ZŁOŻONE PTSD)",
+    "dzial": "Stres i trauma",
+    "czas_skrot": "Kryteria PTSD + przewlekłe DSO (po długiej traumie)",
+    "systemy": {
+      "icd11": "6B41",
+      "icd10": "F62.0 (zbliżone)",
+      "dsm5": "brak osobnej kat."
+    },
+    "obraz": "Następstwo przedłużającej się, powtarzanej traumy bez możliwości ucieczki (np. przemoc w dzieciństwie, niewola, wieloletnia przemoc domowa). Oprócz klasycznych objawów PTSD pacjent ma głęboko naruszoną regulację emocji, poczucie bycia „zepsutym/pokonanym” i trudność w budowaniu bezpiecznej bliskości.",
+    "objawy_osiowe": [
+      "wszystkie 3 rdzenie klasycznego PTSD",
+      "silne trudności z regulacją emocji",
+      "głęboki wstyd i negatywny obraz siebie",
+      "trwały dystans i trudność w relacjach"
+    ],
+    "odroznic": [
+      {
+        "jednostka": "PTSD",
+        "rozne": "w klasycznym PTSD nie ma głębokich, trwałych zmian samoorganizacji (DSO)"
+      },
+      {
+        "jednostka": "BPD",
+        "rozne": "w BPD rdzeniem jest lęk przed porzuceniem i huśtawka idealizacja–dewaluacja; w cPTSD unikanie bliskości"
+      },
+      {
+        "jednostka": "DID",
+        "rozne": "w DID pojawiają się odrębne stany tożsamości i luki pamięciowe (amnezja)"
+      }
+    ],
+    "organika": "Skutki przewlekłego stresu (oś HPA), bezsenność, urazy głowy, substancje psychoaktywne.",
+    "pulapki": [
+      "Bardzo łatwo błędnie rozpoznać samo BPD bez zadania pytania o wieloletnią traumę rozwojową.",
+      "Wysokie ryzyko dysocjacji, samookaleczeń i myśli samobójczych."
+    ],
+    "roznica_systemowa": "cPTSD to jedna z największych nowości ICD-11 — w DSM-5 nie istnieje jako osobna jednostka diagnostyczna.",
+    "legenda_s1": {
+      "skroty": {
+        "cPTSD": "Complex PTSD (złożony zespół stresu pourazowego)",
+        "DSO": "zaburzenia samoorganizacji"
+      },
+      "pojecia": {
+        "Trauma rozwojowa": "powtarzana krzywda lub zaniedbanie w dzieciństwie, gdy nie ma możliwości ucieczki."
+      }
+    },
+    "legenda_s2": {
+      "skroty": {
+        "BPD": "osobowość z pogranicza (borderline)",
+        "DID": "dysocjacyjne zaburzenie tożsamości"
+      },
+      "pojecia": {
+        "Idealizacja–dewaluacja": "gwałtowne przechodzenie od zachwytu nad drugą osobą do pełnego odrzucenia."
+      }
+    },
+    "legenda_s3": {
+      "skroty": {
+        "HPA": "oś podwzgórze–przysadka–nadnercza (układ stresu)"
+      },
+      "pojecia": {
+        "Dysocjacja": "mimowolne „odcięcie” od ciała, emocji lub otoczenia w reakcji na przeciążenie."
+      }
+    }
+  },
+  {
+    "id": "pgd-przedluzona-zaloba",
+    "tytul": "PGD (ŻAŁOBA)",
+    "dzial": "Stres i trauma",
+    "czas_skrot": "> 6 mies. od śmierci bliskiej osoby (ICD-11)",
+    "systemy": {
+      "icd11": "6B42",
+      "icd10": "brak osobnej kat.",
+      "dsm5": "PGD (≥ 12 mies.)"
+    },
+    "obraz": "Po śmierci bliskiej osoby ból, tęsknota i zaabsorbowanie zmarłym nie słabną z czasem, lecz trwają z pierwotną siłą ponad pół roku i wykraczają poza normy kulturowe. Pacjent ma poczucie, że „część jego samego umarła” i nie potrafi wrócić do życia.",
+    "objawy_osiowe": [
+      "silna tęsknota lub zaabsorbowanie zmarłym",
+      "głęboki ból emocjonalny i niedowierzanie",
+      "poczucie utraty sensu / części siebie",
+      "wyraźne upośledzenie życia (> 6 mies.)"
+    ],
+    "odroznic": [
+      {
+        "jednostka": "MDD",
+        "rozne": "w depresji dominuje ogólna anhedonia i niska samoocena; w PGD ból dotyczy straty"
+      },
+      {
+        "jednostka": "PTSD",
+        "rozne": "w PTSD dominuje lęk przed zagrożeniem i flashbacki; w PGD tęsknota za zmarłym"
+      },
+      {
+        "jednostka": "Norma",
+        "rozne": "zwykła żałoba faluje i stopniowo pozwala wracać do aktywności"
+      }
+    ],
+    "organika": "Zaniedbanie snu, odżywiania i leków po stracie bliskiej osoby, nadużywanie alkoholu lub leków nasennych.",
+    "pulapki": [
+      "Nie patologizuj intensywnego smutku w pierwszych miesiącach po śmierci bliskiej osoby — PGD dotyczy utrwalonego zablokowania."
+    ],
+    "roznica_systemowa": "ICD-11 pozwala rozpoznać PGD już po > 6 miesiącach; DSM-5-TR wymaga ≥ 12 miesięcy u dorosłych.",
+    "legenda_s1": {
+      "skroty": {
+        "PGD": "Prolonged Grief Disorder (przedłużająca się żałoba)"
+      },
+      "pojecia": {
+        "Zaabsorbowanie": "ciągłe, pochłaniające krążenie myśli wokół utraconej osoby."
+      }
+    },
+    "legenda_s2": {
+      "skroty": {
+        "MDD": "epizod depresyjny",
+        "PTSD": "zespół stresu pourazowego"
+      },
+      "pojecia": {
+        "Anhedonia": "ogólna utrata zdolności odczuwania przyjemności."
+      }
+    },
+    "legenda_s3": {
+      "skroty": {},
+      "pojecia": {
+        "Norma kulturowa": "zwyczajowo przyjęty w danej kulturze czas i sposób przeżywania żałoby."
+      }
+    }
+  },
+  {
+    "id": "did-dysocjacja-tozsamosci",
+    "tytul": "DID (DYSOCJACJA)",
+    "dzial": "Stres i trauma",
+    "czas_skrot": "Nawracające przełączanie stanów + luki pamięci",
+    "systemy": {
+      "icd11": "6B64",
+      "icd10": "F44.81",
+      "dsm5": "DID (300.14)"
+    },
+    "obraz": "Rzadkie, ciężkie zaburzenie po wczesnej, skrajnej traumie. U pacjenta współistnieją co najmniej dwa odrębne stany tożsamości (różne zachowanie, głos, pamięć), które na przemian przejmują kontrolę, a między nimi pojawiają się luki pamięciowe (amnezja dysocjacyjna).",
+    "objawy_osiowe": [
+      "≥ 2 odrębne stany tożsamości",
+      "amnezja dysocjacyjna (luki w pamięci dnia)",
+      "poczucie obserwowania siebie „z zewnątrz”",
+      "wyraźne cierpienie i trudność w życiu"
+    ],
+    "odroznic": [
+      {
+        "jednostka": "Schizofrenia",
+        "rozne": "w schizofrenii „głosy” są zwykle zewnętrzne; w DID to wewnętrzne stany + amnezja"
+      },
+      {
+        "jednostka": "BPD",
+        "rozne": "w BPD zmienia się nastrój i obraz siebie, ale nie ma osobnych tożsamości z lukami pamięci"
+      },
+      {
+        "jednostka": "DPDR",
+        "rozne": "w DPDR jest odrealnienie, ale tożsamość i pamięć pozostają w pełni ciągłe"
+      }
+    ],
+    "organika": "Padaczka skroniowa, urazy głowy, stany po zatruciu substancjami, zaburzenia snu (np. somnambulizm).",
+    "pulapki": [
+      "Nie sugeruj pacjentowi hipnozą ani pytaniami naprowadzającymi „ukrytych osobowości” — grozi to wytworzeniem fałszywych objawów."
+    ],
+    "roznica_systemowa": "ICD-11 wprowadza dodatkowo kategorię częściowego dysocjacyjnego zaburzenia tożsamości (6B65).",
+    "legenda_s1": {
+      "skroty": {
+        "DID": "Dissociative Identity Disorder (dysocjacyjne zaburzenie tożsamości)"
+      },
+      "pojecia": {
+        "Amnezja dysocjacyjna": "niewytłumaczalne biologicznie luki w pamięci codziennych zdarzeń."
+      }
+    },
+    "legenda_s2": {
+      "skroty": {
+        "BPD": "osobowość z pogranicza (borderline)",
+        "DPDR": "zespół depersonalizacji–derealizacji"
+      },
+      "pojecia": {
+        "Ciągłość tożsamości": "stałe poczucie bycia tą samą osobą w różnych sytuacjach."
+      }
+    },
+    "legenda_s3": {
+      "skroty": {},
+      "pojecia": {
+        "Padaczka skroniowa": "postać padaczki mogąca dawać nagłe zmiany świadomości i stany „nieobecności”."
+      }
+    }
+  },
+  {
+    "id": "dpdr-depersonalizacja",
+    "tytul": "DPDR (ODREALNIENIE)",
+    "dzial": "Stres i trauma",
+    "czas_skrot": "Epizodycznie lub ciągle",
+    "systemy": {
+      "icd11": "6B66",
+      "icd10": "F48.1",
+      "dsm5": "DPDR (300.6)"
+    },
+    "obraz": "Poczucie bycia „za szybą”, jak we śnie lub w filmie: własne ciało i emocje wydają się obce lub nierealne (depersonalizacja), albo otoczenie wygląda sztucznie i płasko (derealizacja). Kluczowe: pacjent doskonale wie, że to tylko dziwne odczucie — nie traci kontaktu z rzeczywistością.",
+    "objawy_osiowe": [
+      "depersonalizacja (odcięcie od siebie/ciała)",
+      "derealizacja (świat jak „za szybą”)",
+      "zachowany pełny wgląd w rzeczywistość",
+      "silny niepokój z powodu tych wrażeń"
+    ],
+    "odroznic": [
+      {
+        "jednostka": "Psychoza",
+        "rozne": "w psychozie pacjent traci krytycyzm (urojenia); w DPDR mówi „czuję, jakby...”"
+      },
+      {
+        "jednostka": "Zab. paniczne",
+        "rozne": "krótkie odrealnienie tylko w szczycie napadu paniki nie jest osobnym DPDR"
+      },
+      {
+        "jednostka": "PTSD",
+        "rozne": "odrealnienie jest jednym z objawów po konkretnym urazie, obok flashbacków"
+      }
+    ],
+    "organika": "Bardzo często wywołane przez marihuanę (THC), halucynogeny, skrajny brak snu, migrenę lub padaczkę skroniową.",
+    "pulapki": [
+      "Pacjent często boi się, że „właśnie wariuje” — samo spokojne wyjaśnienie, że to nie psychoza, daje ogromną ulgę."
+    ],
+    "roznica_systemowa": "",
+    "legenda_s1": {
+      "skroty": {
+        "DPDR": "zespół depersonalizacji–derealizacji"
+      },
+      "pojecia": {
+        "Depersonalizacja": "poczucie obcości wobec własnego ciała, myśli lub emocji.",
+        "Derealizacja": "poczucie, że otoczenie jest nierealne, sztuczne, „jak za szybą”."
+      }
+    },
+    "legenda_s2": {
+      "skroty": {
+        "PTSD": "zespół stresu pourazowego"
+      },
+      "pojecia": {
+        "Wgląd": "zachowana świadomość, że objaw jest tylko odczuciem, a nie faktem."
+      }
+    },
+    "legenda_s3": {
+      "skroty": {
+        "THC": "tetrahydrokannabinol (główny składnik marihuany)"
+      },
+      "pojecia": {
+        "Migrena z aurą": "napad bólu głowy poprzedzony zaburzeniami widzenia lub czucia."
+      }
+    }
+  },
+  {
+    "id": "bpd-borderline",
+    "tytul": "BPD (BORDERLINE)",
+    "dzial": "Zaburzenia osobowości",
+    "czas_skrot": "Trwały wzorzec od adolescencji/wczesnej dorosłości",
+    "systemy": {
+      "icd11": "6D10 (wzorzec BPD)",
+      "icd10": "F60.3",
+      "dsm5": "BPD (301.83)"
+    },
+    "obraz": "Głęboka niestabilność relacji, emocji i obrazu siebie, napędzana silnym lękiem przed porzuceniem. Wahania nastroju bywają gwałtowne (od rozpaczy po wściekłość) i trwają godziny–dni w odpowiedzi na wydarzenia w relacji. Często towarzyszy temu impulsywność i chroniczne poczucie pustki.",
+    "objawy_osiowe": [
+      "silny lęk przed porzuceniem i niestabilne relacje",
+      "huśtawka idealizacja–dewaluacja",
+      "gwałtowne wahania nastroju (godziny–dni)",
+      "impulsywność, samookaleczenia lub pustka"
+    ],
+    "odroznic": [
+      {
+        "jednostka": "ChAD II",
+        "rozne": "w ChAD II zmiany trwają dni–tygodnie jako niezależne fazy nastroju, nie reakcja na relację"
+      },
+      {
+        "jednostka": "cPTSD",
+        "rozne": "w cPTSD dominuje unikanie bliskości i poczucie bycia „pokonanym” po długiej traumie"
+      },
+      {
+        "jednostka": "HPD",
+        "rozne": "w HPD brak głębokiej destrukcyjności, samookaleczeń i rozpadu tożsamości"
+      }
+    ],
+    "organika": "Urazy płatów czołowych, zaburzenia tarczycy, używanie alkoholu i substancji (nasilają impulsywność).",
+    "pulapki": [
+      "Samo BPD nigdy nie powinno być etykietą „trudny pacjent” — to realne, ogromne cierpienie i wysokie ryzyko samobójstwa.",
+      "Leki łagodzą objawy towarzyszące, ale podstawą leczenia jest długoterminowa psychoterapia (np. DBT, MBT, TFP)."
+    ],
+    "roznica_systemowa": "ICD-11 odeszło od sztywnych typów osobowości, ale wzorzec borderline (6D10) zachowano jako jedyny osobny wyróżnik.",
+    "legenda_s1": {
+      "skroty": {
+        "BPD": "Borderline Personality Disorder (osobowość z pogranicza)"
+      },
+      "pojecia": {
+        "Idealizacja–dewaluacja": "skrajne przechodzenie od zachwytu nad drugą osobą do pełnego odrzucenia."
+      }
+    },
+    "legenda_s2": {
+      "skroty": {
+        "ChAD II": "choroba afektywna dwubiegunowa typu II",
+        "cPTSD": "złożony zespół stresu pourazowego",
+        "HPD": "osobowość histrioniczna"
+      },
+      "pojecia": {
+        "Tożsamość": "stabilne poczucie kim jestem i jakie mam wartości."
+      }
+    },
+    "legenda_s3": {
+      "skroty": {
+        "DBT": "terapia dialektyczno-behawioralna",
+        "MBT": "terapia oparta na mentalizacji"
+      },
+      "pojecia": {
+        "Mentalizacja": "zdolność rozumienia własnych i cudzych stanów umysłu (myśli, intencji, emocji)."
+      }
+    }
+  },
+  {
+    "id": "osobowosc-paranoiczna",
+    "tytul": "OS. PARANOICZNA (PPD)",
+    "dzial": "Zaburzenia osobowości",
+    "czas_skrot": "Trwały wzorzec od wczesnej dorosłości",
+    "systemy": {
+      "icd11": "6D10 + domena cech",
+      "icd10": "F60.0",
+      "dsm5": "PPD (301.0)"
+    },
+    "obraz": "Utrwalona, sztywna nieufność i podejrzliwość wobec innych. Pacjent zakłada, że ludzie mają złe intencje, chcą go wykorzystać albo zdradzić — nawet bez realnych dowodów. W codziennych uwagach doszukuje się ukrytych drwin i długo chowa urazę.",
+    "objawy_osiowe": [
+      "bezzasadna podejrzliwość i brak zaufania",
+      "doszukiwanie się wrogich intencji w neutralnych słowach",
+      "długotrwałe chowanie urazy",
+      "patologiczna zazdrość wobec partnera"
+    ],
+    "odroznic": [
+      {
+        "jednostka": "Zab. urojeniowe",
+        "rozne": "w urojeniach są wyraźne, dziwaczne lub sztywne fałszywe przekonania (nie tylko nieufność)"
+      },
+      {
+        "jednostka": "Schizofrenia",
+        "rozne": "brak omamów, dezorganizacji myślenia i wyraźnych objawów negatywnych"
+      },
+      {
+        "jednostka": "AvPD",
+        "rozne": "w AvPD unikanie wynika z lęku przed odrzuceniem/wstydem, a nie ze złości i podejrzliwości"
+      }
+    ],
+    "organika": "Przewlekłe używanie stymulantów (amfetamina, kokaina), głębokie niedosłyszenie, choroby otępienne u seniorów.",
+    "pulapki": [
+      "W gabinecie nie spieraj się z podejrzliwością — stawiaj na przejrzystość, jasne granice i spokojną rzeczowość."
+    ],
+    "roznica_systemowa": "W ICD-11 opisuje się ją wymiarowo (zaburzenie osobowości + cechy negatywnej afektywności i dystansu).",
+    "legenda_s1": {
+      "skroty": {
+        "PPD": "Paranoid Personality Disorder (osobowość paranoiczna)"
+      },
+      "pojecia": {
+        "Hiperczujność": "ciągłe wypatrywanie zagrożeń i ukrytych intencji u innych."
+      }
+    },
+    "legenda_s2": {
+      "skroty": {
+        "AvPD": "osobowość unikająca"
+      },
+      "pojecia": {
+        "Objawy negatywne": "zubożenie emocji, mowy i napędu (typowe dla schizofrenii)."
+      }
+    },
+    "legenda_s3": {
+      "skroty": {},
+      "pojecia": {
+        "Przejrzystość relacji": "jasne komunikowanie zasad i intencji bez dwuznaczności."
+      }
+    }
+  },
+  {
+    "id": "osobowosc-schizoidalna",
+    "tytul": "OS. SCHIZOIDALNA",
+    "dzial": "Zaburzenia osobowości",
+    "czas_skrot": "Trwały wzorzec od wczesnej dorosłości",
+    "systemy": {
+      "icd11": "6D10 + dystans",
+      "icd10": "F60.1",
+      "dsm5": "SzPD (301.20)"
+    },
+    "obraz": "Głębokie wycofanie z bliskich relacji i wyraźny chłód emocjonalny. Pacjent nie unika ludzi ze strachu — on po prostu nie odczuwa potrzeby bliskości, woli samotne zajęcia i nie reaguje silnie ani na pochwały, ani na krytykę.",
+    "objawy_osiowe": [
+      "brak potrzeby bliskich relacji i samotnictwo",
+      "spłaszczona ekspresja emocji (chłód)",
+      "obojętność na pochwały i krytykę",
+      "wąski zakres przyjemności (anhedonia relacyjna)"
+    ],
+    "odroznic": [
+      {
+        "jednostka": "AvPD",
+        "rozne": "w AvPD pacjent bardzo pragnie bliskości, ale boi się odrzucenia; w schizoidalnej jej nie szuka"
+      },
+      {
+        "jednostka": "ASD (autyzm)",
+        "rozne": "w spektrum autyzmu są trudności komunikacyjne i sztywne zainteresowania od wczesnego dzieciństwa"
+      },
+      {
+        "jednostka": "MDD",
+        "rozne": "wycofanie w depresji jest czasową zmianą wobec dawnego funkcjonowania, a nie stałą cechą"
+      }
+    ],
+    "organika": "Zespoły neurologiczne płatów czołowych, przewlekła depresja maskowana apatią.",
+    "pulapki": [
+      "Nie zmuszaj pacjenta do intensywnej ekspresji emocji — to raczej zwiększy jego dystans niż zbuduje kontakt."
+    ],
+    "roznica_systemowa": "W ICD-11 ujmowana jako zaburzenie osobowości z dominującą domeną dystansu (detachment).",
+    "legenda_s1": {
+      "skroty": {
+        "SzPD": "Schizoid Personality Disorder (osobowość schizoidalna)"
+      },
+      "pojecia": {
+        "Spłaszczony afekt": "wyraźnie ograniczony zakres okazywanych emocji w twarzy i głosie."
+      }
+    },
+    "legenda_s2": {
+      "skroty": {
+        "AvPD": "osobowość unikająca",
+        "ASD": "spektrum autyzmu",
+        "MDD": "epizod depresyjny"
+      },
+      "pojecia": {
+        "Anhedonia relacyjna": "brak przyjemności z przebywania i dzielenia emocji z innymi ludźmi."
+      }
+    },
+    "legenda_s3": {
+      "skroty": {},
+      "pojecia": {
+        "Detachment": "domena ICD-11 oznaczająca emocjonalny dystans i wycofanie społeczne."
+      }
+    }
+  },
+  {
+    "id": "osobowosc-schizotypowa",
+    "tytul": "OS. SCHIZOTYPOWA",
+    "dzial": "Zaburzenia osobowości",
+    "czas_skrot": "Trwały wzorzec od wczesnej dorosłości",
+    "systemy": {
+      "icd11": "6A22 (spektrum psychot.)",
+      "icd10": "F21",
+      "dsm5": "STPD (301.22)"
+    },
+    "obraz": "Osobowość ekscentryczna, z dziwacznymi przekonaniami, myśleniem magicznym (np. wiara w telepatię, „znaki” przeznaczenia), nietypową mową i silnym lękiem społecznym. Pacjent może miewać dziwne doznania percepcyjne, ale nie rozwija pełnych, trwałych urojeń.",
+    "objawy_osiowe": [
+      "myślenie magiczne i dziwaczne przekonania",
+      "ekscentryczny wygląd i nietypowa mowa",
+      "niezwykłe doznania percepcyjne (np. złudzenia)",
+      "silny lęk społeczny z nieufnością"
+    ],
+    "odroznic": [
+      {
+        "jednostka": "Schizofrenia",
+        "rozne": "w schizofrenii występują pełne urojenia, omamy i wyraźny spadek funkcjonowania"
+      },
+      {
+        "jednostka": "Schizoidalna",
+        "rozne": "brak dziwacznych przekonań, myślenia magicznego i ekscentryczności"
+      },
+      {
+        "jednostka": "OCD",
+        "rozne": "w OCD natrętne myśli są niechciane (egodystoniczne); tu przekonania są spójne z „ja”"
+      }
+    ],
+    "organika": "Używanie halucynogenów i THC, padaczka skroniowa.",
+    "pulapki": [
+      "U osób z zaburzeniem schizotypowym istnieje podwyższone ryzyko przejścia w pełną psychozę przy dużym stresie lub używkach."
+    ],
+    "roznica_systemowa": "Zarówno ICD-11 (6A22), jak i ICD-10 (F21) umieszczają ją w grupie zaburzeń psychotycznych, a nie osobowości (w przeciwieństwie do DSM-5).",
+    "legenda_s1": {
+      "skroty": {
+        "STPD": "Schizotypal Disorder (zaburzenie schizotypowe)"
+      },
+      "pojecia": {
+        "Myślenie magiczne": "przekonanie, że własne myśli lub rytuały mogą bezpośrednio wpływać na świat fizyczny."
+      }
+    },
+    "legenda_s2": {
+      "skroty": {
+        "OCD": "zaburzenie obsesyjno-kompulsyjne"
+      },
+      "pojecia": {
+        "Złudzenie": "zniekształcony odbiór realnego bodźca (np. cień wzięty za postać), w odróżnieniu od omamu."
+      }
+    },
+    "legenda_s3": {
+      "skroty": {
+        "THC": "tetrahydrokannabinol (główny składnik marihuany)"
+      },
+      "pojecia": {
+        "Psychoza": "utrata kontaktu z rzeczywistością (urojenia lub omamy)."
+      }
+    }
+  },
+  {
+    "id": "osobowosc-dyssocjalna",
+    "tytul": "ASPD (DYSSOCJALNA)",
+    "dzial": "Zaburzenia osobowości",
+    "czas_skrot": "Od wczesnej dorosłości (historia przed 15 r.ż.)",
+    "systemy": {
+      "icd11": "6D10 + dyssocjalność",
+      "icd10": "F60.2",
+      "dsm5": "ASPD (301.7)"
+    },
+    "obraz": "Trwały wzorzec lekceważenia zasad społecznych i praw innych ludzi: brak empatii, manipulowanie, kłamstwa, impulsywność, agresja i brak poczucia winy po skrzywdzeniu kogoś. Często już w dzieciństwie pojawiały się poważne zaburzenia zachowania.",
+    "objawy_osiowe": [
+      "lekceważenie norm i praw innych osób",
+      "manipulacyjność i kłamliwość dla zysku",
+      "brak wyrzutów sumienia i empatii",
+      "impulsywność i nieodpowiedzialność"
+    ],
+    "odroznic": [
+      {
+        "jednostka": "NPD",
+        "rozne": "w NPD rdzeniem jest kruche ego i głód podziwu, bez tak silnej impulsywności i łamania prawa"
+      },
+      {
+        "jednostka": "ChAD I",
+        "rozne": "ryzykowne łamanie zasad w manii jest ograniczone do epizodu, nie stanowi całego życia"
+      },
+      {
+        "jednostka": "Uzależnienia",
+        "rozne": "jeśli kłamstwa/kradzieże wynikają wyłącznie z głodu narkotykowego, to nie jest samo ASPD"
+      }
+    ],
+    "organika": "Uszkodzenia kory przedczołowej (tzw. zespół czołowy), urazy głowy w wywiadzie.",
+    "pulapki": [
+      "Psychopatia nie jest równoznaczna z ASPD — to cięższy podprofil z głębokim chłodem emocjonalnym i brakiem lęku.",
+      "W gabinecie kluczowe jest trzymanie twardych granic i nieuleganie urokowi ani próbom manipulacji."
+    ],
+    "roznica_systemowa": "W ICD-11 opisywana przez cechy dyssocjalności (dissociality) i rozhamowania (disinhibition).",
+    "legenda_s1": {
+      "skroty": {
+        "ASPD": "Antisocial Personality Disorder (osobowość dyssocjalna)"
+      },
+      "pojecia": {
+        "Deficyt empatii": "brak współodczuwania cierpienia innych ludzi mimo zdolności rozumienia go poznawczo."
+      }
+    },
+    "legenda_s2": {
+      "skroty": {
+        "NPD": "osobowość narcystyczna",
+        "ChAD I": "choroba afektywna dwubiegunowa typu I"
+      },
+      "pojecia": {
+        "Zaburzenia zachowania": "poważne naruszanie norm (agresja, kradzieże, okrucieństwo) w dzieciństwie."
+      }
+    },
+    "legenda_s3": {
+      "skroty": {},
+      "pojecia": {
+        "Rozhamowanie": "domena ICD-11 oznaczająca impulsywność i brak kontroli nad natychmiastowymi bodźcami."
+      }
+    }
+  },
+  {
+    "id": "osobowosc-narcystyczna",
+    "tytul": "NPD (NARCYSTYCZNA)",
+    "dzial": "Zaburzenia osobowości",
+    "czas_skrot": "Trwały wzorzec od wczesnej dorosłości",
+    "systemy": {
+      "icd11": "6D10 + cechy",
+      "icd10": "F60.8",
+      "dsm5": "NPD (301.81)"
+    },
+    "obraz": "Poczucie własnej wyjątkowości i uprawnienia połączone z potrzebą podziwu i kruchą samooceną pod powierzchnią. W kryzysie lub wobec krytyki pacjent reaguje wściekłością, pogardą albo głębokim wstydem (tzw. narcyzm wrażliwy).",
+    "objawy_osiowe": [
+      "wielkościowość i poczucie wyjątkowości",
+      "silna potrzeba podziwu i uznania",
+      "ograniczona empatia i zazdrość",
+      "nadwrażliwość na krytykę i upokorzenie"
+    ],
+    "odroznic": [
+      {
+        "jednostka": "BPD",
+        "rozne": "w BPD dominuje lęk przed porzuceniem i chaos tożsamości; w NPD lęk przed upokorzeniem i „byciem nikim”"
+      },
+      {
+        "jednostka": "ASPD",
+        "rozne": "w ASPD dominuje chłodne łamanie norm i brak potrzeby podziwu"
+      },
+      {
+        "jednostka": "ChAD (mania)",
+        "rozne": "wielkościowość w manii jest epizodyczna i idzie ze spadkiem snu"
+      }
+    ],
+    "organika": "Zespoły czołowe, używanie stymulantów (chwilowo podbijają wielkościowość).",
+    "pulapki": [
+      "Pacjent rzadko zgłasza się „na narcyzm” — przychodzi zwykle z powodu depresji, rozstania albo kryzysu zawodowego."
+    ],
+    "roznica_systemowa": "W ICD-11 brak osobnej kategorii NPD; ujmuje się ją przez nasilenie zaburzenia oraz domenę dyssocjalności i negatywnej afektywności.",
+    "legenda_s1": {
+      "skroty": {
+        "NPD": "Narcissistic Personality Disorder (osobowość narcystyczna)"
+      },
+      "pojecia": {
+        "Narcyzm wrażliwy": "postać NPD ukryta pod nieśmiałością, wstydem i skrytym poczuciem wyższości."
+      }
+    },
+    "legenda_s2": {
+      "skroty": {
+        "BPD": "osobowość z pogranicza (borderline)",
+        "ASPD": "osobowość dyssocjalna",
+        "ChAD": "choroba afektywna dwubiegunowa"
+      },
+      "pojecia": {
+        "Postawa roszczeniowa": "przekonanie, że należy się specjalne traktowanie bez wzajemności."
+      }
+    },
+    "legenda_s3": {
+      "skroty": {},
+      "pojecia": {
+        "Rana narcystyczna": "nagły, bolesny cios w samoocenę (np. krytyka, porażka) wywołujący wstyd lub wściekłość."
+      }
+    }
+  },
+  {
+    "id": "osobowosc-histrioniczna",
+    "tytul": "HPD (HISTRIONICZNA)",
+    "dzial": "Zaburzenia osobowości",
+    "czas_skrot": "Trwały wzorzec od wczesnej dorosłości",
+    "systemy": {
+      "icd11": "6D10 + cechy",
+      "icd10": "F60.4",
+      "dsm5": "HPD (301.50)"
+    },
+    "obraz": "Silna potrzeba bycia w centrum uwagi, teatralność i powierzchowna, szybko zmieniająca się emocjonalność. Pacjent często uwodzi lub dramatyzuje, używa ekspresyjnego stylu mówienia (mało konkretów, dużo wrażeń) i łatwo ulega sugestii.",
+    "objawy_osiowe": [
+      "dyskomfort, gdy nie jest w centrum uwagi",
+      "teatralność i przesadna ekspresja emocji",
+      "szybkie, powierzchowne zmiany nastroju",
+      "uwodzicielskość i duża podatność na sugestię"
+    ],
+    "odroznic": [
+      {
+        "jednostka": "BPD",
+        "rozne": "w BPD jest głębokie cierpienie, samookaleczenia i nienawiść do siebie; w HPD raczej chęć uwagi"
+      },
+      {
+        "jednostka": "NPD",
+        "rozne": "w NPD chodzi o podziw i wyższość; w HPD o sam fakt bycia w centrum uwagi (nawet przez dramat)"
+      },
+      {
+        "jednostka": "ChAD II",
+        "rozne": "w hipomanii wzrost ekspresji jest epizodyczny, z wyraźnym spadkiem potrzeby snu"
+      }
+    ],
+    "organika": "Zespół płatów czołowych, nadczynność tarczycy.",
+    "pulapki": [
+      "Za dramatyczną formą wypowiedzi może kryć się realna depresja lub ryzyko — nie bagatelizuj treści słów."
+    ],
+    "roznica_systemowa": "W ICD-11 nie występuje jako osobna etykieta.",
+    "legenda_s1": {
+      "skroty": {
+        "HPD": "Histrionic Personality Disorder (osobowość histrioniczna)"
+      },
+      "pojecia": {
+        "Sugestywność": "łatwe przejmowanie opinii i nastrojów od innych osób lub otoczenia."
+      }
+    },
+    "legenda_s2": {
+      "skroty": {
+        "BPD": "osobowość z pogranicza (borderline)",
+        "NPD": "osobowość narcystyczna",
+        "ChAD II": "choroba afektywna dwubiegunowa typu II"
+      },
+      "pojecia": {
+        "Hipomania": "epizodyczne wzmożenie nastroju i energii (≥ 4 dni)."
+      }
+    },
+    "legenda_s3": {
+      "skroty": {},
+      "pojecia": {
+        "Labilność emocjonalna": "szybkie, powierzchowne przeskakiwanie między różnymi emocjami."
+      }
+    }
+  },
+  {
+    "id": "osobowosc-ocpd",
+    "tytul": "OCPD (ANANKASTYCZNA)",
+    "dzial": "Zaburzenia osobowości",
+    "czas_skrot": "Trwały wzorzec od wczesnej dorosłości",
+    "systemy": {
+      "icd11": "6D10 + anankastia",
+      "icd10": "F60.5",
+      "dsm5": "OCPD (301.4)"
+    },
+    "obraz": "Sztywne dążenie do perfekcji, porządku, kontroli i zasad kosztem elastyczności, odpoczynku i bliskości. Pacjent jest nadmiernie sumienny, drobiazgowy, ma trudność z delegowaniem zadań i złości się, gdy inni nie trzymają jego wysokich standardów.",
+    "objawy_osiowe": [
+      "sztywny perfekcjonizm i kontrola",
+      "nadmierne skupienie na zasadach i detalach",
+      "pracoholizm kosztem relacji i odpoczynku",
+      "niechęć do delegowania zadań"
+    ],
+    "odroznic": [
+      {
+        "jednostka": "OCD",
+        "rozne": "w OCD są niechciane obsesje i rytuały (egodystoniczne); w OCPD porządek jest zgodny z „ja”"
+      },
+      {
+        "jednostka": "GAD",
+        "rozne": "w GAD dominuje lęk przed katastrofą; w OCPD potrzeba kontroli i moralnej słuszności"
+      },
+      {
+        "jednostka": "NPD",
+        "rozne": "w NPD napędem jest podziw; w OCPD poczucie obowiązku i unikanie błędu"
+      }
+    ],
+    "organika": "Przewlekłe wypalenie zawodowe, bezsenność.",
+    "pulapki": [
+      "W przeciwieństwie do OCD pacjent rzadko chce się „pozbyć” swojej sumienności — cierpi raczej z powodu napięcia i konfliktów z bliskimi."
+    ],
+    "roznica_systemowa": "W ICD-11 opisana bezpośrednio przez domenę anankastyczności (anankastia).",
+    "legenda_s1": {
+      "skroty": {
+        "OCPD": "osobowość obsesyjno-kompulsyjna (anankastyczna)"
+      },
+      "pojecia": {
+        "Anankastyczność": "sztywne trzymanie się zasad, perfekcji i kontroli niezależnie od kosztów."
+      }
+    },
+    "legenda_s2": {
+      "skroty": {
+        "OCD": "zaburzenie obsesyjno-kompulsyjne",
+        "GAD": "zespół lęku uogólnionego",
+        "NPD": "osobowość narcystyczna"
+      },
+      "pojecia": {
+        "Egosyntoniczny": "uznawany przez pacjenta za słuszny i spójny z własnym charakterem."
+      }
+    },
+    "legenda_s3": {
+      "skroty": {},
+      "pojecia": {
+        "Delegowanie": "oddawanie części zadań innym mimo ryzyka, że zrobią je „mniej idealnie”."
+      }
+    }
+  },
+  {
+    "id": "osobowosc-unikajaca",
+    "tytul": "AvPD (UNIKAJĄCA)",
+    "dzial": "Zaburzenia osobowości",
+    "czas_skrot": "Trwały wzorzec od wczesnej dorosłości",
+    "systemy": {
+      "icd11": "6D10 + cechy",
+      "icd10": "F60.6",
+      "dsm5": "AvPD (301.82)"
+    },
+    "obraz": "Głębokie przekonanie o własnej nieatrakcyjności i gorszości połączone z ogromną wrażliwością na odrzucenie. Pacjent bardzo pragnie bliskości i przyjaźni, ale wycofuje się z relacji z obawy przed wyśmianiem, krytyką i upokorzeniem.",
+    "objawy_osiowe": [
+      "trwałe poczucie własnej niższości",
+      "nadwrażliwość na krytykę i odrzucenie",
+      "unikanie bliskości mimo silnej potrzeby relacji",
+      "zahamowanie w nowych sytuacjach"
+    ],
+    "odroznic": [
+      {
+        "jednostka": "SAD",
+        "rozne": "fobia społeczna dotyczy głównie lęku w konkretnych sytuacjach; AvPD obejmuje cały obraz siebie i życia"
+      },
+      {
+        "jednostka": "Schizoidalna",
+        "rozne": "osoba schizoidalna nie pragnie bliskości; osoba z AvPD cierpi z powodu samotności"
+      },
+      {
+        "jednostka": "BPD",
+        "rozne": "w AvPD brak gwałtownych wybuchów złości, impulsywności i destrukcyjnych huśtawek"
+      }
+    ],
+    "organika": "Współwystępująca depresja lub przewlekły lęk.",
+    "pulapki": [
+      "Często współwystępuje z fobią społeczną — w gabinecie ważna jest bardzo bezpieczna, nieoceniająca relacja."
+    ],
+    "roznica_systemowa": "W ICD-11 opisana wymiarowo (negatywna afektywność + dystans społeczny).",
+    "legenda_s1": {
+      "skroty": {
+        "AvPD": "Avoidant Personality Disorder (osobowość unikająca)"
+      },
+      "pojecia": {
+        "Nadwrażliwość na odrzucenie": "silne oczekiwanie i bolesne przeżywanie nawet drobnej krytyki."
+      }
+    },
+    "legenda_s2": {
+      "skroty": {
+        "SAD": "fobia społeczna",
+        "BPD": "osobowość z pogranicza (borderline)"
+      },
+      "pojecia": {
+        "Obraz siebie": "głębokie, utrwalone przekonanie o własnej wartości i kompetencjach."
+      }
+    },
+    "legenda_s3": {
+      "skroty": {},
+      "pojecia": {
+        "Negatywna afektywność": "domena ICD-11 obejmująca lęk, wstyd, poczucie winy i niską samoocenę."
+      }
+    }
+  },
+  {
+    "id": "osobowosc-zalezna",
+    "tytul": "DPD (ZALEŻNA)",
+    "dzial": "Zaburzenia osobowości",
+    "czas_skrot": "Trwały wzorzec od wczesnej dorosłości",
+    "systemy": {
+      "icd11": "6D10 + cechy",
+      "icd10": "F60.7",
+      "dsm5": "DPD (301.6)"
+    },
+    "obraz": "Silna, uporczywa potrzeba bycia otoczonym opieką, prowadząca do uległości, lęku przed rozstaniem i trudności z podejmowaniem samodzielnych decyzji. Pacjent czuje się bezradny w pojedynkę i potrafi godzić się na niekorzystne relacje, byle nie zostać sam.",
+    "objawy_osiowe": [
+      "trudność z decyzjami bez rad i zapewnień",
+      "oddawanie odpowiedzialności za życie innym",
+      "lęk przed wyrażeniem sprzeciwu",
+      "silny strach przed samotnością i bezradnością"
+    ],
+    "odroznic": [
+      {
+        "jednostka": "BPD",
+        "rozne": "w BPD na lęk przed porzuceniem reaguje złością i buntem; w DPD uległością i przyleganiem"
+      },
+      {
+        "jednostka": "AvPD",
+        "rozne": "w AvPD wycofuje się z lęku przed krytyką; w DPD kurczowo trzyma się bliskich"
+      },
+      {
+        "jednostka": "MDD",
+        "rozne": "zależność tylko w czasie depresji mija po wyzdrowieniu"
+      }
+    ],
+    "organika": "Przewlekłe choroby somatyczne mogą obiektywnie zwiększać zależność — trzeba to odróżnić od wzorca osobowości.",
+    "pulapki": [
+      "W gabinecie unikaj roli „wszechwiedzącego rodzica” — celem jest stopniowe wzmacnianie autonomii pacjenta."
+    ],
+    "roznica_systemowa": "W ICD-11 opisana wymiarowo przez domenę negatywnej afektywności i uległości.",
+    "legenda_s1": {
+      "skroty": {
+        "DPD": "Dependent Personality Disorder (osobowość zależna)"
+      },
+      "pojecia": {
+        "Uległość": "nadmierne podporządkowywanie własnych potrzeb innym w lęku przed utratą wsparcia."
+      }
+    },
+    "legenda_s2": {
+      "skroty": {
+        "BPD": "osobowość z pogranicza (borderline)",
+        "AvPD": "osobowość unikająca",
+        "MDD": "epizod depresyjny"
+      },
+      "pojecia": {
+        "Autonomia": "zdolność samodzielnego decydowania i brania odpowiedzialności za swoje wybory."
+      }
+    },
+    "legenda_s3": {
+      "skroty": {},
+      "pojecia": {
+        "Zależność sytuacyjna": "przejściowe opieranie się na innych wynikające z realnej choroby lub kryzysu."
+      }
+    }
+  },
+  {
+    "id": "schizofrenia",
+    "tytul": "SCHIZOFRENIA",
+    "dzial": "Zaburzenia psychotyczne",
+    "czas_skrot": "≥ 1 mies. wyraźnych objawów (ICD-11)",
+    "systemy": {
+      "icd11": "6A20",
+      "icd10": "F20",
+      "dsm5": "Schizophrenia (≥ 6 mies.)"
+    },
+    "obraz": "Ciężkie zaburzenie psychotyczne z utratą kontaktu z rzeczywistością: urojeniami (fałszywe, niepodważalne przekonania), omamami (najczęściej słuchowymi — „głosy”) oraz dezorganizacją myślenia i mowy. Często towarzyszą objawy negatywne: wycofanie, apatia, spłycenie emocji.",
+    "objawy_osiowe": [
+      "urojenia i omamy (najczęściej słuchowe)",
+      "dezorganizacja mowy lub zachowania",
+      "objawy negatywne (apatia, wycofanie)",
+      "zaburzenia pamięci i koncentracji"
+    ],
+    "odroznic": [
+      {
+        "jednostka": "Schizoafektywne",
+        "rozne": "występują pełne, długie epizody manii lub depresji obok objawów psychotycznych"
+      },
+      {
+        "jednostka": "Zab. urojeniowe",
+        "rozne": "tylko uporządkowane urojenia bez omamów, dezorganizacji i objawów negatywnych"
+      },
+      {
+        "jednostka": "Ostre psychotyczne",
+        "rozne": "trwa krótko (< 1 mies. / do 3 mies. w ICD-11) z pełnym powrotem do normy"
+      },
+      {
+        "jednostka": "MDD psychotyczna",
+        "rozne": "psychoza występuje wyłącznie w czasie ciężkiego epizodu depresyjnego"
+      }
+    ],
+    "organika": "Substancje (stymulanty, THC, halucynogeny), zapalenie mózgu, guzy OUN, zaburzenia tarczycy, padaczka, leki (sterydy).",
+    "pulapki": [
+      "Pierwszy epizod psychozy zawsze wymaga pilnej oceny lekarskiej i wykluczenia przyczyn neurologicznych oraz substancji.",
+      "Złotą zasadą w rozmowie jest nie potakiwać urojeniom, ale też nie wchodzić w kłótnię — odnosić się do emocji (np. lęku)."
+    ],
+    "roznica_systemowa": "W ICD-11 (jak w ICD-10) wystarczy ≥ 1 miesiąc objawów; w DSM-5 potrzeba ≥ 6 miesięcy łącznego czasu trwania choroby.",
+    "legenda_s1": {
+      "skroty": {},
+      "pojecia": {
+        "Urojenia": "fałszywe, niepodważalne przekonania.",
+        "Omamy": "spostrzeżenia bez realnego bodźca (np. słyszenie głosów).",
+        "Objawy negatywne": "ubytek napędu, emocji, mowy i kontaktu."
+      }
+    },
+    "legenda_s2": {
+      "skroty": {
+        "MDD": "epizod depresyjny"
+      },
+      "pojecia": {
+        "Dezorganizacja mowy": "rozkojarzenie, przeskakiwanie wątków bez logicznego związku."
+      }
+    },
+    "legenda_s3": {
+      "skroty": {
+        "THC": "tetrahydrokannabinol",
+        "OUN": "ośrodkowy układ nerwowy"
+      },
+      "pojecia": {
+        "Autoimmunologiczne zapalenie mózgu": "rzadka choroba neurologiczna mogąca zaczynać się jak ostra psychoza."
+      }
+    }
+  },
+  {
+    "id": "zaburzenie-schizoafektywne",
+    "tytul": "ZAB. SCHIZOAFEKTYWNE",
+    "dzial": "Zaburzenia psychotyczne",
+    "czas_skrot": "≥ 1 mies. naraz + (DSM-5: ≥ 2 tyg. samej psychozy)",
+    "systemy": {
+      "icd11": "6A21",
+      "icd10": "F25",
+      "dsm5": "Schizoaffective (295.70)"
+    },
+    "obraz": "Zaburzenie łączące w jednym czasie pełne kryteria schizofrenii (urojenia, omamy) oraz pełne epizody nastroju (depresyjny lub maniakalny). Rozpoznanie wymaga prześledzenia przebiegu w czasie, nie tylko jednej wizyty.",
+    "objawy_osiowe": [
+      "jednoczesne objawy schizofrenii i afektu",
+      "długie fazy depresji lub manii",
+      "urojenia i omamy o silnym nasileniu",
+      "zmienne funkcjonowanie między fazami"
+    ],
+    "odroznic": [
+      {
+        "jednostka": "ChAD psychot.",
+        "rozne": "psychoza występuje wyłącznie w czasie manii lub depresji, nigdy poza nimi"
+      },
+      {
+        "jednostka": "MDD psychot.",
+        "rozne": "psychoza obecna tylko na szczycie ciężkiej depresji"
+      },
+      {
+        "jednostka": "Schizofrenia",
+        "rozne": "brak długich, pełnych epizodów manii lub depresji o podobnym ciężarze"
+      }
+    ],
+    "organika": "Choroby OUN, zaburzenia tarczycy, intoksykacja lub odstawienie substancji.",
+    "pulapki": [
+      "Najczęstszy błąd to diagnoza na podstawie jednego pobytu zamiast sprawdzenia osi czasu: co było pierwsze — nastrój czy psychoza?"
+    ],
+    "roznica_systemowa": "DSM-5 wymaga dodatkowo ≥ 2 tygodni samej psychozy bez objawów nastroju w całym przebiegu choroby.",
+    "legenda_s1": {
+      "skroty": {},
+      "pojecia": {
+        "Afekt / epizod afektywny": "pełny epizod zaburzeń nastroju (depresyjny, maniakalny lub mieszany)."
+      }
+    },
+    "legenda_s2": {
+      "skroty": {
+        "ChAD": "choroba afektywna dwubiegunowa",
+        "MDD": "epizod depresyjny"
+      },
+      "pojecia": {
+        "Przebieg podłużny": "analiza objawów na przestrzeni miesięcy/lat, a nie tylko z jednego dnia."
+      }
+    },
+    "legenda_s3": {
+      "skroty": {
+        "OUN": "ośrodkowy układ nerwowy"
+      },
+      "pojecia": {
+        "Intoksykacja": "ostre zatrucie substancją psychoaktywną."
+      }
+    }
+  },
+  {
+    "id": "zaburzenie-urojeniowe",
+    "tytul": "ZAB. UROJENIOWE",
+    "dzial": "Zaburzenia psychotyczne",
+    "czas_skrot": "≥ 3 mies. (ICD-11; DSM-5: ≥ 1 mies.)",
+    "systemy": {
+      "icd11": "6A24",
+      "icd10": "F22",
+      "dsm5": "Delusional (297.1)"
+    },
+    "obraz": "Jedno lub kilka spójnych, utrwalonych urojeń (np. prześladowczych, zazdrości, wielkościowych), które trwają miesiącami. Poza obszarem urojeń pacjent często zachowuje zupełnie logiczne myślenie, normalnie pracuje i nie ma objawów negatywnych.",
+    "objawy_osiowe": [
+      "trwałe, spójne urojenie (≥ 3 mies.)",
+      "brak wyraźnych omamów słuchowych",
+      "zachowane logiczne funkcjonowanie poza tematem",
+      "często brak wglądu w fałszywość przekonania"
+    ],
+    "odroznic": [
+      {
+        "jednostka": "Schizofrenia",
+        "rozne": "w schizofrenii występują omamy, dezorganizacja mowy i spadek funkcjonowania"
+      },
+      {
+        "jednostka": "PPD (paranoiczna)",
+        "rozne": "w PPD jest ogólna nieufność i podejrzliwość, bez sztywnego, zamkniętego urojenia"
+      },
+      {
+        "jednostka": "MDD psychot.",
+        "rozne": "urojenia dotyczą winy/ruiny i znikają wraz z ustąpieniem depresji"
+      }
+    ],
+    "organika": "Guzy mózgu, otępienie u osób starszych, niedobory B12, nadużywanie alkoholu (urojenia zazdrości).",
+    "pulapki": [
+      "Poza tematem urojeń pacjent może sprawiać wrażenie zupełnie zdrowego — warto pytać bliskich, gdy historia brzmi spiskowo."
+    ],
+    "roznica_systemowa": "ICD-11 (jak ICD-10) wymaga ≥ 3 miesięcy trwania urojeń; DSM-5 wymaga ≥ 1 miesiąca.",
+    "legenda_s1": {
+      "skroty": {},
+      "pojecia": {
+        "Urojenie zazdrości": "niepodważalne przekonanie o zdradzie partnera mimo braku dowodów."
+      }
+    },
+    "legenda_s2": {
+      "skroty": {
+        "PPD": "osobowość paranoiczna",
+        "MDD": "epizod depresyjny"
+      },
+      "pojecia": {
+        "Objawy negatywne": "spłycenie emocji, apatia i wycofanie."
+      }
+    },
+    "legenda_s3": {
+      "skroty": {
+        "B12": "witamina B12"
+      },
+      "pojecia": {
+        "Zespół Otella": "urojenia niewierności partnera często związane z przewlekłym alkoholizmem."
+      }
+    }
+  },
+  {
+    "id": "ostre-krotkotrwale-psychotyczne",
+    "tytul": "OSTRE ZAB. PSYCHOTYCZNE",
+    "dzial": "Zaburzenia psychotyczne",
+    "czas_skrot": "Nagły początek, trwa < 3 mies. (ICD-11)",
+    "systemy": {
+      "icd11": "6A23",
+      "icd10": "F23",
+      "dsm5": "Brief Psychotic (< 1 mies.)"
+    },
+    "obraz": "Nagłe pojawienie się urojeń, omamów lub silnej dezorganizacji (czasem w ciągu 48 godzin) u osoby dotychczas zdrowej. Objawy bywają burzliwe i zmienne z godziny na godzinę, ale kończą się pełnym powrotem do dawnego stanu.",
+    "objawy_osiowe": [
+      "nagły, ostry początek (dni)",
+      "zmienne urojenia, omamy lub splątanie",
+      "często silny stresor poprzedzający",
+      "pełny powrót do normy po ustąpieniu"
+    ],
+    "odroznic": [
+      {
+        "jednostka": "Schizofrenia",
+        "rozne": "w schizofrenii objawy rozwijają się wolniej i utrzymują dłużej bez pełnego ustąpienia"
+      },
+      {
+        "jednostka": "Delirium",
+        "rozne": "w delirium dominuje falujące zaburzenie świadomości i przyczyny somatyczne"
+      },
+      {
+        "jednostka": "Substancje",
+        "rozne": "psychoza znika po wytrzeźwieniu / usunięciu substancji (np. stymulantów)"
+      }
+    ],
+    "organika": "Infekcje OUN, zaburzenia metaboliczne/elektrolitowe, padaczka, leki (sterydy), stymulanty.",
+    "pulapki": [
+      "Wymaga pilnej obserwacji psychiatrycznej i diagnostyki somatycznej — nie wolno z góry zakładać „to tylko stres”."
+    ],
+    "roznica_systemowa": "W ICD-11 czas trwania może sięgać do 3 miesięcy (6A23); w DSM-5 krótkotrwałe zaburzenie psychotyczne trwa < 1 miesiąca.",
+    "legenda_s1": {
+      "skroty": {},
+      "pojecia": {
+        "Polymorfizm": "szybka zmienność treści urojeń, emocji i zachowania w ciągu godzin."
+      }
+    },
+    "legenda_s2": {
+      "skroty": {},
+      "pojecia": {
+        "Delirium": "ostre, zmienne zaburzenie świadomości i uwagi o tle somatycznym."
+      }
+    },
+    "legenda_s3": {
+      "skroty": {
+        "OUN": "ośrodkowy układ nerwowy"
+      },
+      "pojecia": {
+        "Zaburzenia elektrolitowe": "np. groźny spadek sodu (hiponatremia) mogący wywołać splątanie."
+      }
+    }
+  },
+  {
+    "id": "katatonia",
+    "tytul": "KATATONIA",
+    "dzial": "Zaburzenia psychotyczne",
+    "czas_skrot": "Stan ostry — wymaga natychmiastowej oceny",
+    "systemy": {
+      "icd11": "6A40–6A4Z",
+      "icd10": "F20.2 / F06.1",
+      "dsm5": "Catatonia"
+    },
+    "obraz": "Ciężki zespół zaburzeń ruchowych i kontaktu z otoczeniem: pacjent może zastygać w bezruchu (osłupienie, mutyzm — nie odzywa się), powtarzać bez celu gesty albo wpadać w gwałtowne, bezcelowe pobudzenie.",
+    "objawy_osiowe": [
+      "osłupienie (stupor) i brak reakcji",
+      "mutyzm (całkowite milczenie)",
+      "giętkość woskowa lub zastyganie w pozach",
+      "pobudzenie lub echolalia / echopraksja"
+    ],
+    "odroznic": [
+      {
+        "jednostka": "ZZN",
+        "rozne": "w złośliwym zespole neuroleptycznym dominuje wysoka gorączka i sztywność po lekach"
+      },
+      {
+        "jednostka": "Depresja ciężka",
+        "rozne": "spowolnienie może imitować katatonię, ale brak zastygania i giętkości woskowej"
+      },
+      {
+        "jednostka": "Udar / OUN",
+        "rozne": "konieczne pilne wykluczenie zmian ogniskowych w mózgu i stanu padaczkowego"
+      }
+    ],
+    "organika": "Złośliwy zespół neuroleptyczny (ZZN), zapalenie mózgu, udary, zaburzenia metaboliczne, odstawienie BZD.",
+    "pulapki": [
+      "To stan zagrożenia życia (odwodnienie, zakrzepica, gorączka) — wymaga natychmiastowej hospitalizacji (leki I rzutu: BZD / EW)."
+    ],
+    "roznica_systemowa": "W ICD-11 katatonia została wyodrębniona jako osobny zespół, niezależny od schizofrenii (może wystąpić też w depresji czy ChAD).",
+    "legenda_s1": {
+      "skroty": {},
+      "pojecia": {
+        "Mutyzm": "brak mowy mimo sprawnego aparatu głosowego.",
+        "Giętkość woskowa": "kończyny pacjenta pozostają w pozycji nadanej przez badającego."
+      }
+    },
+    "legenda_s2": {
+      "skroty": {
+        "ZZN": "złośliwy zespół neuroleptyczny",
+        "OUN": "ośrodkowy układ nerwowy"
+      },
+      "pojecia": {
+        "Echolalia": "automatyczne powtarzanie zasłyszanych słów."
+      }
+    },
+    "legenda_s3": {
+      "skroty": {
+        "BZD": "benzodiazepiny",
+        "EW": "elektrowstrząsy (zabieg leczniczy)"
+      },
+      "pojecia": {
+        "Stupor": "stan głębokiego znieruchomienia i braku reakcji na bodźce zewnętrzne."
+      }
+    }
+  },
+  {
+    "id": "alkohol-odstawienie-delirium",
+    "tytul": "ALKOHOL: ODSTAWIENIE",
+    "dzial": "Substancje i uzależnienia",
+    "czas_skrot": "6–72 h od odstawienia (delirium: 48–96 h)",
+    "systemy": {
+      "icd11": "6C40.4 / 6C40.5",
+      "icd10": "F10.3 / F10.4",
+      "dsm5": "Alcohol Withdrawal"
+    },
+    "obraz": "Po nagłym przerwaniu długotrwałego picia pojawiają się drżenie rąk, poty, kołatanie serca, lęk i bezsenność. W ciężkiej postaci rozwija się majaczenie drżenne (delirium tremens): silne splątanie, dezorientacja i przerażające omamy (często wzrokowe — drobne zwierzęta).",
+    "objawy_osiowe": [
+      "drżenie rąk, poty, tachykardia",
+      "silny niepokój i bezsenność",
+      "w delirium: splątanie i omamy wzrokowe",
+      "ryzyko napadów drgawkowych"
+    ],
+    "odroznic": [
+      {
+        "jednostka": "Zab. paniczne",
+        "rozne": "w napadzie paniki nie ma splątania, dezorientacji ani ryzyka drgawek"
+      },
+      {
+        "jednostka": "Schizofrenia",
+        "rozne": "w schizofrenii świadomość jest jasna i dominują omamy słuchowe, nie wzrokowe"
+      },
+      {
+        "jednostka": "Hipoglikemia",
+        "rozne": "niski cukier daje poty i drżenie — zawsze trzeba go szybko zmierzyć"
+      }
+    ],
+    "organika": "Zespół Wernickego–Korsakowa (niedobór witaminy B1!), hipoglikemia, urazy głowy, krwawienia z przewodu pokarmowego.",
+    "pulapki": [
+      "Odstawienie alkoholu może być śmiertelne (drgawki, delirium) — ciężki zespół wymaga detoksykacji w szpitalu, nie „silnej woli” w domu."
+    ],
+    "roznica_systemowa": "",
+    "legenda_s1": {
+      "skroty": {},
+      "pojecia": {
+        "Delirium tremens": "majaczenie drżenne — groźny dla życia stan splątania i omamów po odstawieniu alkoholu."
+      }
+    },
+    "legenda_s2": {
+      "skroty": {},
+      "pojecia": {
+        "Tachykardia": "przyspieszone bicie serca (> 100 uderzeń/min)."
+      }
+    },
+    "legenda_s3": {
+      "skroty": {
+        "B1": "tiamina (witamina B1 — jej brak uszkadza mózg)"
+      },
+      "pojecia": {
+        "Zespół Korsakowa": "trwałe zaburzenie pamięci z konfabulacjami po przewlekłym alkoholizmie."
+      }
+    }
+  },
+  {
+    "id": "bzd-opioidy-uzaleznienie",
+    "tytul": "BZD I OPIOIDY",
+    "dzial": "Substancje i uzależnienia",
+    "czas_skrot": "Zależność: ≥ 12 mies. (lub ≥ 3 mies. ciągle)",
+    "systemy": {
+      "icd11": "6C43 / 6C44",
+      "icd10": "F11 / F13",
+      "dsm5": "Sedative / Opioid UD"
+    },
+    "obraz": "Silne uzależnienie fizyczne i psychiczne. Przy opioidach (np. tramadol, oksykodon) rozwija się tolerancja i bolesny zespół odstawienny. Przy BZD (np. alprazolam, diazepam) nagłe odstawienie grozi ciężkim lękiem z odbicia, bezsennością i napadami drgawkowymi.",
+    "objawy_osiowe": [
+      "rosnąca tolerancja i głód substancji",
+      "utrata kontroli nad dawką",
+      "silny zespół odstawienny po przerwie",
+      "zaniedbanie innych obszarów życia"
+    ],
+    "odroznic": [
+      {
+        "jednostka": "GAD",
+        "rozne": "lęk po odstawieniu BZD (z odbicia) jest silniejszy i szybko mija po kolejnej tabletce"
+      },
+      {
+        "jednostka": "Ból przewlekły",
+        "rozne": "samo leczenie bólu bez utraty kontroli i eskalacji dawek nie jest uzależnieniem"
+      }
+    ],
+    "organika": "Depresja oddechowa przy przedawkowaniu (szczególnie łączenie opioidów + BZD + alkoholu!).",
+    "pulapki": [
+      "Nigdy nie odstawiaj przewlekle branych BZD z dnia na dzień — zawsze powolna redukcja pod kontrolą lekarza."
+    ],
+    "roznica_systemowa": "ICD-11 upraszcza kryteria uzależnienia do 3 głównych osi (utrata kontroli, priorytet, objawy fizjologiczne).",
+    "legenda_s1": {
+      "skroty": {
+        "BZD": "benzodiazepiny (leki uspokajające i nasenne)"
+      },
+      "pojecia": {
+        "Tolerancja": "potrzeba brania coraz większych dawek dla tego samego efektu."
+      }
+    },
+    "legenda_s2": {
+      "skroty": {
+        "GAD": "zespół lęku uogólnionego"
+      },
+      "pojecia": {
+        "Lęk z odbicia": "gwałtowny powrót silniejszego lęku po przerwaniu leku uspokajającego."
+      }
+    },
+    "legenda_s3": {
+      "skroty": {},
+      "pojecia": {
+        "Depresja oddechowa": "groźne dla życia spowolnienie lub zatrzymanie oddechu po przedawkowaniu."
+      }
+    }
+  },
+  {
+    "id": "uzaleznienia-behawioralne",
+    "tytul": "HAZARD I GAMING",
+    "dzial": "Substancje i uzależnienia",
+    "czas_skrot": "≥ 12 mies. (w ciężkim przebiegu krócej)",
+    "systemy": {
+      "icd11": "6C50 / 6C51",
+      "icd10": "F63.0",
+      "dsm5": "Gambling / IGD"
+    },
+    "obraz": "Zaburzenia polegające na utracie kontroli nad hazardem lub graniem komputerowym: aktywność staje się absolutnym priorytetem, wypiera sen, pracę i relacje, a pacjent kontynuuje ją mimo poważnych szkód finansowych, zdrowotnych lub rodzinnych.",
+    "objawy_osiowe": [
+      "utrata kontroli nad czasem i częstotliwością",
+      "pierwszeństwo przed snem, pracą i bliskimi",
+      "kontynuowanie mimo narastających szkód",
+      "przy hazardzie: „odgrywanie się” i kłamstwa"
+    ],
+    "odroznic": [
+      {
+        "jednostka": "Hobby",
+        "rozne": "nawet intensywne granie bez szkód życiowych i z zachowaną kontrolą nie jest zaburzeniem"
+      },
+      {
+        "jednostka": "ChAD (mania)",
+        "rozne": "niekontrolowane wydawanie pieniędzy i hazard występują tylko w epizodzie manii"
+      },
+      {
+        "jednostka": "OCD",
+        "rozne": "w OCD czynność jest niechciana i ma zdjąć lęk; w uzależnieniu daje początkowo nagrodę"
+      }
+    ],
+    "organika": "Leki dopaminergiczne (np. w chorobie Parkinsona) mogą wywoływać nagłe napady hazardu i kompulsywnych zakupów.",
+    "pulapki": [
+      "Wysokie ryzyko prób samobójczych u osób z ciężkim uzależnieniem od hazardu z powodu długów i wstydu."
+    ],
+    "roznica_systemowa": "ICD-11 jako pierwsza oficjalnie wprowadziła zaburzenie grania (Gaming Disorder, 6C51).",
+    "legenda_s1": {
+      "skroty": {},
+      "pojecia": {
+        "Odgrywanie się": "próba szybkiego odzyskania przegranych pieniędzy przez dalsze obstawianie."
+      }
+    },
+    "legenda_s2": {
+      "skroty": {
+        "ChAD": "choroba afektywna dwubiegunowa",
+        "OCD": "zaburzenie obsesyjno-kompulsyjne"
+      },
+      "pojecia": {
+        "Układ nagrody": "szlaki dopaminergiczne w mózgu odpowiadające za motywację i przyjemność."
+      }
+    },
+    "legenda_s3": {
+      "skroty": {},
+      "pojecia": {
+        "Leki dopaminergiczne": "leki stosowane np. w chorobie Parkinsona, mogące zaburzać kontrolę impulsów."
+      }
+    }
+  },
+  {
+    "id": "anoreksja",
+    "tytul": "ANOREKSJA (AN)",
+    "dzial": "Zaburzenia odżywiania",
+    "czas_skrot": "Znacznie niska masa ciała (np. BMI < 18,5)",
+    "systemy": {
+      "icd11": "6B80",
+      "icd10": "F50.0",
+      "dsm5": "AN (307.1)"
+    },
+    "obraz": "Utrzymywanie wyraźnie zbyt niskiej masy ciała poprzez głodzenie, intensywne ćwiczenia lub przeczyszczanie. Napędem jest silny lęk przed przytyciem oraz zaburzony obraz własnego ciała — pacjent widzi siebie jako „za grubego” nawet w stanie skrajnego wyniszczenia.",
+    "objawy_osiowe": [
+      "znacznie obniżona masa ciała / spadek wagi",
+      "silny lęk przed przytyciem",
+      "zniekształcony obraz własnego ciała",
+      "ograniczanie jedzenia lub kompensacje"
+    ],
+    "odroznic": [
+      {
+        "jednostka": "ARFID",
+        "rozne": "w ARFID unikanie jedzenia nie wynika z lęku przed przytyciem ani z obrazu ciała"
+      },
+      {
+        "jednostka": "BN (bulimia)",
+        "rozne": "w bulimii masa ciała jest zwykle prawidłowa lub wyższa"
+      },
+      {
+        "jednostka": "MDD",
+        "rozne": "utrata apetytu w depresji wynika ze spadku energii, bez obsesji na punkcie wagi"
+      }
+    ],
+    "organika": "Nadczynność tarczycy, choroby zapalne jelit (np. celiakia, Crohn), nowotwory, cukrzyca typu 1.",
+    "pulapki": [
+      "Anoreksja ma najwyższą śmiertelność spośród zaburzeń psychicznych (powikłania kardiologiczne, elektrolitowe i samobójstwa).",
+      "Stan somatyczny zawsze wymaga równoległej kontroli lekarskiej — nie czekaj z oceną BMI, tętna i elektrolitów."
+    ],
+    "roznica_systemowa": "Zarówno ICD-11, jak i DSM-5 usunęły brak miesiączki jako warunek konieczny rozpoznania.",
+    "legenda_s1": {
+      "skroty": {
+        "AN": "Anorexia Nervosa (jadłowstręt psychiczny)",
+        "BMI": "wskaźnik masy ciała"
+      },
+      "pojecia": {
+        "Zachowania kompensacyjne": "np. wymioty, leki przeczyszczające, nadmierne ćwiczenia po jedzeniu."
+      }
+    },
+    "legenda_s2": {
+      "skroty": {
+        "ARFID": "unikająco-ograniczające zab. przyjmowania pokarmów",
+        "BN": "bulimia psychiczna",
+        "MDD": "epizod depresyjny"
+      },
+      "pojecia": {
+        "Zaburzony obraz ciała": "niezdolność do realistycznej oceny własnej sylwetki."
+      }
+    },
+    "legenda_s3": {
+      "skroty": {},
+      "pojecia": {
+        "Zespół ponownego odżywienia": "groźne dla życia zaburzenia elektrolitowe przy zbyt szybkim karmieniu wyniszczonego pacjenta."
+      }
+    }
+  },
+  {
+    "id": "bulimia",
+    "tytul": "BULIMIA (BN)",
+    "dzial": "Zaburzenia odżywiania",
+    "czas_skrot": "≥ 1×/tydz. przez co najmniej 1 mies. (ICD-11)",
+    "systemy": {
+      "icd11": "6B81",
+      "icd10": "F50.2",
+      "dsm5": "BN (307.51, ≥ 3 mies.)"
+    },
+    "obraz": "Powtarzające się napady objadania się z poczuciem utraty kontroli (jedzenie znacznie większych ilości niż normalnie), po których następują zachowania kompensacyjne (wymioty, przeczyszczanie, głodówki, mordercze ćwiczenia). Masa ciała jest zazwyczaj w normie lub nieco powyżej.",
+    "objawy_osiowe": [
+      "napady objadania z utratą kontroli",
+      "kompensacje (wymioty, leki, głodówki)",
+      "samoocena zależna od kształtu i wagi ciała",
+      "silny wstyd i ukrywanie objawów"
+    ],
+    "odroznic": [
+      {
+        "jednostka": "BED",
+        "rozne": "w BED występują napady objadania, ale brak regularnych zachowań kompensacyjnych"
+      },
+      {
+        "jednostka": "AN (żarł.-przecz.)",
+        "rozne": "jeśli masa ciała jest znacznie obniżona, pierwszeństwo ma diagnoza anoreksji"
+      }
+    ],
+    "organika": "Powikłania wymiotów: groźny spadek potasu (zaburzenia rytmu serca!), uszkodzenie szkliwa zębów, refluks, powiększenie ślinianek.",
+    "pulapki": [
+      "Ponieważ waga bywa prawidłowa, pacjent może chorować w ukryciu przez wiele lat."
+    ],
+    "roznica_systemowa": "ICD-11 wymaga czasu ≥ 1 miesiąca; DSM-5 wymaga ≥ 3 miesięcy.",
+    "legenda_s1": {
+      "skroty": {
+        "BN": "Bulimia Nervosa (żarłoczność psychiczna)"
+      },
+      "pojecia": {
+        "Napad objadania": "zjedzenie obiektywnie dużej porcji w krótkim czasie z poczuciem braku kontroli."
+      }
+    },
+    "legenda_s2": {
+      "skroty": {
+        "BED": "zaburzenie z napadami objadania się",
+        "AN": "anoreksja"
+      },
+      "pojecia": {
+        "Kompensacje": "czynności mające „usunąć” kalorie i zapobiec przytyciu."
+      }
+    },
+    "legenda_s3": {
+      "skroty": {},
+      "pojecia": {
+        "Hipokaliemia": "niebezpiecznie niski poziom potasu we krwi po wymiotach lub lekach przeczyszczających."
+      }
+    }
+  },
+  {
+    "id": "bed-napady-objadania",
+    "tytul": "BED (OBJADANIE SIĘ)",
+    "dzial": "Zaburzenia odżywiania",
+    "czas_skrot": "≥ 1×/tydz. przez kilka mies. (DSM: ≥ 3 mies.)",
+    "systemy": {
+      "icd11": "6B82",
+      "icd10": "F50.8",
+      "dsm5": "BED (307.51)"
+    },
+    "obraz": "Nawracające epizody objadania się z poczuciem utraty kontroli, jedzeniem w samotności, do bolesnego przejedzenia, połączone z silnym wstydem i poczuciem winy — ale bez regularnych wymiotów czy innych kompensacji.",
+    "objawy_osiowe": [
+      "napady objadania z utratą kontroli",
+      "jedzenie w samotności i poczucie wstydu",
+      "brak regularnych kompensacji",
+      "silne cierpienie psychiczne"
+    ],
+    "odroznic": [
+      {
+        "jednostka": "BN (bulimia)",
+        "rozne": "w bulimii po napadach występują regularne wymioty, leki przeczyszczające lub głodówki"
+      },
+      {
+        "jednostka": "Zwykłe przejadanie",
+        "rozne": "okazjonalne przejedzenie bez utraty kontroli i cierpienia nie jest zaburzeniem"
+      }
+    ],
+    "organika": "Zespół metaboliczny, cukrzyca typu 2, bezdech senny, niedoczynność tarczycy, leki zwiększające apetyt (np. niektóre neuroleptyki).",
+    "pulapki": [
+      "Wstyd sprawia, że pacjenci rzadko sami wspominają o napadach — warto pytać delikatnie i wprost."
+    ],
+    "roznica_systemowa": "W ICD-11 (6B82) to pełnoprawna osobna jednostka diagnostyczna.",
+    "legenda_s1": {
+      "skroty": {
+        "BED": "Binge Eating Disorder (zaburzenie z napadami objadania się)"
+      },
+      "pojecia": {
+        "Jedzenie emocjonalne": "sięganie po jedzenie w celu rozładowania stresu, napięcia lub smutku."
+      }
+    },
+    "legenda_s2": {
+      "skroty": {
+        "BN": "bulimia psychiczna"
+      },
+      "pojecia": {
+        "Subiektywny vs obiektywny napad": "kluczowa jest realnie duża porcja oraz poczucie utraty kontroli."
+      }
+    },
+    "legenda_s3": {
+      "skroty": {},
+      "pojecia": {
+        "Neuroleptyki": "leki przeciwpsychotyczne, z których część silnie zwiększa łaknienie."
+      }
+    }
+  },
+  {
+    "id": "arfid",
+    "tytul": "ARFID",
+    "dzial": "Zaburzenia odżywiania",
+    "czas_skrot": "Utrwalone unikanie jedzenia z niedoborem/utratą wagi",
+    "systemy": {
+      "icd11": "6B83",
+      "icd10": "F50.8",
+      "dsm5": "ARFID (307.59)"
+    },
+    "obraz": "Wyraźne ograniczanie lub unikanie jedzenia z powodu nadwrażliwości sensorycznej (tekstura, smak, zapach), lęku przed zakrztuszeniem/wymiotami albo całkowitego braku zainteresowania jedzeniem. Kluczowe: pacjent NIE boi się przytyć i nie ma zaburzonego obrazu ciała.",
+    "objawy_osiowe": [
+      "wybiórczość lub unikanie jedzenia",
+      "brak lęku przed przytyciem",
+      "niedobory, utrata wagi lub brak przyrostu",
+      "istotny wpływ na życie społeczne"
+    ],
+    "odroznic": [
+      {
+        "jednostka": "AN (anoreksja)",
+        "rozne": "w anoreksji napędem jest lęk przed wagą i zaburzony obraz ciała; w ARFID nie"
+      },
+      {
+        "jednostka": "Fobia specyficzna",
+        "rozne": "ARFID obejmuje istotne niedobory żywieniowe i unikanie jedzenia jako całości"
+      }
+    ],
+    "organika": "Choroby przełyku, alergie pokarmowe, refluks, zaburzenia połykania (dysfagia).",
+    "pulapki": [
+      "Bardzo często współwystępuje ze spektrum autyzmu (ASD) — sensoryka bywa główną przyczyną."
+    ],
+    "roznica_systemowa": "ARFID jest nową jednostką w ICD-11 (6B83) i DSM-5.",
+    "legenda_s1": {
+      "skroty": {
+        "ARFID": "unikająco-ograniczające zaburzenie przyjmowania pokarmów"
+      },
+      "pojecia": {
+        "Nadwrażliwość sensoryczna": "skrajnie nieprzyjemny odbiór określonej tekstury, zapachu lub temperatury jedzenia."
+      }
+    },
+    "legenda_s2": {
+      "skroty": {
+        "AN": "anoreksja"
+      },
+      "pojecia": {
+        "Obraz ciała": "sposób, w jaki pacjent postrzega i ocenia swoją sylwetkę."
+      }
+    },
+    "legenda_s3": {
+      "skroty": {
+        "ASD": "spektrum autyzmu"
+      },
+      "pojecia": {
+        "Dysfagia": "medyczne trudności w przełykaniu pokarmu lub płynów."
+      }
+    }
+  },
+  {
+    "id": "depresja-poporodowa",
+    "tytul": "DEPRESJA POPORODOWA",
+    "dzial": "Okołoporodowe i kazusy",
+    "czas_skrot": "Zwykle 1–2 mies. po porodzie (trwa ≥ 2 tyg.)",
+    "systemy": {
+      "icd11": "6E20",
+      "icd10": "F53.0",
+      "dsm5": "MDD peripartum"
+    },
+    "obraz": "Pełny epizod depresyjny po narodzinach dziecka: głębokie przygnębienie, anhedonia, poczucie bycia „złą matką”, lęk o dziecko, wyczerpanie i zaburzenia snu (nawet gdy dziecko śpi). Różni się od krótkiego, łagodnego baby blues (dni 3–14).",
+    "objawy_osiowe": [
+      "obniżony nastrój lub anhedonia ≥ 2 tyg.",
+      "silne poczucie winy i bezradności",
+      "bezsenność nawet wtedy, gdy dziecko śpi",
+      "czasem lękowe, niechciane myśli o dziecku"
+    ],
+    "odroznic": [
+      {
+        "jednostka": "Baby blues",
+        "rozne": "płaczliwość i zmęczenie trwają krótko (do 2 tyg.) i mijają samoistnie bez ciężkiej depresji"
+      },
+      {
+        "jednostka": "Psychoza popor.",
+        "rozne": "w psychozie są urojenia, omamy, splątanie i całkowita utrata kontaktu z rzeczywistością"
+      }
+    ],
+    "organika": "Poporodowe zapalenie tarczycy, głęboka anemia (niedobór żelaza po porodzie), niedobory B12/D3.",
+    "pulapki": [
+      "Zawsze pytaj o myśli samobójcze i bezpieczeństwo dziecka — nie myl przerażających myśli natrętnych (egodystonicznych) z zamiarem krzywdy."
+    ],
+    "roznica_systemowa": "",
+    "legenda_s1": {
+      "skroty": {},
+      "pojecia": {
+        "Baby blues": "częsty, fizjologiczny spadek nastroju w pierwszych 1–2 tygodniach po porodzie.",
+        "Anhedonia": "utrata zdolności odczuwania przyjemności."
+      }
+    },
+    "legenda_s2": {
+      "skroty": {},
+      "pojecia": {
+        "Psychoza poporodowa": "stan nagły po porodzie (urojenia, omamy, bezsenność) zagrażający matce i dziecku."
+      }
+    },
+    "legenda_s3": {
+      "skroty": {
+        "B12/D3": "witaminy B12 i D3"
+      },
+      "pojecia": {
+        "Poporodowe zapalenie tarczycy": "częste zaburzenie hormonalne po porodzie imitujące depresję lub lęk."
+      }
+    }
+  },
+  {
+    "id": "psychoza-poporodowa",
+    "tytul": "PSYCHOZA POPORODOWA",
+    "dzial": "Okołoporodowe i kazusy",
+    "czas_skrot": "Zwykle 2–14 dni po porodzie (STAN NAGŁY)",
+    "systemy": {
+      "icd11": "6E21",
+      "icd10": "F53.1",
+      "dsm5": "Brief / Bipolar peripartum"
+    },
+    "obraz": "Rzadki, ale bardzo groźny stan nagły pojawiający się zwykle w pierwszych dniach lub 2 tygodniach po porodzie. Kobieta przestaje spać, wpada w pobudzenie lub splątanie, pojawiają się urojenia (często dotyczące dziecka) i omamy.",
+    "objawy_osiowe": [
+      "nagły początek w pierwszych 2 tygodniach",
+      "bezsenność, pobudzenie lub splątanie",
+      "urojenia i omamy (często wokół dziecka)",
+      "gwałtowna zmiana w porównaniu do normy"
+    ],
+    "odroznic": [
+      {
+        "jednostka": "Depresja popor.",
+        "rozne": "w depresji nie ma splątania, urojeń ani ostrego oderwania od rzeczywistości"
+      },
+      {
+        "jednostka": "Delirium",
+        "rozne": "należy wykluczyć infekcję (np. sepsę), krwawienie i zaburzenia metaboliczne po porodzie"
+      }
+    ],
+    "organika": "Zakażenie połogowe, krwotok, zatrucie ciążowe (rzucawka), zakrzepica zatok żylnych mózgu, przełom tarczycowy.",
+    "pulapki": [
+      "To bezwzględny stan nagły — nie zostawiaj matki samej z dzieckiem i natychmiast kieruj do szpitala psychiatrycznego."
+    ],
+    "roznica_systemowa": "Bardzo silny związek z ChAD — u wielu pacjentek to pierwszy ujawniony epizod choroby dwubiegunowej.",
+    "legenda_s1": {
+      "skroty": {},
+      "pojecia": {
+        "Psychoza": "utrata kontaktu z rzeczywistością (urojenia lub omamy)."
+      }
+    },
+    "legenda_s2": {
+      "skroty": {},
+      "pojecia": {
+        "Delirium": "ostre, zmienne zaburzenie świadomości o podłożu somatycznym."
+      }
+    },
+    "legenda_s3": {
+      "skroty": {
+        "ChAD": "choroba afektywna dwubiegunowa"
+      },
+      "pojecia": {
+        "Rzucawka": "groźne powikłanie ciąży i połogu z bardzo wysokim ciśnieniem i drgawkami."
+      }
+    }
+  },
+  {
+    "id": "pozorowane-vs-symulacja",
+    "tytul": "POZOROWANE vs SYMULACJA",
+    "dzial": "Okołoporodowe i kazusy",
+    "czas_skrot": "Celowe wytwarzanie / wyolbrzymianie objawów",
+    "systemy": {
+      "icd11": "6D50 / QE12",
+      "icd10": "F68.1 / Z76.5",
+      "dsm5": "Factitious / Malingering"
+    },
+    "obraz": "W obu sytuacjach objawy są celowo wytwarzane lub fałszowane, ale różni się motywacja. W zaburzeniu pozorowanym (dawniej zespół Münchhausena) celem jest wejście w rolę pacjenta i uwaga medyczna; w symulacji — konkretna korzyść zewnętrzna (pieniądze, L4, uniknięcie kary).",
+    "objawy_osiowe": [
+      "celowe fałszowanie lub wywoływanie objawów",
+      "niezgodność wyników z obrazem klinicznym",
+      "w pozorowanym: motywacja wewnętrzna (rola chorego)",
+      "w symulacji: korzyść zewnętrzna (pieniądze, kara)"
+    ],
+    "odroznic": [
+      {
+        "jednostka": "Hipochondria",
+        "rozne": "w hipochondrii pacjent nie udaje — przeżywa realny, bolesny lęk przed chorobą"
+      },
+      {
+        "jednostka": "Dysocjacja (FND)",
+        "rozne": "objawy neurologiczne (np. niedowład) są nieświadome i prawdziwie przeżywane"
+      }
+    ],
+    "organika": "Zawsze najpierw rzetelnie wyklucz rzadką, rzeczywistą chorobę somatyczną.",
+    "pulapki": [
+      "W gabinecie nie urządzaj przesłuchania — ważniejsza od „przyłapania” jest ochrona pacjenta przed niepotrzebnymi zabiegami."
+    ],
+    "roznica_systemowa": "Symulacja (QE12) nie jest w ICD-11 ani w DSM-5 chorobą psychiczną, lecz sytuacją wpływającą na kontakt z ochroną zdrowia.",
+    "legenda_s1": {
+      "skroty": {},
+      "pojecia": {
+        "Zaburzenie pozorowane": "świadome udawanie lub wywoływanie choroby bez widocznej korzyści materialnej."
+      }
+    },
+    "legenda_s2": {
+      "skroty": {
+        "FND": "zaburzenie czynnościowych objawów neurologicznych (konwersja)"
+      },
+      "pojecia": {
+        "Korzyść wtórna": "dodatkowe ułatwienia wynikające z choroby (różne od świadomego oszustwa)."
+      }
+    },
+    "legenda_s3": {
+      "skroty": {},
+      "pojecia": {
+        "Konfrontacja nieagresywna": "spokojne pokazanie niespójności w wynikach bez oskarżania i zawstydzania."
+      }
+    }
+  },
+  {
+    "id": "kazus-delirium-otepienie-depresja",
+    "tytul": "DELIRIUM vs OTĘPIENIE",
+    "dzial": "Okołoporodowe i kazusy",
+    "czas_skrot": "Delirium: godz.–dni | Otępienie: mies.–lata",
+    "systemy": {
+      "icd11": "6D70 vs 6D80",
+      "icd10": "F05 vs F00–F03",
+      "dsm5": "Delirium vs NCD"
+    },
+    "obraz": "Klasyczny problem gabinetowy u osób starszych: nagłe splątanie i pogorszenie (delirium — stan nagły!), powolny, wieloletni spadek pamięci i funkcji (otępienie) oraz pseudodemencja depresyjna (gdy pacjent w ciężkiej depresji odpowiada „nie wiem” i wypada słabo w testach).",
+    "objawy_osiowe": [
+      "delirium: nagły start, falujący przebieg",
+      "otępienie: powolny, stopniowy spadek",
+      "pseudodemencja: wyraźny smutek i „nie wiem”",
+      "kluczowe: pytanie rodziny o dynamikę czasu"
+    ],
+    "odroznic": [
+      {
+        "jednostka": "Delirium",
+        "rozne": "falująca świadomość i uwaga, gorsza wieczorem, tło infekcji/leków — pilny szpital!"
+      },
+      {
+        "jednostka": "Otępienie",
+        "rozne": "jasna świadomość przez długi czas, powolne pogarszanie pamięci i planowania"
+      },
+      {
+        "jednostka": "MDD (pseudo.)",
+        "rozne": "nagłe lub szybsze pogorszenie, pacjent cierpi z powodu luk (w otępieniu często je ukrywa)"
+      }
+    ],
+    "organika": "W delirium: infekcja moczu (ZUM), odwodnienie, leki antycholinergiczne, udar, niedobór sodu, hipoglikemia.",
+    "pulapki": [
+      "Jeśli starsza osoba zmieniła się w ciągu 24–72 godzin, myśl najpierw o delirium, nigdy o „nagłym Alzheimerze”."
+    ],
+    "roznica_systemowa": "",
+    "legenda_s1": {
+      "skroty": {
+        "NCD": "zaburzenie neurokognitywne (nazwa z DSM-5 dla otępienia)"
+      },
+      "pojecia": {
+        "Pseudodemencja": "przejściowe pogorszenie pamięci i koncentracji spowodowane ciężką depresją."
+      }
+    },
+    "legenda_s2": {
+      "skroty": {
+        "MDD": "epizod depresyjny"
+      },
+      "pojecia": {
+        "Falujący przebieg": "objawy mocno zmieniają się w ciągu doby (często nasilają się w nocy)."
+      }
+    },
+    "legenda_s3": {
+      "skroty": {
+        "ZUM": "zakażenie układu moczowego"
+      },
+      "pojecia": {
+        "Leki antycholinergiczne": "grupa leków mogąca u seniorów wywoływać splątanie i majaczenie."
+      }
+    }
+  },
+  {
+    "id": "kazus-obsesje-urojenia-idee",
+    "tytul": "OBSESJE vs UROJENIA",
+    "dzial": "Okołoporodowe i kazusy",
+    "czas_skrot": "Zależne od zespołu podstawowego",
+    "systemy": {
+      "icd11": "Narzędzie różnicowe",
+      "icd10": "—",
+      "dsm5": "—"
+    },
+    "obraz": "Trzy różne rodzaje natrętnych lub sztywnych przekonań: obsesja jest niechciana i obca (pacjent wie, że jest przesadna); idea nadwartościowa to przesadne, ale zrozumiałe życiowo przekonanie (np. w anoreksji); urojenie to fałszywy sąd odporny na wszelkie dowody.",
+    "objawy_osiowe": [
+      "obsesja: egodystoniczna, pacjent walczy z myślą",
+      "idea nadwartościowa: silne przekonanie, brak walki",
+      "urojenie: absolutna pewność wbrew faktom",
+      "oceniaj stopień wglądu i sztywności"
+    ],
+    "odroznic": [
+      {
+        "jednostka": "Obsesja (OCD)",
+        "rozne": "przeżywana jako absurdalna/obca; pacjent mówi „wiem, że to bez sensu, ale się boję”"
+      },
+      {
+        "jednostka": "Idea nadwart.",
+        "rozne": "ma ziarenko realizmu, jest silnie naładowana emocjonalnie i zgodna z „ja”"
+      },
+      {
+        "jednostka": "Urojenie",
+        "rozne": "brak krytycyzmu i niepodważalna pewność (często treść niezwykła lub spiskowa)"
+      }
+    ],
+    "organika": "Zawsze sprawdź, czy sztywne przekonanie nie pojawiło się nagle po urazie głowy, lekach lub stymulantach.",
+    "pulapki": [
+      "Granica nie jest zero-jedynkowa: ciężkie OCD lub BDD mogą okresowo przebiegać z bardzo słabym wglądem."
+    ],
+    "roznica_systemowa": "ICD-11 pozwala przy OCD i BDD dopisać poziom wglądu (dobry/dostateczny vs słaby/brak).",
+    "legenda_s1": {
+      "skroty": {},
+      "pojecia": {
+        "Egodystoniczny": "przeżywany jako obcy, niechciany i niezgodny z własnymi wartościami."
+      }
+    },
+    "legenda_s2": {
+      "skroty": {
+        "OCD": "zaburzenie obsesyjno-kompulsyjne"
+      },
+      "pojecia": {
+        "Idea nadwartościowa": "nadmiernie ważne, sztywne przekonanie (nie tak dziwaczne jak urojenie)."
+      }
+    },
+    "legenda_s3": {
+      "skroty": {
+        "BDD": "dysmorfofobia"
+      },
+      "pojecia": {
+        "Wgląd": "zdolność rozpoznania, że własna myśl lub obawa wynika z zaburzenia, a nie z faktu."
+      }
+    }
+  }
+]
