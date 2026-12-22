@@ -198,6 +198,7 @@
     document.getElementById("btn-layout-slides").classList.toggle("active", state.card_layout !== "single");
     document.getElementById("btn-layout-single").classList.toggle("active", state.card_layout === "single");
     syncRotation(state);
+    syncV26UI(state);
 
     $planDay.value = state.plan_day_override ? String(state.plan_day_override) : "auto";
 
@@ -746,6 +747,31 @@
   setInterval(loadState, 10000);
 
   // --- v2.6 Optional Features ---
+  // Tracks unsaved edits so background polling fills a form with saved values
+  // but never overwrites what the user is changing.
+  function trackEdits(sectionId) {
+    var guard = { dirty: false, revision: 0 };
+    function mark() {
+      guard.dirty = true;
+      guard.revision += 1;
+    }
+    var section = document.getElementById(sectionId);
+    section.addEventListener("input", mark);
+    section.addEventListener("change", mark);
+    guard.savedAt = function (revision) {
+      if (guard.revision !== revision) return;
+      guard.dirty = false;
+      syncV26UI(currentState);
+    };
+    return guard;
+  }
+
+  function requireLoadedState() {
+    if (currentState) return true;
+    showToast("Poczekaj na połączenie z ekranem, nic nie zapisano");
+    return false;
+  }
+
   function bindV26() {
     var btnPause = document.getElementById("btn-pause-15");
     if (btnPause) {
@@ -776,6 +802,9 @@
     var btnPrioSave = document.getElementById("btn-prio-save");
     var btnPrioShow = document.getElementById("btn-prio-show");
     function sendPriorities(showNow) {
+      if (!requireLoadedState()) return;
+      var revision = prioritiesEdits.revision;
+      prioritiesEdits.dirty = true;
       var items = [0, 1, 2].map(function (i) {
         return {
           text: (document.getElementById("prio-text-" + i).value || "").trim(),
@@ -783,8 +812,12 @@
         };
       });
       var rotMin = parseInt(document.getElementById("prio-rotate-min").value || "0", 10) || 0;
-      apiPost("/api/settings", { priorities_rotate_min: rotMin }, "");
-      apiPost("/api/priorities", { items: items, show_now: !!showNow }, showNow ? "Wysłano priorytety na ekran ✓" : "Zapisano priorytety ✓");
+      apiPost("/api/settings", { priorities_rotate_min: rotMin }, "").then(function (saved) {
+        if (!saved || !saved.ok) return null;
+        return apiPost("/api/priorities", { items: items, show_now: !!showNow }, showNow ? "Wysłano priorytety na ekran ✓" : "Zapisano priorytety ✓");
+      }).then(function (data) {
+        if (data && data.ok) prioritiesEdits.savedAt(revision);
+      });
     }
     if (btnPrioSave) btnPrioSave.addEventListener("click", function () { sendPriorities(false); });
     if (btnPrioShow) btnPrioShow.addEventListener("click", function () { sendPriorities(true); });
@@ -838,6 +871,9 @@
     var btnSaveV26 = document.getElementById("btn-save-v26");
     if (btnSaveV26) {
       btnSaveV26.addEventListener("click", function () {
+        if (!requireLoadedState()) return;
+        var revision = optionalEdits.revision;
+        optionalEdits.dirty = true;
         var restDays = [];
         document.querySelectorAll(".chk-rest-day").forEach(function (chk) {
           if (chk.checked) restDays.push(parseInt(chk.value, 10));
@@ -869,7 +905,9 @@
           countdown_label: (document.getElementById("inp-cd-label").value || "Egzamin").trim(),
           countdown_date: (document.getElementById("inp-cd-date").value || "").trim(),
         };
-        apiPost("/api/settings", payload, "Zapisano ustawienia ✓");
+        apiPost("/api/settings", payload, "Zapisano ustawienia ✓").then(function (data) {
+          if (data && data.ok) optionalEdits.savedAt(revision);
+        });
       });
     }
   }
@@ -912,7 +950,7 @@
           del.className = "btn";
           del.textContent = "✕";
           del.addEventListener("click", function () {
-            fetch("/api/notes-lib/" + encodeURIComponent(n.id), { method: "DELETE" }).then(function () { refreshState(); });
+            fetch("/api/notes-lib/" + encodeURIComponent(n.id), { method: "DELETE" }).then(loadState);
           });
           row.appendChild(b);
           row.appendChild(del);
@@ -920,6 +958,39 @@
         });
       }
     }
+
+    if (!prioritiesEdits.dirty) {
+      (state.priorities || []).slice(0, 3).forEach(function (item, i) {
+        document.getElementById("prio-text-" + i).value = item.text || "";
+        document.getElementById("prio-done-" + i).checked = !!item.done;
+      });
+      document.getElementById("prio-rotate-min").value = state.priorities_rotate_min || 0;
+    }
+
+    if (optionalEdits.dirty) return;
+    document.getElementById("chk-hide-legend").checked = !!state.hide_legend;
+    document.getElementById("chk-night-invert").checked = !!state.night_invert;
+    document.getElementById("inp-auto-flash").value = state.auto_flash_every || 0;
+    (state.slide_durations || []).forEach(function (sec, i) {
+      document.getElementById("inp-sd-" + i).value = sec;
+    });
+    var sched = state.schedule || {};
+    var schedFields = {
+      "sch-gs": "gospel_start", "sch-ge": "gospel_end",
+      "sch-ps": "psalm_start", "sch-pe": "psalm_end",
+      "sch-ns": "night_start", "sch-ne": "night_end",
+    };
+    Object.keys(schedFields).forEach(function (id) {
+      var hour = sched[schedFields[id]];
+      if (typeof hour === "number") document.getElementById(id).value = hour;
+    });
+    document.querySelectorAll(".chk-rest-day").forEach(function (chk) {
+      chk.checked = (state.rest_days || []).indexOf(Number(chk.value)) !== -1;
+    });
+    var cd = state.countdown_settings || {};
+    document.getElementById("chk-cd-enabled").checked = !!cd.enabled;
+    document.getElementById("inp-cd-label").value = cd.label || "Egzamin";
+    document.getElementById("inp-cd-date").value = cd.date || "";
 
     var catsBox = document.getElementById("cats-filter-box");
     if (catsBox && Array.isArray(state.all_categories)) {
@@ -945,6 +1016,8 @@
     }
   }
 
+  var optionalEdits = trackEdits("optional-details");
+  var prioritiesEdits = trackEdits("priorities-details");
   bindV26();
 
 })();

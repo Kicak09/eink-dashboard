@@ -753,6 +753,17 @@ class DashboardEngine:
             self._save_runtime()
             return mode
 
+    def _restart_current_card_locked(self) -> None:
+        """Restart timing from slide 1 of the card now on screen (call before changing the interval)."""
+        now_mono = time.monotonic()
+        if not self.is_paused():
+            rot = max(30, int(self.state.get("rotation_seconds", 180)))
+            steps_elapsed = int(max(0.0, now_mono - self._card_anchor_mono) // rot)
+            self.state["card_offset"] = int(self.state.get("card_offset", 0)) + steps_elapsed
+        self._card_anchor_mono = now_mono
+        self._slide_offset = 0
+        self._slide_anchor_mono = now_mono
+
     def step_card(self, delta: int) -> None:
         with self._lock:
             rot = max(30, int(self.state.get("rotation_seconds", 180)))
@@ -819,12 +830,12 @@ class DashboardEngine:
             if "card_layout" in payload:
                 val = str(payload["card_layout"]).strip()
                 if val in ("slides", "single"):
+                    self._restart_current_card_locked()
                     self.state["card_layout"] = val
-                    self._card_anchor_mono = time.monotonic()
             if "rotation_seconds" in payload:
                 val = int(payload["rotation_seconds"])
+                self._restart_current_card_locked()
                 self.state["rotation_seconds"] = max(30, min(1800, val))
-                self._card_anchor_mono = time.monotonic()
             if "plan_start_date" in payload and payload["plan_start_date"]:
                 dt.date.fromisoformat(str(payload["plan_start_date"]))
                 self.state["plan_start_date"] = str(payload["plan_start_date"])
@@ -1081,6 +1092,11 @@ class DashboardEngine:
                 "all_categories": self.get_categories(),
                 "slide_durations": list(self.state.get("slide_durations") or [0, 0, 0]),
                 "countdown": self._get_countdown_info(today),
+                "countdown_settings": {
+                    "enabled": bool(self.state.get("countdown_enabled", False)),
+                    "label": str(self.state.get("countdown_label") or "Egzamin"),
+                    "date": str(self.state.get("countdown_date") or ""),
+                },
                 "priorities": list(self.state.get("priorities") or []),
                 "priorities_rotate_min": int(self.state.get("priorities_rotate_min", 0) or 0),
                 "notes_lib": list(self.notes_lib),
